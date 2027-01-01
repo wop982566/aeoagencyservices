@@ -5,6 +5,7 @@ import {PAGES,page,INDEX,freshSchema,MENU,SPRITE} from './src/templates.mjs';
 import {freshness} from './tools/freshness.mjs';
 import {POSTS} from './content/posts.mjs';
 import {SERVICES_ALL,LABEL} from './content/services/index.mjs';
+import {AUTHOR} from './content/author.mjs';
 import {pageMd,toMd,mdPath,llms,FACTS,SKILL,CATALOG,ROBOTS} from './src/agents.mjs';
 const root=new URL('.',import.meta.url).pathname,pv=process.argv.includes('--preview'),out=root+(pv?'preview/':'dist/');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
@@ -35,7 +36,7 @@ else{fs.mkdirSync(out+'.well-known',{recursive:true});fs.writeFileSync(out+'.wel
  fs.writeFileSync(out+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p=>p.robots!='noindex').map(p=>`<url><loc>${S}/${p.path.replace('&','&amp;')}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`)}
 if(!pv){const S='https://aeoagencyservices.com',X=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;'),A=pages.filter(p=>p.dates).sort((a,b)=>b.updated.localeCompare(a.updated)||b.dates[0].localeCompare(a.dates[0])),K='b7c41f0e9a5d4e6c8f2a1d3b5e7f9a0c';
  // feed for readers and crawlers that follow updates
- fs.writeFileSync(out+'feed.xml',`<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Web of Picasso</title><subtitle>New and updated articles on Answer Engine Optimization</subtitle><id>${S}/</id><link href="${S}/Blog-Page"/><link rel="self" href="${S}/feed.xml"/><updated>${A[0].updated}T12:00:00Z</updated><author><name>Tanuj Sarva</name></author>\n${A.map(p=>`<entry><title>${X(p.title.replace(' - Web Of Picasso',''))}</title><id>${S}/${p.path}</id><link href="${S}/${p.path}"/><published>${p.dates[0]}T09:00:00Z</published><updated>${p.updated}T12:00:00Z</updated><summary>${X(p.desc)}</summary></entry>`).join('\n')}\n</feed>\n`);
+ fs.writeFileSync(out+'feed.xml',`<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Web of Picasso</title><subtitle>New and updated articles on Answer Engine Optimization</subtitle><id>${S}/</id><link href="${S}/Blog-Page"/><link rel="self" href="${S}/feed.xml"/><updated>${A[0].updated}T12:00:00Z</updated><author><name>${AUTHOR.name}</name><uri>${S}/${AUTHOR.path}</uri></author>\n${A.map(p=>`<entry><title>${X(p.title.replace(' - Web Of Picasso',''))}</title><id>${S}/${p.path}</id><link href="${S}/${p.path}"/><published>${p.dates[0]}T09:00:00Z</published><updated>${p.updated}T12:00:00Z</updated><summary>${X(p.desc)}</summary></entry>`).join('\n')}\n</feed>\n`);
  // list of pages and dates: read by functions/on-deploy.mjs, which announces changes to IndexNow
  fs.writeFileSync(out+'updates.json',JSON.stringify(pages.filter(p=>!/noindex/.test(p.robots||'')&&p.path!='404-page').map(p=>({url:`${S}/${p.path}`,updated:p.updated})),null,1));fs.writeFileSync(out+K+'.txt',K);
  fs.appendFileSync(out+'_headers',pages.map(p=>`/${p.path}\n  Last-Modified: ${new Date(p.updated+'T12:00:00Z').toUTCString()}\n`).join(''))}

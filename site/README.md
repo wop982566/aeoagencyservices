@@ -47,6 +47,14 @@ Run `node build.mjs --stamp` before you commit a content change. It compares eve
 
 After each live deploy, `functions/on-deploy.mjs` tells Bing and the other IndexNow search engines which pages changed. Google reads the sitemap.
 
+## Author and how we write
+
+Everything about the author sits in `content/author.mjs`: name, role, LinkedIn, biography, subjects, and the text of `/how-we-write`. It feeds the author page (`/author/tanuj-sarva`), the byline and the box at the end of each article, `feed.xml`, `facts.json`, `llms.txt` and the schema.
+
+- One person, one `@id`: `person()` gives the same record to every article, to the Organization (as founder) and to the About page. `person(1)` is the full version, used on the author page. The founder and author entries in `content/schema.json` are replaced with it at build time.
+- Add only what is true and can be checked. For a talk, a certificate or another profile: put it in the visible text first, then in the schema (`sameAs` for profiles).
+- If the way we work changes (who checks articles, how sources are linked, whether we list ourselves first), change `/how-we-write` the same day.
+
 ## Header menu
 
 Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are in `src/menu.css` and behavior is under "header menu" in `src/app.js`. One set of links makes both the wide mega menu and the full-screen menu on phones and tablets (1040px and below). Each item names a picture from `content/shapes.json`: it becomes the small icon and the large pixel art. `menu.json` holds those pictures and loads only when someone first opens the menu. "Newest guides" picks the two most recent articles by itself.

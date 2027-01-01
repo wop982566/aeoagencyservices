@@ -1,6 +1,7 @@
 // Sections that belong to one page each, so no two pages are built the same way. Shared pieces come from templates.mjs through `h`.
 import * as COPY from '../content/pages.mjs';
 import {PLANS, COMPARE, TERMS} from '../content/plans.mjs';
+import {AUTHOR, EDITORIAL} from '../content/author.mjs';
 const AI = (process.env.AI_PROVIDER || 'openai').toLowerCase() === 'claude' ? 'Claude' : 'ChatGPT';
 const named = o => JSON.parse(JSON.stringify(o).replaceAll('ChatGPT', AI));
 const P = {...COPY, REPORT: named(COPY.REPORT), OFFER: named(COPY.OFFER)};
@@ -8,7 +9,7 @@ export const REPORT_URL = '/free-ai-visibility-report';
 const usd = n => '$' + n.toLocaleString('en-US');
 
 export function sections(h) {
-  const {md, ic, btn, sec, hd, px, hero, ck, faq, cta, stats, esc, ei, LIVE, BOOKT, QUOTES, CAL, clock, copy} = h;
+  const {date, lin, md, ic, btn, sec, hd, px, hero, ck, faq, cta, stats, esc, ei, LIVE, BOOKT, QUOTES, CAL, clock, copy} = h;
   const bold = s => md(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const mark = s => s.replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
 
@@ -72,7 +73,7 @@ export function sections(h) {
       + sec(`<div class="two"><div class="stk"><p class="tag">${c.o.tag}</p><h2>${c.o.h}</h2><p>${md(c.o.p)}</p></div><ol class="tl">${a.line.map(([y, t, p]) => `<li><p class="tly">${y}</p><h3>${t}</h3><p>${md(p)}</p></li>`).join('')}</ol></div>`)
       + `<section class="s dk"><div class="w"><div class="in nm"><canvas data-build="palette" width="260" height="190" aria-hidden="true"></canvas><div><h2>${a.name.h}</h2><p>${a.name.p}</p></div></div></div></section>`
       + sec(hd(a.ttt.tag, a.ttt.h, a.ttt.p) + tabs('ttt', a.ttt.t.map(x => x[0]), i => `<div class="t3"><p class="t3b">${a.ttt.t[i][1]}</p>${ck(a.ttt.t[i][2])}</div>`))
-      + `<div id="team"></div>` + sec(`<div class="tmx"><div class="hd2" style="margin:0"><p class="tag">${c.t.tag}</p><h2>${c.t.h}</h2><p>Two names you'll hear a lot. Behind them is a team spread across time zones.</p></div><div class="tm">${c.p.map(([i, n, r], j) => `<a${j ? '' : ' href="https://in.linkedin.com/in/tanuj-sarva"'}><img src="/img/${i}.webp" alt="${n}, ${r}" width="600" height="750" loading="lazy" decoding="async"><span><b style="color:var(--ink)">${n}</b>${r}</span></a>`).join('')}</div></div>`)
+      + `<div id="team"></div>` + sec(`<div class="tmx"><div class="hd2" style="margin:0"><p class="tag">${c.t.tag}</p><h2>${c.t.h}</h2><p>Two names you'll hear a lot. Behind them is a team spread across time zones. <a href="/${AUTHOR.path}">Read Tanuj's profile and articles</a>, or see <a href="/${EDITORIAL.path}">how we write them</a>.</p></div><div class="tm">${c.p.map(([i, n, r], j) => `<a${j ? '' : ` href="${AUTHOR.linkedin}" target="_blank" rel="noopener"`}><img src="/img/${i}.webp" alt="${n}, ${r}" width="600" height="750" loading="lazy" decoding="async"><span><b style="color:var(--ink)">${n}</b>${r}${j ? '' : ', on LinkedIn'}</span></a>`).join('')}</div></div>`)
       + sec(`<div class="two"><div class="hd2" style="margin:0"><h2>${a.where.h}</h2></div><dl class="whr">${a.where.rows.map(([x, y]) => `<div><dt>${x}</dt><dd>${md(y)}</dd></div>`).join('')}</dl></div>`)
       + faq(c.faq) + offer() },
     pricing: () => { const c = PRICING; return hero(c, {tag: LIVE, b: `<div class="row">${btn('Compare the plans', '#plans', 'g')}${btn('See where you stand first', REPORT_URL, 'o na')}</div><p class="fine">Billed monthly. No setup fee.</p>`})
@@ -92,5 +93,18 @@ ${COMPARE.map(([g, i, R]) => `<tbody><tr class="grp"><th scope="colgroup" colspa
     + sec(hd(c.get.tag, c.get.h, '') + `<div class="g3">${c.get.l.map(([t, p], i) => `<article>${ic(['chat', 'eye', 'doc'][i])}<h3>${t}</h3><p>${p}</p></article>`).join('')}</div>`)
     + sec(`<div class="ex"><div><p class="tag">${c.how.tag}</p><h2>${c.how.h}</h2></div><div><ol class="tl">${c.how.l.map(([t, p], i) => `<li><p class="tly">Step ${i + 1}</p><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></div></div>`)
     + faq(c.faq) + cta(c.c) };
-  return {...pages, report, offer, strip, vs, heroBtns, siteForm, tabs, P};
+  /* ---------- who writes, and how ---------- */
+  const trail = (last, c = '') => `<nav class="cr${c}" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/About-page">About</a><span>/</span><span>${last}</span></nav>`;
+  const rows = L => `<dl>${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${md(b)}</dd></div>`).join('')}</dl>`;
+  const author = posts => { const a = AUTHOR, G = Object.keys(a.list.g), day = d => `<time datetime="${d}">${date(d)}</time>`; return `<section class="s nt"><div class="w"><div class="ab aup">${trail(a.name)}<div class="ah"><div><h1>${a.name}</h1><p class="tag">${a.role}, Web of Picasso</p>${a.bio.map(p => `<p>${md(p)}</p>`).join('')}<div class="row"><a class="b" href="${a.linkedin}" target="_blank" rel="me noopener">${a.name.split(' ')[0]} on LinkedIn${ic('arr', '')}</a>${btn('Send a message', '/Contact-Page', 'l')}</div></div><div class="stage"><img src="/img/tanuj-full.webp" alt="${a.name}, ${a.role} of Web of Picasso" width="600" height="750" fetchpriority="high"></div></div></div></div></section>`
+    + sec(`<div class="an1"><div><p class="tag">The subject</p><h2>${a.work.h}</h2><p>${a.work.p}</p>${ck(a.work.li)}</div>${rows(a.facts(posts.length))}</div>`)
+    + sec(hd(a.list.tag, a.list.h, a.list.p) + `<div class="aul">${G.map(g => `<div class="rl1"><div><h3>${g}</h3><p>${a.list.g[g]}</p></div><ul>${posts.filter(p => p.group == g).sort((x, y) => y.updated.localeCompare(x.updated) || y.born.localeCompare(x.born)).map(p => `<li><a href="/Blog-Page/${p.slug}">${esc(p.title)}</a> <span>${p.updated > p.born ? `Updated ${day(p.updated)}, published ${day(p.born)}` : `Published ${day(p.born)}`}</span></li>`).join('')}</ul></div>`).join('')}</div>`)
+    + offer() };
+  const editorial = () => { const e = EDITORIAL; return hero(e, {c: 'sm', crumb: trail('How we write', ' cr2'), b: `<div class="row">${btn('Tell us about a mistake', '#mistake', 'g')}${btn('Meet the author', '/' + AUTHOR.path, 'o na')}</div>`})
+    + sec(`<div class="an1"><div><p class="tag">${e.who.tag}</p><h2>${e.who.h}</h2><p class="anp">${md(e.who.a)}</p><p>${e.who.p}</p></div>${rows(e.who.facts)}</div>`)
+    + sec(`<div class="pr1"><div class="stk"><p class="tag">${e.how.tag}</p><h2>${e.how.h}</h2></div><div>${e.how.body.map(x => `<h3>${x.h}</h3><p>${md(x.p)}</p>`).join('')}</div></div>`)
+    + `<section class="s dk"><div class="w"><div class="in bd1"><p class="tag">${e.sell.tag}</p><h2>${e.sell.h}</h2><div>${e.sell.p.map(p => `<p>${md(p)}</p>`).join('')}</div></div></div></section>`
+    + sec(hd(e.after.tag, e.after.h, '') + `<div class="g3">${e.after.items.map(([i, t, p], n) => `<article${n == 2 ? ' id="mistake"' : ''}>${ic(i)}<h3>${t}</h3><p>${md(p)}</p></article>`).join('')}</div>`)
+    + offer() };
+  return {...pages, author, editorial, report, offer, strip, vs, heroBtns, siteForm, tabs, P};
 }

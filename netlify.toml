@@ -3,6 +3,12 @@
   command = "node build.mjs"
   publish = "dist"
 
+# the old site's schema gave this address for the founder
+[[redirects]]
+  from = "/about/tanuj-sarva"
+  to = "/author/tanuj-sarva"
+  status = 301
+
 [functions]
   directory = "functions"
   node_bundler = "esbuild"

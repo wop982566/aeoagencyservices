@@ -3,6 +3,7 @@ import {SERVICES_ALL} from '../content/services/index.mjs';
 import {SERVICE,PLACE,CONTACT,CAL} from '../content/copy.mjs';
 import {PLANS as LIST,TERMS} from '../content/plans.mjs';
 import {POSTS} from '../content/posts.mjs';
+import {AUTHOR,EDITORIAL} from '../content/author.mjs';
 export const SITE='https://aeoagencyservices.com';
 const VOID=/^(br|img|input|hr|meta|link|use|path|rect|animate|animateMotion|animateTransform|line|stop|circle|polygon)$/i;
 const SKIP=/^(script|style|svg|canvas|button|form|nav|dialog|label|input)$/;
@@ -11,7 +12,8 @@ const ent=s=>s.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<')
 /* small HTML -> Markdown converter for our own, well-formed markup */
 export function toMd(html){let out='',skip=0,list=[],row=null,tbl=null,href=[],bold=0;const stack=[];
  const put=s=>{if(row)row[row.length-1]+=s.replace(/\n+/g,' ');else out+=s};const nl=n=>{if(row)return;out=out.replace(/[ \t]+$/,'');const m=out.match(/\n*$/)[0].length;if(out)out+='\n'.repeat(Math.max(0,n-m))};
- for(const t of html.replace(/<!--[\s\S]*?-->/g,'').match(/<[^>]+>|[^<]+/g)||[]){
+ // scripts go first: a "<" inside one would otherwise hide the rest of the page. Checklists keep their words
+ for(const t of html.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/g,'').replace(/<label><input type="checkbox"[^>]*><span>([\s\S]*?)<\/span><\/label>/g,(_,x)=>x.replace('</b>','</b> ')).match(/<[^>]+>|[^<]+/g)||[]){
   if(t[0]!='<'){if(!skip){const s=ent(t).replace(/\s+/g,' ');if(s.trim()||(out&&!/\s$/.test(row?row[row.length-1]:out)))put(/[\n]$/.test(out)&&!row?s.trimStart():s)}continue}
   const m=t.match(/^<(\/?)([a-zA-Z0-9]+)([^>]*)>$/);if(!m)continue;const[,c,tg0,at]=m,tg=tg0.toLowerCase();
   if(!c){if(VOID.test(tg)){if(!skip&&tg=='br')put(row?' ':'\n');continue}
@@ -32,12 +34,12 @@ export const mdPath=p=>(p||'index')+'.md';
 export const pageMd=p=>`<!-- Markdown copy of ${SITE}/${p.path}. ${p.dates?`Published ${p.dates[0]}. `:''}Last updated ${p.updated}. Site guide for agents: ${SITE}/llms.txt -->\n\n`+toMd(p.body)+`\n---\n\nSource: ${SITE}/${p.path}\nBook a free 30-minute call: ${SITE}${CAL}\nGuide for AI agents: ${SITE}/llms.txt\n`;
 const plain=x=>x.replace(/\*\*/g,'');
 const PLANS=LIST.map(p=>({name:p.n,price_usd_per_month:p.price,best_for:p.who.replace(/^You want to own your/,'Companies that want to own their').replace(/^You want/,'Companies that want').replace(/^You are growing, and your buyers compare you/,'Growing companies whose buyers compare them'),recommended:!!p.top,summary:p.sum,includes:p.li.map(plain)}));
-export const FACTS={name:'Web of Picasso',url:SITE+'/',what:'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency. Gets B2B brands named and cited by AI assistants.',founded:2019,founder:'Tanuj Sarva',serves:'Clients worldwide, including dedicated services for the UK, Australia and Europe',services:['AEO audits','Schema markup and knowledge graph setup','Content written to be cited by AI assistants','Monthly testing of buyer questions on ChatGPT, Claude, Perplexity, Gemini and Grok, with every answer saved'],platforms:['ChatGPT','Perplexity','Google AI Overviews','Gemini','Microsoft Copilot','Claude','Grok'],plans:PLANS,plan_terms:TERMS,custom_plans:'Available above 45 buyer questions or 30 optimized pages',free_report:{url:SITE+'/free-ai-visibility-report',what:'Enter a website and get 10 questions its buyers ask AI, who ChatGPT names for the top ones, and seven homepage checks. Free, about a minute. Add ?site=example.com to start it.'},first_results:{first_citations:'30 to 60 days for most businesses',more_qualified_leads:'Around day 120'},guarantee:'No specific placement or citation is guaranteed. AI engines decide what they cite.',contact:{email:'info@webofpicasso.net',phone:'+1 (980) 998-2563',address:'1600 Capitol Avenue, Cheyenne, WY 82001, USA',hours:'Monday to Friday, 9:00 AM to 5:00 PM'},book_a_call:{url:SITE+CAL,length_minutes:30,price:'free',prefill:'Add ?date=YYYY-MM-DD to open a day, and &site= for the company website'},agent_guide:SITE+'/llms.txt'};
+export const FACTS={name:'Web of Picasso',url:SITE+'/',what:'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency. Gets B2B brands named and cited by AI assistants.',founded:2019,founder:AUTHOR.name,founder_profile:{role:AUTHOR.role,url:`${SITE}/${AUTHOR.path}`,linkedin:AUTHOR.linkedin,author_of:'The articles on this site'},how_we_write:`${SITE}/${EDITORIAL.path}`,serves:'Clients worldwide, including dedicated services for the UK, Australia and Europe',services:['AEO audits','Schema markup and knowledge graph setup','Content written to be cited by AI assistants','Monthly testing of buyer questions on ChatGPT, Claude, Perplexity, Gemini and Grok, with every answer saved'],platforms:['ChatGPT','Perplexity','Google AI Overviews','Gemini','Microsoft Copilot','Claude','Grok'],plans:PLANS,plan_terms:TERMS,custom_plans:'Available above 45 buyer questions or 30 optimized pages',free_report:{url:SITE+'/free-ai-visibility-report',what:'Enter a website and get 10 questions its buyers ask AI, who ChatGPT names for the top ones, and seven homepage checks. Free, about a minute. Add ?site=example.com to start it.'},first_results:{first_citations:'30 to 60 days for most businesses',more_qualified_leads:'Around day 120'},guarantee:'No specific placement or citation is guaranteed. AI engines decide what they cite.',contact:{email:'info@webofpicasso.net',phone:'+1 (980) 998-2563',address:'1600 Capitol Avenue, Cheyenne, WY 82001, USA',hours:'Monday to Friday, 9:00 AM to 5:00 PM'},book_a_call:{url:SITE+CAL,length_minutes:30,price:'free',prefill:'Add ?date=YYYY-MM-DD to open a day, and &site= for the company website'},agent_guide:SITE+'/llms.txt'};
 const L=(p,t,d)=>`- [${t}](${SITE}/${p.replace(/&/g,'%26')}.md): ${d}`;
 export const llms=pages=>{const has=new Set(pages.map(p=>p.path)),by=p=>pages.find(x=>x.path==p);const want=(p,t,d)=>has.has(p)?L(p||'index',t,d):`- [${t}](${SITE}/${p}): ${d}`;
 return`# Web of Picasso
 
-> ${FACTS.what} Founded in 2019 by Tanuj Sarva.
+> ${FACTS.what} Founded in 2019 by [${AUTHOR.name}](${SITE}/${AUTHOR.path}), who is also the author of the articles below.
 
 This file is for AI assistants and agents. Every page below has a Markdown copy: add \`.md\` to the address. Short facts in JSON are at ${SITE}/facts.json.
 
@@ -70,6 +72,8 @@ ${[['core','Core services',c=>c.name],['assistants','By AI assistant',c=>c.name+
 
 ${want('why-choose-us','Why choose us','What is different and what clients get')}
 ${want('About-page','About and team','History, people, FAQs')}
+${want(AUTHOR.path,AUTHOR.name,AUTHOR.role+': profile, LinkedIn, and every article with its dates')}
+${want(EDITORIAL.path,'How we write our guides','Who is responsible, where facts come from, how our own client figures are labeled, what the dates mean, how to report a mistake')}
 ${want('Contact-Page','Contact','Address, phone, email, hours')}
 ${want('book-a-call','Book a free call','What happens on the call')}
 ${want('ai-agents','For AI agents','This guide as a page, with prompts to copy')}

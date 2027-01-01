@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {SERVICE_PAGES as P, ORDER} from '../content/services/index.mjs';
 import {POSTS} from '../content/posts.mjs';
 const SH = JSON.parse(fs.readFileSync(new URL('../content/shapes.json', import.meta.url))), only = process.argv.slice(2);
-const old = ['', 'why-choose-us', 'About-page', 'Pricing-page', 'free-ai-visibility-report', 'Blog-Page', 'Contact-Page', 'book-a-call', 'ai-agents', 'services'];
+const old = ['', 'why-choose-us', 'About-page', 'Pricing-page', 'free-ai-visibility-report', 'Blog-Page', 'Contact-Page', 'book-a-call', 'ai-agents', 'services', 'author/tanuj-sarva', 'how-we-write'];
 const ok = new Set([...old, ...P.map(c => c.path), ...Object.values(ORDER).flat(), ...POSTS.map(p => 'Blog-Page/' + p[0])]);
 const strings = (o, skip = false) => typeof o == 'string' ? [o] : Array.isArray(o) ? o.flatMap(x => strings(x)) : o && typeof o == 'object' ? Object.entries(o).flatMap(([k, v]) => /^(src|id|lang|shape|path|group|hl|i|engine|card_img|area)$/.test(k) ? [] : strings(v)) : [];
 const plain = s => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\*/g, '');
