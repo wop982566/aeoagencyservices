@@ -120,12 +120,12 @@ renderVals() {{ return {{}}; }}
 </html>
 '''
 HH=json.loads(Path('heights.json').read_text())
-for f,t,b in(('Professional','Professional homepage',home),('ImageSet','Standard image set',std)):
+for f,t,b in(('Professional','Professional homepage',home),('ProfessionalEnd','Professional homepage, lower part',faq+cta+foot),('ImageSet','Standard image set',std)):
     Path(f'root/project/{f}.dc.html').write_text(wrap(t,b,HH.get(f+'.dc.html',7000)))
 i=json.loads(Path('root/project/canvas.json').read_text())
 i['pages']=[{"id":"pro","name":"Professional sample"}]+[x for x in i['pages'] if x['id']!='pro']
 i['launch']={"view":"canvas","page":"pro"}
-for n,(f,t) in enumerate((('Professional','7. Professional'),('ImageSet','Standard image set'))):
-    f+='.dc.html'; i['boards'][f]={"x":n*1360,"y":0,"w":1280,"h":HH.get(f,7000),"title":t,"page":"pro","expand":"fill"}
+for n,(f,t) in enumerate((('Professional','7. Professional'),('ImageSet','Standard image set'),('ProfessionalEnd','7. Professional, lower part'))):
+    f+='.dc.html'; i['boards'][f]={"x":min(n,1)*1360,"y":2400 if n==2 else 0,"w":1280,"h":min(8000,HH.get(f,7000)),"title":t,"page":"pro","expand":"fill"}
     if f not in i['order']: i['order'].append(f)
 Path('root/project/canvas.json').write_text(json.dumps(i,indent=1))
