@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'ecommerce-aeo', group: 'industries', shape: 'cart', name: 'Ecommerce', card: 'How AI picks what to buy', audience: 'Online stores and D2C brands', foot: 'AEO for ecommerce',
+  path: 'ecommerce-aeo', group: 'industries', shape: 'cart', name: 'Ecommerce', card: 'How AI picks what to buy', audience: 'Online stores', foot: 'AEO for ecommerce',
   title: 'Ecommerce AEO Agency | Win the Product Pick and the Sale',
   desc: 'Ecommerce AEO agency for online stores and D2C brands. How ChatGPT and Google AI choose a product, then a shop to buy it from, and what we change in both.',
   h1: 'Ecommerce AEO agency: get your product picked and your store chosen',

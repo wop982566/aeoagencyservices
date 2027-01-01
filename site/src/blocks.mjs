@@ -50,11 +50,5 @@ export function blocks(h, X) {
   const related = (c, g) => { const P = (c.related || []).map(([p, a, w]) => `<li><a href="/${p}">${a}</a> <span>${t(w)}</span></li>`).join(''); return sec(`<div class="rl1"><div><p class="tag">Keep going</p><h2 class="sm">${c.relh || 'Related services and guides'}</h2><p class="fine"><a href="/${AUTHOR.path}">${AUTHOR.name}</a>, founder, is responsible for this page. See <a href="/${EDITORIAL.path}">how we write and source what we publish</a>.</p></div><ul>${P}</ul></div>`) };
   const crumb = g => `<nav class="cr cr2" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services${g ? '#' + g : ''}">${g ? LABEL[g] : 'All services'}</a></nav>`;
   const page = c => hero({...c, shape: 'bird,' + c.shape}, {crumb: crumb(c.group), tag: LIVE, b: X.heroBtns(c.cta)}) + c.blocks.map(([k, d]) => { if (!B[k]) throw Error(c.path + ': no block called ' + k); return B[k](d) }).join('') + related(c) + faq(c.faq) + (c.end == 'report' ? X.offer(c.c || {}) : cta(c.c));
-  /* what the page is, for search engines: only things a visitor can read on it */
-  const plain = s => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*/g, '');
-  const schema = (c, S) => { const u = S + '/' + c.path, org = {'@id': S + '/#organization'}; return {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'Service', '@id': u + '#service', name: c.h1, serviceType: 'Answer Engine Optimization (AEO)', description: c.desc, url: u, provider: org, ...(c.area ? {areaServed: [].concat(c.area).map(n => ({'@type': n == 'Europe' ? 'Continent' : 'Country', name: n}))} : {}), ...(c.audience ? {audience: {'@type': 'BusinessAudience', audienceType: c.audience}} : {})},
-    {'@type': 'FAQPage', '@id': u + '#faq', mainEntity: c.faq.q.map(([q, x]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: plain(x)}}))},
-    {'@type': 'BreadcrumbList', itemListElement: [['Home', S + '/'], ['All services', S + '/services'], [c.name, u]].map(([n, i], k) => ({'@type': 'ListItem', position: k + 1, name: n, item: i}))}]} };
-  return {page, B, crumb, schema};
+  return {page, B, crumb};
 }

@@ -8,7 +8,7 @@ Static site generator. No dependencies: needs Node 20+ only.
 - `content/copy.mjs`: page copy. `content/posts.mjs`: blog list. `content/posts/*.html`: article bodies
 - Urgency: `SPOTS` in `content/copy.mjs` is the real number of clients you can still take per quarter. Lower it when someone signs, then rebuild. Weeks left, dates and open call times work themselves out (`src/urgency.js`, `src/app.js`). Never put a made-up or per-visitor number here.
 - Copy rules: keep H1s, target keywords, URLs and internal links. Lead with the buyer's situation, then the outcome. Buttons say what the visitor gets. Every number or claim must come from the original pages or client quotes. No dashes, no year references except real dates.
-- `content/schema.json`: the JSON-LD from the old site, unchanged except the logo address
+- `src/schema.mjs`: the structured data, see below
 - `src/`: styles, templates, `app.js` (live elements), `post.js` (article reading tools)
 - `tools/images.py`: blog covers (WebP for the page, JPEG for sharing) and one share card per page. `tools/icons.mjs`: favicon and phone icons, made from `public/img/mark.svg`. `tools/check.py`: compares each page with the original
 
@@ -51,7 +51,7 @@ After each live deploy, `functions/on-deploy.mjs` tells Bing and the other Index
 
 Everything about the author sits in `content/author.mjs`: name, role, LinkedIn, biography, subjects, and the text of `/how-we-write`. It feeds the author page (`/author/tanuj-sarva`), the byline and the box at the end of each article, `feed.xml`, `facts.json`, `llms.txt` and the schema.
 
-- One person, one `@id`: `person()` gives the same record to every article, to the Organization (as founder) and to the About page. `person(1)` is the full version, used on the author page. The founder and author entries in `content/schema.json` are replaced with it at build time.
+- One person, one `@id`: `person()` gives the same record to every article, to the Organization (as founder) and to the About page. `person(1)` is the full version, used on the author page.
 - Add only what is true and can be checked. For a talk, a certificate or another profile: put it in the visible text first, then in the schema (`sameAs` for profiles).
 - If the way we work changes (who checks articles, how sources are linked, whether we list ourselves first), change `/how-we-write` the same day.
 
@@ -62,6 +62,23 @@ Everything about the author sits in `content/author.mjs`: name, role, LinkedIn, 
 - `content/links.mjs` picks the three or four articles and the services shown after each article. `tools/pages-check.mjs` also checks sources, repeated wording between pages, keyword repetition and links.
 - Articles: the last section is "Frequently asked questions". A question lives in one article only.
 - The word SEO stays in the Google title of four pages (the ChatGPT and Perplexity services and their two agency lists) to protect their rankings. Everywhere else visitors read AEO.
+
+## Structured data
+
+`src/schema.mjs` writes one JSON-LD script with one `@graph` per page. It reads breadcrumbs, questions, answers and company lists from the finished page, so they always match what people see. Prices come from `content/plans.mjs`. You don't write any schema by hand.
+
+- **Questions**: every page with a FAQ section gets a `FAQPage`. In an article, end with `<h2>Frequently asked questions</h2>` (or `FAQs`), then `<h3>` question and `<p>` or `<ul>` answer, and it is picked up by itself. If the article ends there, paragraphs after the last answer count as closing words.
+- **Comparison articles** (Agency guides and Tools): headings numbered `1. Name: what it is` become an `ItemList` in the same order.
+- **The author**: `person()` in `content/author.mjs` is the only record. Articles, the author page and the company point to it.
+- **A page with its own markup**: give it `extra: {'@graph': [...]}`. Those nodes join the page's graph and replace ours of the same kind, for example a `ProfilePage` in place of the `WebPage`.
+
+Check it after every build:
+
+    node build.mjs && node tools/schema-check.mjs
+
+It compares the markup with the visible page and with what Google and schema.org accept, and stops with an error if anything is off. After a deploy, try one page of each kind in Google's Rich Results Test.
+
+**Why there are no stars.** Google doesn't show review stars for a company that publishes reviews about itself, and ratings nobody can verify can lead to a manual action. The old site claimed 4.9 from 127 reviews, two reviews, a video, awards and a how-to on every page. None of it could be seen or checked there, so it is gone. The same rule keeps out `WebApplication` for the free report: Google calls it invalid without a rating, so it is marked as a free `Service`. The old file is in git history (`site/content/schema.json`) and in `backup/`.
 
 ## Header menu
 

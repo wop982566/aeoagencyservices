@@ -11,19 +11,12 @@ import {POSTS} from '../content/posts.mjs';
 import {article,words} from './article.mjs';
 import {promptFor,ASKS,mdPath,FACTS} from './agents.mjs';
 import {sections,REPORT_URL} from './sections.mjs';
+import {jsonld} from './schema.mjs';
 const here=new URL('.',import.meta.url).pathname;
 const SH=JSON.parse(fs.readFileSync(here+'../content/shapes.json'));
 export const SPRITE=()=>sprite(Object.fromEntries([...new Set([...SERVICE_PAGES.map(c=>c.shape),'bird','book','qm','bars','lens','bot','env'])].map(k=>[k,SH[k]])));
 export const MENU=()=>Object.fromEntries(MENU_SHAPES.map(k=>[k,SH[k]]));
 const ENG=fs.readFileSync(here+'engines.svg','utf8');
-export const SCHEMA=JSON.parse(fs.readFileSync(here+'../content/schema.json'));
-// the site-wide schema also describes the homepage and two articles: keep their titles and dates in step with the real pages
-export const freshSchema=home=>{for(const n of SCHEMA['@graph']||[]){if(n['@type']=='Article'){const s=(n.url||'').split('/').pop(),p=POSTS.find(x=>x[0]==s);if(p)Object.assign(n,{headline:p[1],image:`${SITE}/img/c-${s}.jpg`,datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+'T12:00:00+00:00'})}
- // one record for the founder and author, with an address that exists: see content/author.mjs
- if(n['@type']=='Organization')Object.assign(n,{founder:person(),publishingPrinciples:`${SITE}/${EDITORIAL.path}`});if(n['@type']=='Article')n.author=person();
- // the plain brand name, so Google can show it above our results
- if(n['@type']=='WebSite'&&!n.alternateName.includes('Web of Picasso'))n.alternateName=['Web of Picasso',...n.alternateName];
- if(n['@type']=='WebPage')n.dateModified=home+'T12:00:00+00:00';if(n['@type']=='HowTo')for(const k of['name','description'])if(n[k])n[k]=n[k].replace(/\b202[56]\b/g,home.slice(0,4))}};
 const SITE='https://aeoagencyservices.com';
 const esc=s=>String(s).replace(/&(?!\w+;|#\d+;)/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const attr=o=>JSON.stringify(o).replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
@@ -150,7 +143,7 @@ const legal=(h,html)=>{const toc=[];html=html.replace(/<h3>(.*?)<\/h3>/g,(_,x)=>
 /* ---------- document ---------- */
 // which share card a page uses; blog posts use their cover
 const SHARE={'why-choose-us':'why','About-page':'about','Pricing-page':'pricing','free-ai-visibility-report':'report','Blog-Page':'blog','Contact-Page':'contact','book-a-call':'call','ai-agents':'agents',services:'services',[AUTHOR.path]:'author',[EDITORIAL.path]:'how'};
-export function page({path,title,desc,body,robots='max-image-preview:large',og='share',extra,preview,css:cs=0,dates,updated}){
+export function page({path,title,desc,body,robots='max-image-preview:large',og='share',extra,html,preview,css:cs=0,dates,updated}){
  if(og=='share'&&SHARE[path])og='share-'+SHARE[path];const card=`${SITE}/img/${og}.jpg`,cardAlt=esc(title.replace(/ - Web Of Picasso$/,'')+', on a dark green card with the Web of Picasso logo');
  const url=SITE+(path?'/'+path:'/');const shapes=[...new Set([...body.matchAll(/data-(?:px|build)="([^"]+)"/g)].flatMap(m=>m[1].split(',')).concat('word',/^(free-ai|Contact|Privacy|Terms|404|ai-agents|how-we)/.test(path)?[]:'lens'))];
  const book=path=='book-a-call';
@@ -183,7 +176,7 @@ export function page({path,title,desc,body,robots='max-image-preview:large',og='
 <link rel="manifest" href="/img/site.webmanifest">
 <link rel="preload" href="/f/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
-<script type="application/ld+json">${JSON.stringify(SCHEMA).replace(/</g,'\\u003c')}</script>${extra?`\n<script type="application/ld+json">${JSON.stringify(typeof extra=='function'?extra(updated):extra).replace(/</g,'\\u003c')}</script>`:''}
+${jsonld({path,desc,body,dates,html,extra:typeof extra=='function'?extra(updated):extra})}
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 ${preview?'':`<script>/* Google Tag Manager, loaded after the page is ready so it never slows it down */
 addEventListener('load',()=>setTimeout(()=>{if(!/(^|\\.)aeoagencyservices\\.com$/.test(location.hostname))return;window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-NPQP253L';document.head.append(s)},1200));</script>`}
@@ -205,23 +198,21 @@ const finder=()=>sec(hd('Find your page','Where do you want to be named?','The g
 const SV=blocks({md,ic,btn,sec,hd,px,hero,ck,faq,cta,stats,esc,ei,LIVE,BOOKT,QUOTES,CAL,clock},X);
 // shown on updated articles and read by crawlers; keep it true for every article it appears on
 const ctxNote='rewritten for 2027 with the answer first in every section, new charts, and a short version you can read in a few minutes.';
-const trail=(...L)=>({'@type':'BreadcrumbList',itemListElement:[['Home',SITE+'/'],...L].map(([name,item],k)=>({'@type':'ListItem',position:k+1,name,item}))});
-// the author page, in the form Google asks for: a ProfilePage about one person, with the articles they wrote
-const profile=u=>({'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':`${SITE}/${AUTHOR.path}#webpage`,url:`${SITE}/${AUTHOR.path}`,name:AUTHOR.title,inLanguage:'en',dateModified:u+'T12:00:00+00:00',mainEntity:person(1),
- hasPart:POSTS.filter(p=>UPD[p[0]]).map(p=>({'@type':'BlogPosting','@id':`${SITE}/Blog-Page/${p[0]}#article`,headline:p[1],url:`${SITE}/Blog-Page/${p[0]}`,image:`${SITE}/img/c-${p[0]}.jpg`,datePublished:p[3]+'T09:00:00+00:00',dateModified:when(p[0],p[3])+(when(p[0],p[3])>p[3]?'T12:00:00+00:00':'T09:00:00+00:00'),author:{'@id':person()['@id']}}))},trail(['About',SITE+'/About-page'],[AUTHOR.name,`${SITE}/${AUTHOR.path}`])]});
+// the author page, in the form Google asks for: a ProfilePage about one person
+const profile=u=>({'@graph':[{'@type':'ProfilePage','@id':`${SITE}/${AUTHOR.path}`,url:`${SITE}/${AUTHOR.path}`,name:AUTHOR.name,description:AUTHOR.desc,inLanguage:'en',isPartOf:{'@id':SITE+'/#website'},breadcrumb:{'@id':`${SITE}/${AUTHOR.path}#breadcrumb`},dateModified:u+'T12:00:00+00:00',mainEntity:person(1)}]});
 export const PAGES=ctx=>{UPD=ctx.updated||{};const P=[];const add=(path,c,body,o={})=>P.push({path,title:c.title,desc:c.desc,body,...o});
  add('',SERVICE[''],service(SERVICE['']));
- for(const c of SERVICE_PAGES){const o={css:4,og:'share-'+(c.card_img||c.path),extra:SV.schema(c,SITE)},i=P.findIndex(x=>x.path==c.path);if(i<0)add(c.path,c,SV.page(c),o);else P[i]={path:c.path,title:c.title,desc:c.desc,body:SV.page(c),...o}}
+ for(const c of SERVICE_PAGES){const o={css:4,og:'share-'+(c.card_img||c.path)},i=P.findIndex(x=>x.path==c.path);if(i<0)add(c.path,c,SV.page(c),o);else P[i]={path:c.path,title:c.title,desc:c.desc,body:SV.page(c),...o}}
  add('services',HUB,hero({...HUB,shape:'bird,hub'},{tag:LIVE,b:X.heroBtns()})+sec(`<div class="ix1">${Object.entries(SERVICES_ALL).filter(([,L])=>L.length).map(([g,L])=>`<section id="${g}"><div><h2 class="sm">${HUB.g[g][0]}</h2><p>${md(HUB.g[g][1])}</p></div><ul>${L.map(c=>`<li><a href="/${c.path}">${mini(c.shape)}<b>${c.name}</b><span>${c.card}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`)+HUB.blocks.map(([k,d])=>SV.B[k](d)).join('')+faq(HUB.faq)+X.offer(HUB.c),{css:4});
- add('why-choose-us',WHY,X.why(),{css:1});add('About-page',ABOUT,X.about(),{css:1,extra:{'@context':'https://schema.org','@type':'AboutPage','@id':SITE+'/About-page#webpage',url:SITE+'/About-page',name:ABOUT.h1,mainEntity:{'@id':SITE+'/#organization'},mentions:person()}});add('Pricing-page',PRICING,X.pricing(),{robots:'noindex',css:1});add('free-ai-visibility-report',X.P.REPORT,X.report(),{css:2});
+ add('why-choose-us',WHY,X.why(),{css:1});add('About-page',ABOUT,X.about(),{css:1});add('Pricing-page',PRICING,X.pricing(),{robots:'noindex',css:1});add('free-ai-visibility-report',X.P.REPORT,X.report(),{css:2});
  add(AUTHOR.path,AUTHOR,X.author(POSTS.filter(p=>ctx.posts[p[0]]).map(p=>({slug:p[0],title:p[1],born:p[3],updated:when(p[0],p[3]),group:p[6]}))),{css:4,extra:profile});
- add(EDITORIAL.path,EDITORIAL,X.editorial(),{css:4,extra:u=>({'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':`${SITE}/${EDITORIAL.path}#webpage`,url:`${SITE}/${EDITORIAL.path}`,name:EDITORIAL.h1,description:EDITORIAL.desc,inLanguage:'en',dateModified:u+'T12:00:00+00:00',about:{'@id':SITE+'/#organization'},mentions:person()},trail(['About',SITE+'/About-page'],['How we write',`${SITE}/${EDITORIAL.path}`])]})});
+ add(EDITORIAL.path,EDITORIAL,X.editorial(),{css:4});
  add('Blog-Page',{title:'AEO Blog | Answer Engine Optimization Tips | Web of Picasso',desc:'Guides, comparisons and pricing advice on Answer Engine Optimization and AI search, from the team at Web of Picasso.'},blogIx());
  add('Contact-Page',CONTACT,contact());add('book-a-call',BOOK,book(),{css:3});add('404-page',NF,nf(),{robots:'noindex'});
  add('ai-agents',AG,agents());
  add('Privacy-policy',{title:'Privacy Policy | Web of Picasso AEO Agency Protection',desc:'How Web of Picasso collects, uses and protects your information.'},legal('Privacy Policy',ctx.legal.privacy));
  add('Terms-&-conditions',{title:'Terms & Conditions | Web of Picasso AEO Agency Legal Terms',desc:'The terms and conditions for using the Web of Picasso website and AEO services.'},legal('Terms &amp; Conditions',ctx.legal.terms));
- for(const[s,h]of Object.entries(ctx.posts)){const p=POSTS.find(x=>x[0]==s),u=`${SITE}/Blog-Page/${s}`;add('Blog-Page/'+s,{title:(p[7]||p[1])+' - Web Of Picasso',desc:p[2]},post(p,h),{og:'c-'+s,dates:[p[3],when(s,p[3])],extra:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','@id':u+'#article',headline:p[1],description:p[2],image:{'@type':'ImageObject',url:`${SITE}/img/c-${s}.jpg`,width:1200,height:630},datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+(when(s,p[3])>p[3]?'T12:00:00+00:00':'T09:00:00+00:00'),inLanguage:'en',articleSection:p[6],wordCount:words(h.replace(/<!--[\s\S]*?-->/g,'')),isAccessibleForFree:true,author:person(),publisher:{'@id':SITE+'/#organization'},mainEntityOfPage:u},{'@type':'BreadcrumbList',itemListElement:[['Home',SITE+'/'],['Blog',SITE+'/Blog-Page'],[p[1],u]].map(([n,i],k)=>({'@type':'ListItem',position:k+1,name:n,item:i}))}]}})}
+ for(const[s,h]of Object.entries(ctx.posts)){const p=POSTS.find(x=>x[0]==s);add('Blog-Page/'+s,{title:(p[7]||p[1])+' - Web Of Picasso',desc:p[2]},post(p,h),{og:'c-'+s,dates:[p[3],when(s,p[3])],html:h})}
  return P};
 
 export const INDEX=()=>[['','Home','Answer Engine Optimization services'],['services','All services','By assistant, platform, country, industry'],...SERVICE_PAGES.map(c=>[c.path,({core:c.name,assistants:c.name+' AEO',platforms:'AEO for '+c.name,markets:'AEO in '+c.name,industries:'AEO for '+c.name})[c.group],LABEL[c.group]]),['Pricing-page','Plans and pricing','Core, Pro and Elite'],['why-choose-us','Why choose us','Company'],['About-page','About and team','Company'],[AUTHOR.path,AUTHOR.name,'Founder: profile and articles'],[EDITORIAL.path,'How we write our guides','Sources, updates, mistakes'],['Contact-Page','Contact','Phone, email, form'],['book-a-call','Book a free call','30 minutes'],['free-ai-visibility-report','Free AI visibility report','See who AI names in your market'],['ai-agents','For AI agents','Guide and prompts'],...POSTS.map(p=>['Blog-Page/'+p[0],p[1],p[6]])];

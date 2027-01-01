@@ -1,7 +1,7 @@
 // node build.mjs            -> dist/     the live site (clean URLs, as they are today)
 // node build.mjs --preview  -> preview/  same pages with relative links, for reviewing offline
 import fs from 'node:fs';import path from 'node:path';
-import {PAGES,page,INDEX,freshSchema,MENU,SPRITE} from './src/templates.mjs';
+import {PAGES,page,INDEX,MENU,SPRITE} from './src/templates.mjs';
 import {freshness} from './tools/freshness.mjs';
 import {POSTS} from './content/posts.mjs';
 import {SERVICES_ALL,LABEL} from './content/services/index.mjs';
@@ -16,7 +16,7 @@ const fresh=freshness(root+'content/updates.json',{stamp:process.argv.includes('
 const updated=Object.fromEntries(POSTS.filter(p=>posts[p[0]]).map(p=>[p[0],fresh.date('Blog-Page/'+p[0],`<p>${p[1]}</p><p>${p[2]}</p>`+posts[p[0]],p[3])]));
 const pages=PAGES({legal:JSON.parse(rd('content/legal.json')),posts,updated});
 for(const p of pages)p.updated=p.dates?p.dates[1]:fresh.date(p.path||'index',p.body);
-fresh.save();freshSchema(pages[0].updated);
+fresh.save();
 const have=new Set(pages.map(p=>p.path));const fn=p=>(p||'home').replace('&','and')+'.html';
 for(const p of pages){let h=page({...p,preview:pv});
  if(pv){const up='../'.repeat(p.path.split('/').length-1);h=h.replace(/(href|src|action)="\/([^"]*)"/g,(m,a,u)=>{u=u.replace('&amp;','&');if(/^(img|f)\/|^favicon\.ico|^icons\.svg|^(app|post|pages|report|book)\.js/.test(u))return`${a}="${up}${u}"`;if(u=='feed.xml')return`${a}="${up}llms.txt"`;if(/^(llms(-full)?\.txt|facts\.json|agent-skill\.md)$/.test(u))return`${a}="${up}${u}"`;if(/\.md$/.test(u)){const k=u.replace(/\.md$/,'').replace(/^index$/,'');return`${a}="${up}${'llms.txt'}"`}if(u.startsWith('.well-known'))return`${a}="${up}llms.txt"`;const[q0,hs]=u.split('#'),[q,qs]=q0.split('?');return`${a}="${up}${have.has(q)?fn(q):'not-in-sample.html'}${qs?'?'+qs:''}${hs?'#'+hs:''}"`}).replace(/ srcset="[^"]+" sizes="[^"]+"/g,'').replace('url(/f/',`url(${up}f/`).replace(/<script type="speculationrules">.*?<\/script>/,'')}
