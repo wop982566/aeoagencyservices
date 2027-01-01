@@ -2,7 +2,7 @@
 export default {
   path: 'chatgpt-seo-aeo', group: 'assistants', shape: 'chat', name: 'ChatGPT', card: 'Two routes into the answer', foot: 'ChatGPT AEO', seo: 2, end: 'report',
   title: 'ChatGPT SEO Agency | AEO Services That Drive 3x Leads',
-  desc: 'ChatGPT SEO agency for B2B brands. Find out which questions ChatGPT answers with your competitors, and get named in them instead. Free report.',
+  desc: 'ChatGPT AEO agency for B2B brands. Find out which questions ChatGPT answers with your competitors, and get named in them instead. Free report.',
   h1: 'Best ChatGPT AEO Services - Optimized for AI Search',
   lede: 'Your buyer asks ChatGPT for three vendors and gets three names. Depending on the account, those names came from OpenAI\'s own index, from Google\'s results or from memory. We\'re an [Answer Engine Optimization agency](/), and our ChatGPT AEO services work on all three, so you have more than one way onto the list.',
   cta: 'Book my free ChatGPT visibility call', terms: ['ChatGPT', 'ChatGPT AEO', 'AEO services', 'AEO agency'],
@@ -106,7 +106,7 @@ export default {
   faq: {h: 'Questions we get about ChatGPT', p: 'Most of these come up on the first call.', q: [
     ['Doesn\'t ChatGPT just use Bing?', 'Not as far as outside tests can tell. Peec AI found almost no overlap between OpenAI\'s index and Bing\'s top results, and RESONEO traced most paid-account sources to Google. OpenAI confirms only that it uses some outside providers, and doesn\'t name them.'],
     ['We blocked GPTBot. Have we made ourselves invisible?', 'No. GPTBot collects training data, and OpenAI [treats search as a separate setting](https://developers.openai.com/api/docs/bots), so you can refuse one and allow the other. To keep a page out completely, use noindex and let the search robot read it. A robots.txt block can still leave a bare link to you.'],
-    ['Is this the same thing as ChatGPT SEO?', 'Yes. Some people call it ChatGPT SEO, and we won\'t correct you on a call. We say AEO, short for Answer Engine Optimization, because the prize is a place inside one answer. There is no page two to climb from, and often nothing to click.'],
+    ['Other agencies use a different name for this. Is it the same work?', 'Usually, yes. You may see it sold as ChatGPT SEO, GEO or AI search optimization. We say AEO, short for Answer Engine Optimization, because the prize is a place inside one answer. There is no page two to climb from, and often nothing to click.'],
     ['Can we pay ChatGPT to recommend us?', 'No. Ads are labeled, sold separately and kept apart from the answer. If somebody offers you a paid place inside a recommendation, ask them to show you where OpenAI sells it.'],
     ['ChatGPT says something untrue about us. Can you get it removed?', 'There is no edit button for an answer. We find what it was quoting and correct that: your own page, your Business Hub profile, or the listing or article with the old fact in it. Then we keep asking until the new version shows up, or until we know which source is still wrong.'],
     ['We already pay for a tracking tool. What would you add?', 'The work. A [tracker](/Blog-Page/best-aeo-trackers) tells you that the number moved. It won\'t write the page, call your hosting company or talk an editor into correcting a comparison. Keep the tool if you like it.'],

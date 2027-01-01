@@ -2,7 +2,7 @@
 export default {
   path: 'perplexity-seo-aeo', group: 'assistants', shape: 'star', name: 'Perplexity', card: 'Be the source people check', foot: 'Perplexity AEO', seo: 2,
   title: 'Perplexity SEO Agency | Expert AEO Services for B2B',
-  desc: 'Perplexity SEO agency for B2B brands. See which companies Perplexity cites in your market, then let our AEO specialists get you cited. Free call.',
+  desc: 'Perplexity AEO agency for B2B brands. See which companies Perplexity cites in your market, then let our AEO specialists get you cited. Free call.',
   h1: 'Best Perplexity AEO Services',
   lede: 'Perplexity puts numbered sources beside every answer, so anybody can check where a claim came from. That suits companies with real evidence and exposes the ones without it. Our Perplexity AEO services find the questions you should be a source for, then build the pages that deserve the number.',
   cta: 'Book my free Perplexity check', terms: ['Perplexity', 'Perplexity AEO', 'AEO services'],
@@ -108,7 +108,7 @@ export default {
     ['How quickly can a brand new page be cited?', 'The company says a page can enter its index minutes after being crawled. Being picked is slower, because the page then has to beat everything else on that question. New evidence tends to have less competition than a new opinion.'],
     ['We\'d like to keep AI robots out. Can we block it?', 'Partly. robots.txt works on PerplexityBot. Perplexity-User needs a firewall rule, since it generally ignores robots.txt. Before you add one, picture a buyer pasting in your address and asking what you do. With the rule in place, they get somebody else\'s description of you.'],
     ['Does schema help here?', 'We have found nothing from Perplexity that says it uses structured data, so we don\'t sell it as a way in. We still add it, because it lets other systems, Google\'s included, read your prices, dates and authors without guessing. For this assistant, the sentences matter more.'],
-    ['Is "Perplexity SEO" something different from what you do?', 'No, it\'s the same work. Perplexity SEO is simply the older word stretched over a new thing, and plenty of buyers search for it. We say AEO because there are no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
+    ['We were quoted for "Perplexity SEO". Is that something different?', 'No, it\'s the same work under an older word. We say AEO because there are no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
     ['Our tracker already shows we\'re not cited. Now what?', 'Now somebody has to read the pages that are, work out what yours lacks, and write it. That is the part we do. If you don\'t have a tracker, [some of the free ones](/Blog-Page/free-aeo-trackers) are good enough to begin with.'],
     ['Will the work carry over to ChatGPT and Google?', 'Some of it. Clear sections and sourced claims help everywhere. The sites each assistant likes to cite are different, so a mention that earns you a place here may do nothing elsewhere. That is why we check each one on its own.'],
     ['Do you sell this on its own?', 'No, it comes with our normal plans: $1,999, $2,999 or $4,499 a month, billed monthly. On Core you can make Perplexity one of your two assistants. [Here is what each plan includes](/Pricing-page).']]},

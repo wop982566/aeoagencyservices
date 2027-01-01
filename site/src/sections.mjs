@@ -59,15 +59,8 @@ export function sections(h) {
   /* ---------- pages ---------- */
   const faqc = (c, form) => faq(c.faq) + (form ? offer(form === 1 ? {} : form) : cta(c.c));
   const H = c => hero(c, {tag: LIVE, b: heroBtns(c.cta)});
-  const PX = copy.SERVICE['perplexity-seo-aeo'], UK = copy.PLACE['aeo-uk'], HM = copy.SERVICE[''], {WHY, ABOUT, PRICING} = copy;
+  const HM = copy.SERVICE[''], {WHY, ABOUT, PRICING} = copy;
   const pages = {
-    perplexity: () => { const c = {...PX, s: {...PX.s, p: P.PXX.intro}, a: {...PX.a, t: P.PXX.t}}; return H(c) + xray(c, mockPx) + strip('Is Perplexity citing you, or someone else?', 'Enter your website and we\'ll check the questions that matter in your market.') + reasons(c.w) + manifest(c) + swap(c) + quoteBig(c.q, 1) + faqc(c) },
-    chatgpt: () => { const c = P.GPT; return H(c) + twoWays(c.two) + thread(c) + manifest(c) + reasons(c.w, '') + swap(c) + quoteBig(c.q, 0) + faqc(c) },
-    shopify: () => { const c = P.SHOP; return H(c) + xray(c, mockShop) + path(c.path) + strip('Which of your products does AI recommend?', 'Enter your store address. We\'ll find the questions shoppers ask and see who gets suggested.') + manifest(c) + reasons(c.w) + swap(c) + quoteRows(c.q) + faqc(c) },
-    wordpress: () => { const c = P.WP; return H(c) + kit(c.kit) + xray(c, mockWp) + gap(c.gap) + reasons(c.w) + manifest(c) + swap(c) + quoteBig(c.q, 2) + faqc(c) },
-    cbd: () => { const c = P.CBD; return H(c) + claims(c.say) + intro(c.i) + label(c) + wins(c.r) + benefits(c.b, c.x) + quoteRows(c.q) + faqc(c) },
-    australia: () => { const c = P.AU; return H(c) + zones(c.zone) + intro(c.i) + ledger(c) + wins(c.r) + benefits(c.b, c.x) + quoteBig(c.q, 1) + faqc(c) },
-    europe: () => { const c = P.EU; return H(c) + langs(c.lang) + intro(c.i) + bento(c) + wins(c.r) + benefits(c.b, c.x) + quoteRows(c.q) + faqc(c) },
     why: () => { const c = WHY, y = P.WHYX; return hero(c, {tag: LIVE, b: heroBtns()})
       + sec(`<div class="two"><div class="stk"><p class="tag">${y.tag}</p><h2>${y.h}</h2><p>${y.p}</p>${btn(BOOKT, '/book-a-call', 'g')}</div><ol class="ask7">${y.q.map(([q, a]) => `<li><h3>${q}</h3><p>${md(a)}</p></li>`).join('')}</ol></div>`)
       + sec(hd(c.m.tag, c.m.h, c.m.p) + `<div class="n3">${[['5', 0], ['1st', 1], ['400%+', 2]].map(([n, i]) => `<article><p aria-hidden="true">${n}</p><h3>${c.f[i][0]}</h3><p>${c.f[i][1]}</p></article>`).join('')}</div>`)
@@ -82,7 +75,6 @@ export function sections(h) {
       + `<div id="team"></div>` + sec(`<div class="tmx"><div class="hd2" style="margin:0"><p class="tag">${c.t.tag}</p><h2>${c.t.h}</h2><p>Two names you'll hear a lot. Behind them is a team spread across time zones.</p></div><div class="tm">${c.p.map(([i, n, r], j) => `<a${j ? '' : ' href="https://in.linkedin.com/in/tanuj-sarva"'}><img src="/img/${i}.webp" alt="${n}, ${r}" width="600" height="750" loading="lazy" decoding="async"><span><b style="color:var(--ink)">${n}</b>${r}</span></a>`).join('')}</div></div>`)
       + sec(`<div class="two"><div class="hd2" style="margin:0"><h2>${a.where.h}</h2></div><dl class="whr">${a.where.rows.map(([x, y]) => `<div><dt>${x}</dt><dd>${md(y)}</dd></div>`).join('')}</dl></div>`)
       + faq(c.faq) + offer() },
-    uk: body => body.replace('<!--phrases-->', phrases(P.UKX)),
     pricing: () => { const c = PRICING; return hero(c, {tag: LIVE, b: `<div class="row">${btn('Compare the plans', '#plans', 'g')}${btn('See where you stand first', REPORT_URL, 'o na')}</div><p class="fine">Billed monthly. No setup fee.</p>`})
       + `<section class="s" id="plans"><div class="w"><div class="in">${hd('Pricing', c.h, c.p)}<div class="pk"><label for="pk">How many buyer questions do you want to show up for?</label><input id="pk" type="range" min="1" max="60" value="20"><output for="pk" id="pko"><b>20 questions.</b> Pro covers that.</output></div>
 <div class="pl">${PLANS.map(p => `<article class="${p.top ? 'top' : ''}">${p.top ? '<p class="flag">Recommended</p>' : ''}<div style="display:grid;gap:8px"><h3>${p.n} plan</h3><p>${p.who}</p></div><p class="pz">${usd(p.price)} <small>per month</small></p><p class="vl">${p.sum}</p>${btn(`Book a call about ${p.n}`, CAL + '?plan=' + p.n, p.top ? 'g' : 'l')}<ul class="ck">${p.li.map(x => `<li><span>${bold(x)}</span></li>`).join('')}</ul></article>`).join('')}</div><p class="trm">${TERMS}</p></div></div></section>`
