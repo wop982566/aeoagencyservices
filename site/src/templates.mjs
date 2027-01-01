@@ -6,7 +6,7 @@ import {AUTHOR,EDITORIAL,person} from '../content/author.mjs';
 import {LINKS} from '../content/links.mjs';
 const LIVEP=new Set(['','services','why-choose-us','Pricing-page','free-ai-visibility-report','perplexity-seo-aeo','chatgpt-seo-aeo','aeo-uk','aeo-australia','aeo-agency-europe','aeo-shopify','aeo-wordpress','cbd-aeo',...SERVICE_PAGES.map(c=>c.path)]);
 import fs from 'node:fs';
-import {CAL,HOW,SPOTS,QUOTES,REASSURE,PROMPTS,SERVICE,PLACE,WHY,ABOUT,PRICING,CONTACT,BOOK,NF} from '../content/copy.mjs';
+import {CAL,HOW,SPOTS,QUOTES,REASSURE,PROMPTS,SERVICE,WHY,ABOUT,PRICING,CONTACT,BOOK,NF} from '../content/copy.mjs';
 import {POSTS} from '../content/posts.mjs';
 import {article,words} from './article.mjs';
 import {promptFor,ASKS,mdPath,FACTS} from './agents.mjs';
@@ -199,7 +199,7 @@ ${book?'':`<div class="mb">${/^Blog|^About|^ai-|^author|^how-we/.test(path)?btn(
 <script src="/app.js" defer></script>${path.startsWith('Blog-Page/')?'\n<script src="/post.js" defer></script>':''}${cs==1||cs==4?'\n<script src="/pages.js" defer></script>':cs==2?'\n<script src="/report.js" defer></script>':cs==3?'\n<script src="/book.js" defer></script>':''}
 </body>
 </html>`}
-const X=sections({date,lin,md,ic,btn,sec,hd,px,hero,ck,faq,cta,stats,esc,ei,LIVE,BOOKT,QUOTES,CAL,clock,copy:{SERVICE,PLACE,WHY,ABOUT,PRICING}});
+const X=sections({date,lin,md,ic,btn,sec,hd,px,hero,ck,faq,cta,stats,esc,ei,LIVE,BOOKT,QUOTES,CAL,clock,copy:{SERVICE,WHY,ABOUT,PRICING}});
 // homepage: the quickest way to the page that fits
 const finder=()=>sec(hd('Find your page','Where do you want to be named?','The goal never changes. The work does, depending on where your buyers ask, what your site runs on, where you sell and what you sell.')+`<div class="fd4">${[['assistants','Where buyers ask',c=>c.name+' AEO',6],['platforms','What you run on',c=>'AEO for '+c.name,6],['markets','Where you sell',c=>'AEO '+(c.short||c.name),6],['industries','Who you sell to',c=>c.foot||c.name,6]].map(([g,t,f,n])=>SERVICES_ALL[g].length?`<div><h3>${t}</h3><ul>${SERVICES_ALL[g].slice(0,n).map(c=>`<li><a href="/${c.path}">${mini(c.shape)}${f(c)}</a></li>`).join('')}</ul><a class="mal" href="/services#${g}">${GROUPS[g][0]}${ic('arr','')}</a></div>`:'').join('')}</div>`);
 const SV=blocks({md,ic,btn,sec,hd,px,hero,ck,faq,cta,stats,esc,ei,LIVE,BOOKT,QUOTES,CAL,clock},X);

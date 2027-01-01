@@ -1,6 +1,6 @@
 // Everything AI agents read: Markdown copies, llms.txt, facts, discovery file, agent page.
 import {SERVICES_ALL} from '../content/services/index.mjs';
-import {SERVICE,PLACE,CONTACT,CAL} from '../content/copy.mjs';
+import {SERVICE,CONTACT,CAL} from '../content/copy.mjs';
 import {PLANS as LIST,TERMS} from '../content/plans.mjs';
 import {POSTS} from '../content/posts.mjs';
 import {AUTHOR,EDITORIAL} from '../content/author.mjs';
