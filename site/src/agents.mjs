@@ -4,7 +4,7 @@ import {POSTS} from '../content/posts.mjs';
 export const SITE='https://aeoagencyservices.com';
 const VOID=/^(br|img|input|hr|meta|link|use|path|rect|animate|animateMotion|animateTransform|line|stop|circle|polygon)$/i;
 const SKIP=/^(script|style|svg|canvas|button|form|nav|dialog|label|input)$/;
-const SKIPC=/\b(rs|fin|rm|rb|toc|bs|pk|ps|mb|tag|ck2r|ckr|qz|vz|ai|flag|aks)\b/;
+const SKIPC=/\b(rs|fin|rm|rb|toc|bs|pk|ps|mb|tag|ck2r|ckr|qz|vz|ai|flag|aks|qk)\b/;
 const ent=s=>s.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&copy;/g,'(c)').replace(/&[lr]arr;/g,'');
 /* small HTML -> Markdown converter for our own, well-formed markup */
 export function toMd(html){let out='',skip=0,list=[],row=null,tbl=null,href=[],bold=0;const stack=[];

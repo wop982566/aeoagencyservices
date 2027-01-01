@@ -134,7 +134,7 @@ export const ABOUT={title:'About Web of Picasso | Leading AEO & Digital Agency T
 
 export const PRICING={title:'Answer Engine Optimization Agency | AEO Services USA',desc:'AEO plans from $1,399 per month: optimized pages, new content, tracked prompts and weekly reports. Compare Core, Pro and Elite.',shape:'bird,bars',
  h1:'Choose the Right AI Search Optimization Plan for Your Business',
- lede:'Three monthly plans, from $1,399. Each one covers the content, schema and tracking that get you cited by ChatGPT, Perplexity and other AI platforms. Your data and strategy stay private.',
+ lede:'Three monthly plans. Each one covers the content, schema and tracking that get you cited by ChatGPT, Perplexity and other AI platforms. Your data and strategy stay private.',
  h:'Choose the perfect plan for your business',p:'Each square is one page, article or prompt per month.',
  plans:[['Core','$1,399','You want to prove AEO works on ChatGPT and Perplexity first.',3,10,10,'ChatGPT and Perplexity',0,'About $140 per new piece, with the page work and tracking included'],['Pro','$1,899','You are growing, and your buyers use more than one assistant.',7,21,20,'ChatGPT, Perplexity, Claude and Grok',1,'About $90 per new piece, and twice the platforms of Core'],['Elite','$2,399','You want to own your category on every AI platform.',15,45,45,'All platforms',0,'About $53 per new piece, the lowest of the three']],
  q:{h:'What our customers say about us',p:'One reports 400% ROI in the first year. Another went from zero AI mentions to 70% of relevant ChatGPT answers.'},
@@ -158,4 +158,6 @@ export const BOOK={title:'Book a Free AEO Consultation | Web of Picasso',desc:'B
  st:[['40+',40,'Brands scaled in AI search'],['3.2×',3.2,'Average lift in AI answer citations'],['14 days',14,'To first measurable wins']]};
 export const NF={title:'404',desc:'404',shape:'bird,n404',h1:"Uh-Oh! You've Hit a Dead End.",lede:"That page doesn't exist, or it moved. These are the places people usually want."};
 
+// Real number of new clients you can still take, per quarter. Lower it when someone signs. A quarter with no number shows "Now booking Q2".
+export const SPOTS={'2027-Q1':3};
 export const HOW={tag:'What happens after you book',s:[['We check where you stand',"On the call, we ask the assistants your buyers' questions and show you who they name."],['We fix what is missing','Content, schema and outside mentions, starting with the moves most likely to get you cited.'],['You watch it work','You get a report every week. Most businesses see their first AI citations in 30 to 60 days.']]};

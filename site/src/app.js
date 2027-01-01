@@ -30,11 +30,11 @@ class Px{
   this.aim(!this.p.length);if(this.o.amb!='0')this.field();if(still.matches||off)this.draw(1)}
  aim(first){const s=S[this.names[this.k]],[c,ox,oy]=this.place(s),L=this.cells(this.names[this.k]);this.s=s;this.cs=c;this.ox=ox;this.oy=oy;
   const P=this.p,now=this.t;
-  L.forEach((q,i)=>{const hx=ox+q[0]*c,hy=oy+q[1]*c;let p=P[i];
-   if(!p){const a=Math.random()*6.28,d=80+Math.random()*260;p=P[i]={x:hx+Math.cos(a)*d+(first?120:0),y:hy+Math.sin(a)*d,vx:0,vy:0,a:0,l:0};p.s=now+(first?q[0]/s.w*.55+Math.random()*.45:Math.random()*.4)}
-   else if(p.hx!=null&&!first&&this.morph){p.s=now+Math.random()*.55;p.vx+=(Math.random()-.5)*16;p.vy+=(Math.random()-.5)*16}
+  L.forEach((q,i)=>{const hx=ox+q[0]*c,hy=oy+q[1]*c;let p=P[i];if(p&&p.hx!=null&&!this.morph){p.x+=hx-p.hx;p.y+=hy-p.hy}
+   if(!p){const a=Math.random()*6.28,d=80+Math.random()*260;p=P[i]={x:hx+Math.cos(a)*d+(first?120:0),y:hy+Math.sin(a)*d,a:0};p.s=now+(first?q[0]/s.w*.55+Math.random()*.45:Math.random()*.4)}
+   else if(p.hx!=null&&!first&&this.morph){p.s=now+Math.random()*.55}
    p.hx=hx;p.hy=hy;p.tl=q[2];p.w=q[3];p.gx=q[0];p.gy=q[1];p.on=1;p.r=p.r||Math.random()});
-  for(let i=L.length;i<P.length;i++){P[i].on=0;P[i].vx+=(Math.random()-.5)*20;P[i].vy+=(Math.random()-.5)*20}this.morph=0}
+  for(let i=L.length;i<P.length;i++){P[i].on=0}this.morph=0}
  field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900;this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
   this.sg=Array.from({length:n?4:10},()=>this.spawn(Math.random()*3))}
  spawn(d){const{H,W}=this,n=innerWidth<=900,y0=n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-20))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
@@ -42,23 +42,19 @@ class Px{
    if(this.names.length>1&&!this.did&&this.t>1.9){this.did=1;this.k=1;this.morph=1;this.aim()}
    this.draw(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
  draw(dt){const{x,W,H,t,pal,cs:c,m}=this,st=still.matches||off;if(!W)return;x.clearRect(0,0,W,H);
-  const B=[[],[],[],[],[],[],[],[]],r=this.c.getBoundingClientRect(),nr=innerWidth<=900,sc=this.o.fly?Math.min(1,Math.max(0,(-r.top-(nr?H-380:0))/(nr?330:H*.85))):0,bd=this.names[this.k]=='bird';
+  const B=[[],[],[],[],[],[],[],[]],bd=this.names[this.k]=='bird';
   if(this.f)for(const a of this.f){const b=.5+.5*Math.sin(t*a[3]+a[2]);if(b>.35)B[Math.min(3,(b*a[4]*4)|0)].push(a[0],a[1],3+b*4*a[4]+1)}
   if(this.sg&&!st)for(const q of this.sg){if(t<q.d)continue;q.x-=q.v*dt;const ex=this.ox+this.s.w*c*.55;if(q.x<ex){if(q.y>this.oy&&q.y<this.oy+this.s.h*c)this.rip.push([q.x,q.y,t]);Object.assign(q,this.spawn(.3+Math.random()*2.4))}
    for(let i=0;i<7;i++){const gx=Math.round((q.x+i*10.5)/10.5)*10.5+4;if(gx<W)B[Math.max(0,6-i)].push(gx,q.y,7-i*.6)}}
   this.rip=this.rip.filter(q=>t-q[2]<1.3);
-  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*5.2),hinge=this.s.w*.53;
-  for(const p of this.p){let l=p.tl,hx=p.hx,hy=p.hy;
+  const sw=(t*.55%3.2)*this.s.w,ez=1-Math.exp(-dt*6.5);
+  for(const p of this.p){let l=p.tl;const hx=p.hx,hy=p.hy;
    if(st){p.x=hx;p.y=hy;p.a=p.on}else if(t>p.s||p.a>0){
-    if(p.w){const u=(hinge-p.gx)/hinge;hy+=fl*u*u*c*4.6-u*c*.9;hx+=Math.abs(fl)*u*c*.9}
-    if(this.o.px.startsWith('bird')&&this.k==0)hy+=Math.sin(t*2.6)*c*.35;
-    if(sc){const k=sc*sc;hx+=(p.r-.25)*k*420;hy-=(p.r*.7+.2)*k*340}
-    if(t>p.s||!p.on){const ax=p.on?(hx-p.x)*52:0,ay=p.on?(hy-p.y)*52:-30;p.vx=(p.vx+ax*dt)*.845;p.vy=(p.vy+ay*dt)*.845;p.a+=((p.on?1:0)-p.a)*Math.min(1,dt*(p.on?5:3))}
-    const dx=p.x-m.x,dy=p.y-m.y,d2=dx*dx+dy*dy;if(d2<8100){const d=Math.sqrt(d2)||1,k=(90-d)/90*9;p.vx+=dx/d*k;p.vy+=dy/d*k}
-    p.x+=p.vx*dt*14;p.y+=p.vy*dt*14;
-    const g=p.gx+p.gy*.6-sw;let ad=0;if(g<0&&g>-7)ad=bd?1+(g>-3):+(g>-4);
+    /* ease straight to the spot, no overshoot, then lock */
+    if(p.on){if(t>p.s){p.x+=(hx-p.x)*ez;p.y+=(hy-p.y)*ez;if(Math.abs(hx-p.x)+Math.abs(hy-p.y)<.4){p.x=hx;p.y=hy}p.a+=(1-p.a)*Math.min(1,dt*5)}}else p.a-=p.a*Math.min(1,dt*3);
+    const g=p.gx+p.gy*.6-sw;let ad=Math.hypot(p.x-m.x,p.y-m.y)<70?1:0;if(g<0&&g>-7)ad=Math.max(ad,bd?1+(g>-3):+(g>-4));
     for(const q of this.rip){const d=Math.hypot(p.x-q[0],p.y-q[1])-(t-q[2])*330;if(d<0&&d>-34)ad=Math.max(ad,bd?2:1)}l=bd?l+ad:Math.min(Math.max(l,6),l+ad)}
-   if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15)*(1-sc*.5))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+(c-z)/2,p.y+(c-z)/2,z)}
+   if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+(c-z)/2,p.y+(c-z)/2,z)}
   for(let i=0;i<8;i++){const b=B[i];if(!b.length)continue;x.fillStyle=pal[i];x.beginPath();for(let j=0;j<b.length;j+=3)x.rect(b[j],b[j+1],b[j+2],b[j+2]);x.fill()}
   const C=this.s.c;if(C&&this.did&&t>3)C.forEach((q,i)=>{const X=this.ox+q[0]*c,Y=this.oy+q[1]*c,k=(t*.7+i*.37)%1;x.strokeStyle=`rgba(201,247,225,${1-k})`;x.lineWidth=2;const R=c*(.8+k*3.4);x.strokeRect(X-R/2,Y-R/2,R,R);x.fillStyle='#fff';x.fillRect(X-c*.5,Y-c*.5,c,c)})}
 }
@@ -123,6 +119,13 @@ const mc=D.modelContext||navigator.modelContext;if(mc&&mc.registerTool){const b=
   {name:'get_facts',description:'Get Web of Picasso services, plans, prices, timelines and contact details.',inputSchema:{type:'object',properties:{}},annotations:R,execute:async()=>T(await J('facts.json'))},
   {name:'get_booking_link',description:'Get a link to book a free 30-minute call, opened on a date. The person picks the time and confirms.',inputSchema:{type:'object',properties:{website:{type:'string',description:"The company's website"},date:{type:'string',description:'Preferred day as YYYY-MM-DD'}}},annotations:R,execute:async({website,date})=>{const u=new URL('https://cal.com/webofpicasso/free-aeo-consultation');if(/^\d{4}-\d\d-\d\d$/.test(date||'')){u.searchParams.set('month',date.slice(0,7));u.searchParams.set('date',date)}if(website)u.searchParams.set('notes','Website: '+website);return T(u.href)}}
  ].forEach(t=>{try{const p=mc.registerTool(t);p&&p.catch&&p.catch(()=>{})}catch(e){}})}
+/* next open call, read live from the public booking calendar once the card is close. If it can't be read, the plain text stays. */
+const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')){let d=0;const o=new IntersectionObserver(E=>{if(d||!E.some(e=>e.isIntersecting))return;d=1;o.disconnect();
+ const n=Date.now(),day=t=>new Date(t).toISOString().slice(0,10),c=new AbortController;setTimeout(()=>c.abort(),5000);
+ fetch(`https://api.cal.com/v2/slots?username=webofpicasso&eventTypeSlug=free-aeo-consultation&start=${day(n)}&end=${day(n+1209600000)}`,{headers:{'cal-api-version':'2024-09-04'},signal:c.signal}).then(r=>r.json()).then(j=>{
+  const T=Object.values(j.data).flat().map(x=>new Date(x.start)).filter(t=>t>n).sort((a,b)=>a-b);if(!T.length)return;const a=T[0],k=T.filter(t=>t.toDateString()==a.toDateString()).length,
+   g=Math.round((new Date(a).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),w=g?g==1?'tomorrow':a.toLocaleDateString('en-US',{weekday:'short',month:g>6?'short':undefined,day:g>6?'numeric':undefined}):'today';
+  nc.forEach(e=>{$('b',e).textContent=`Next open call: ${w}, ${a.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;$('span',e).textContent=k>1?k+' times left':'Last one'})}).catch(()=>{})},{rootMargin:'500px'});nc.forEach(e=>o.observe(e))}
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this goes to your Formspark inbox.'});
 const go=()=>'requestIdleCallback'in window?requestIdleCallback(start,{timeout:900}):setTimeout(start,200);D.readyState=='complete'?go():addEventListener('load',go);
 })();
