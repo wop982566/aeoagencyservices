@@ -1,0 +1,116 @@
+/* Web of Picasso: every live element on the site. No libraries. Starts after the page has loaded. */
+(()=>{
+const D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let off=0;try{off=localStorage.getItem('motion')=='off'}catch(e){}const fields=[];
+const DARK=['#0f2b1f','#124030','#146044','#138157','#13a067','#13b973','#4fdba0','#c9f7e1'];
+const GREEN=['#11ad6b','#10a264','#0e945b','#0c7f4d','#0a6a40','#085233','#053a24','#03140c'];
+const S=window.WOP_SHAPES||{};
+
+/* ---------- pixel canvas: a shape built from squares that assembles, moves and reacts ---------- */
+class Px{
+ constructor(c){
+  this.c=c;this.x=c.getContext('2d');this.o=c.dataset;this.pal=this.o.pal=='green'?GREEN:DARK;
+  this.names=this.o.px.split(',');this.k=0;this.t=0;this.m={x:-999,y:-999};this.rip=[];this.p=[];this.sc=0;
+  new ResizeObserver(()=>this.size()).observe(c);
+  const h=c.parentElement;
+  if(matchMedia('(hover:hover)').matches){h.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();this.m={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});h.addEventListener('pointerleave',()=>this.m={x:-999,y:-999})}
+  h.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();this.rip.push([e.clientX-r.left,e.clientY-r.top,this.t])},{passive:true});
+  new IntersectionObserver(([e])=>{this.v=e.isIntersecting;this.v&&this.run()},{rootMargin:'80px'}).observe(c);
+  D.addEventListener('visibilitychange',()=>!D.hidden&&this.run());
+ }
+ cells(n){const s=S[n],r=[];for(let i=0;i<s.d.length;i++){const q=s.d[i];if(q=='.')continue;const w=q>='a',l=w?q.charCodeAt(0)-97:+q;r.push([i%s.w,i/s.w|0,l,w])}return r}
+ place(s){const W=this.W,H=this.H,o=this.o;let c,x,y;
+  if(o.fit=='fill'){c=W/s.w;return[c,0,(H-s.h*c)/2]}
+  if(o.fit=='mid'){if(innerWidth<=900){c=150/s.h;return[c,W*.07,26]}c=Math.min(Math.min(.24*innerWidth,310)*.86/s.w,H*.66/s.h);const f=this.c.parentElement.querySelector('form').offsetLeft;return[c,f-Math.min(.24*innerWidth,310)/2-s.w*c/2,(H-s.h*c)/2]}
+  if(innerWidth<=900){const a=o.bot?300:H;c=Math.min(W*.8/s.w,(a-50)/s.h);x=(W-s.w*c)/2;y=H-a+(a-s.h*c)/2-6}
+  else{const z=W*.415;c=Math.min(z/s.w,(H-96)/s.h,12.5);x=W-z-W*.03+(z-s.w*c)/2;y=(H-s.h*c)/2}
+  return[c,x,y]}
+ size(){const r=this.c.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);this.W=r.width;this.H=r.height;this.c.width=r.width*d;this.c.height=r.height*d;this.x.setTransform(d,0,0,d,0,0);
+  this.aim(!this.p.length);if(this.o.amb!='0')this.field();if(still.matches||off)this.draw(1)}
+ aim(first){const s=S[this.names[this.k]],[c,ox,oy]=this.place(s),L=this.cells(this.names[this.k]);this.s=s;this.cs=c;this.ox=ox;this.oy=oy;
+  const P=this.p,now=this.t;
+  L.forEach((q,i)=>{const hx=ox+q[0]*c,hy=oy+q[1]*c;let p=P[i];
+   if(!p){const a=Math.random()*6.28,d=80+Math.random()*260;p=P[i]={x:hx+Math.cos(a)*d+(first?120:0),y:hy+Math.sin(a)*d,vx:0,vy:0,a:0,l:0};p.s=now+(first?q[0]/s.w*.55+Math.random()*.45:Math.random()*.4)}
+   else if(p.hx!=null&&!first&&this.morph){p.s=now+Math.random()*.55;p.vx+=(Math.random()-.5)*16;p.vy+=(Math.random()-.5)*16}
+   p.hx=hx;p.hy=hy;p.tl=q[2];p.w=q[3];p.gx=q[0];p.gy=q[1];p.on=1;p.r=p.r||Math.random()});
+  for(let i=L.length;i<P.length;i++){P[i].on=0;P[i].vx+=(Math.random()-.5)*20;P[i].vy+=(Math.random()-.5)*20}this.morph=0}
+ field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900;this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
+  this.sg=Array.from({length:n?4:10},()=>this.spawn(Math.random()*3))}
+ spawn(d){const{H,W}=this,n=innerWidth<=900,y0=n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-20))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
+ run(){if(this.go||still.matches||off)return;this.go=1;let last=performance.now();const f=n=>{if(!this.v||D.hidden||off){this.go=0;return}const dt=Math.min((n-last)/1000,.05);last=n;this.t+=dt;
+   if(this.names.length>1&&!this.did&&this.t>1.9){this.did=1;this.k=1;this.morph=1;this.aim()}
+   this.draw(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
+ draw(dt){const{x,W,H,t,pal,cs:c,m}=this,st=still.matches||off;if(!W)return;x.clearRect(0,0,W,H);
+  const B=[[],[],[],[],[],[],[],[]],r=this.c.getBoundingClientRect(),nr=innerWidth<=900,sc=this.o.fly?Math.min(1,Math.max(0,(-r.top-(nr?H-380:0))/(nr?330:H*.85))):0,bd=this.names[this.k]=='bird';
+  if(this.f)for(const a of this.f){const b=.5+.5*Math.sin(t*a[3]+a[2]);if(b>.35)B[Math.min(3,(b*a[4]*4)|0)].push(a[0],a[1],3+b*4*a[4]+1)}
+  if(this.sg&&!st)for(const q of this.sg){if(t<q.d)continue;q.x-=q.v*dt;const ex=this.ox+this.s.w*c*.55;if(q.x<ex){if(q.y>this.oy&&q.y<this.oy+this.s.h*c)this.rip.push([q.x,q.y,t]);Object.assign(q,this.spawn(.3+Math.random()*2.4))}
+   for(let i=0;i<7;i++){const gx=Math.round((q.x+i*10.5)/10.5)*10.5+4;if(gx<W)B[Math.max(0,6-i)].push(gx,q.y,7-i*.6)}}
+  this.rip=this.rip.filter(q=>t-q[2]<1.3);
+  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*5.2),hinge=this.s.w*.53;
+  for(const p of this.p){let l=p.tl,hx=p.hx,hy=p.hy;
+   if(st){p.x=hx;p.y=hy;p.a=p.on}else if(t>p.s||p.a>0){
+    if(p.w){const u=(hinge-p.gx)/hinge;hy+=fl*u*u*c*4.6-u*c*.9;hx+=Math.abs(fl)*u*c*.9}
+    if(this.o.px.startsWith('bird')&&this.k==0)hy+=Math.sin(t*2.6)*c*.35;
+    if(sc){const k=sc*sc;hx+=(p.r-.25)*k*420;hy-=(p.r*.7+.2)*k*340}
+    if(t>p.s||!p.on){const ax=p.on?(hx-p.x)*52:0,ay=p.on?(hy-p.y)*52:-30;p.vx=(p.vx+ax*dt)*.845;p.vy=(p.vy+ay*dt)*.845;p.a+=((p.on?1:0)-p.a)*Math.min(1,dt*(p.on?5:3))}
+    const dx=p.x-m.x,dy=p.y-m.y,d2=dx*dx+dy*dy;if(d2<8100){const d=Math.sqrt(d2)||1,k=(90-d)/90*9;p.vx+=dx/d*k;p.vy+=dy/d*k}
+    p.x+=p.vx*dt*14;p.y+=p.vy*dt*14;
+    const g=p.gx+p.gy*.6-sw;let ad=0;if(g<0&&g>-7)ad=bd?1+(g>-3):+(g>-4);
+    for(const q of this.rip){const d=Math.hypot(p.x-q[0],p.y-q[1])-(t-q[2])*330;if(d<0&&d>-34)ad=Math.max(ad,bd?2:1)}l=bd?l+ad:Math.min(Math.max(l,6),l+ad)}
+   if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15)*(1-sc*.5))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+(c-z)/2,p.y+(c-z)/2,z)}
+  for(let i=0;i<8;i++){const b=B[i];if(!b.length)continue;x.fillStyle=pal[i];x.beginPath();for(let j=0;j<b.length;j+=3)x.rect(b[j],b[j+1],b[j+2],b[j+2]);x.fill()}
+  const C=this.s.c;if(C&&this.did&&t>3)C.forEach((q,i)=>{const X=this.ox+q[0]*c,Y=this.oy+q[1]*c,k=(t*.7+i*.37)%1;x.strokeStyle=`rgba(201,247,225,${1-k})`;x.lineWidth=2;const R=c*(.8+k*3.4);x.strokeRect(X-R/2,Y-R/2,R,R);x.fillStyle='#fff';x.fillRect(X-c*.5,Y-c*.5,c,c)})}
+}
+
+/* ---------- live cards: run only while on screen ---------- */
+const live={
+ ans(el){const C=JSON.parse(el.dataset.c),T=$$('.at>span',el);let i=-1,h;
+  const next=()=>{i=(i+1)%C.length;const c=C[i];el.classList.remove('go');T.forEach((t,j)=>t.classList.toggle('on',j==c.e));
+   $('.aq',el).textContent=c.q;const a=$('.aa',el);a.textContent='';let n=0;c.a.split(/(\*[^*]+\*| )/).forEach(w=>{if(!w)return;if(w==' '){a.append(' ');return}const s=D.createElement(w[0]=='*'?'mark':'span');s.textContent=w.replace(/\*/g,'');const k=D.createElement('w');k.style.setProperty('--i',n++);k.append(s);a.append(k)});
+   const s=$('.as',el);s.textContent='';c.s.forEach((x,j)=>{const k=D.createElement('span');k.textContent=x;k.style.setProperty('--i',j);s.append(k)});void el.offsetWidth;el.classList.add('go')};
+  return{on(){next();h=setInterval(next,7400)},off(){clearInterval(h)}}},
+ rank(el){const L=$$('li',el),F=[[3,0,1,2],[2,0,1,3],[1,0,2,3],[0,1,2,3],[0,1,2,3]],V=[[14,41,29,16],[24,37,26,13],[33,34,22,11],[46,27,17,10],[52,24,15,9]];let i=0,h;
+  const st=()=>{L.forEach((l,j)=>{l.style.setProperty('--r',F[i][j]);l.style.setProperty('--v',V[i][j]/56);$('b',l).textContent=F[i][j]+1;$('em',l).textContent=V[i][j]+'%'});i=(i+1)%F.length};
+  return{on(){i=0;st();h=setInterval(st,1900)},off(){clearInterval(h)}}},
+ num(el){let d;return{on(){if(d)return;d=1;$$('[data-n]',el).forEach(b=>{const f=b.textContent,n=+b.dataset.n,t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/1100),e=1-(1-k)**4;b.textContent=f.replace(/[\d,.]+/,Math.round(n*e).toLocaleString('en-US'));k<1?requestAnimationFrame(s):b.textContent=f};requestAnimationFrame(s)})},off(){}}},
+ heat(el){const c=$('canvas',el),x=c.getContext('2d'),R=6,N=18;let h,t=0;const sd=(a,b)=>{const v=Math.sin(a*12.9+b*78.2)*43758.5;return v-Math.floor(v)};
+  const dr=()=>{const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!=W*d){c.width=W*d;c.height=H*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const g=4,w=(W-g*(N-1))/N,hh=(H-8*(R-1))/R,P=['#e7efea','#c4ead6','#8fdcb6','#4fcb92','#13b973','#0f8a57'];
+   for(let r=0;r<R;r++)for(let k=0;k<N;k++){const a=Math.min(1,Math.max(0,(t-k*1.5-r*.8)/5)),v=a*(.12+k/N*.8+sd(r,k)*.34-.1)*5;let l=Math.max(0,Math.min(5,Math.round(v)));if(t>36&&sd(r+((t/5)|0),k)>.93)l=Math.min(5,l+1);x.fillStyle=P[l];x.fillRect(k*(w+g),r*(hh+8),w,hh)}t+=.5;if(t>110)t=0};
+  if(still.matches)t=40;dr();return{on(){h=setInterval(dr,70)},off(){clearInterval(h)}}},
+ svg(el){const s=$$('svg',el);s.forEach(x=>x.pauseAnimations());return{on(){s.forEach(x=>x.unpauseAnimations())},off(){s.forEach(x=>x.pauseAnimations())}}},
+ ps(el){const Q=JSON.parse(el.dataset.q),I=['oa','px','gg','cp','cl'];[0,1].forEach(r=>{const d=D.createElement('div');[...Q.keys(),...Q.keys()].forEach(i=>{if(i%2!=r)return;const s=D.createElement('span');s.innerHTML=`<i class="ei"><svg><use href="#${I[(i+r)%5]}"/></svg></i>`;s.append(Q[i]);d.append(s)});el.append(d)});return{on(){},off(){}}}
+};
+function start(){
+ $$('canvas[data-px]').forEach(c=>fields.push(new Px(c)));
+ const M=new Map,io=new IntersectionObserver(E=>E.forEach(e=>{const c=M.get(e.target);e.target.classList.toggle('on',e.isIntersecting);if((still.matches||off)&&e.target.dataset.live!='num')return;e.isIntersecting?c&&c.on():c&&c.off()}),{threshold:.25});
+ $$('[data-live]').forEach(e=>{const f=live[e.dataset.live];M.set(e,f?f(e):null);io.observe(e)});
+
+ const mo=$('#mo'),sync=()=>{D.documentElement.classList.toggle('calm',!!off);mo.textContent=off?'Play animations':'Pause animations';mo.setAttribute('aria-pressed',!!off)};sync();
+ mo.onclick=()=>{off=!off;try{localStorage.setItem('motion',off?'off':'on')}catch(e){}sync();fields.forEach(f=>off?setTimeout(()=>f.draw(1),60):f.v&&f.run());M.forEach((c,e)=>{if(c&&e.classList.contains('on')&&e.dataset.live!='num')off?c.off():c.on()})};
+ /* phone booking bar: appears once the hero button has scrolled away */
+ const mb=$('.mb'),hb=$('.ht .b');if(mb){const c=$('.ct');let a=1,b=0;const u=()=>mb.classList.toggle('on',!a&&!b);if(hb){new IntersectionObserver(([e])=>{a=e.isIntersecting||e.boundingClientRect.top>0;u()}).observe(hb)}else{const f=()=>{a=scrollY<innerHeight*.9;u()};addEventListener('scroll',f,{passive:true});f()}if(c)new IntersectionObserver(([e])=>{b=e.isIntersecting||e.boundingClientRect.top<0;u()}).observe(c);u()}
+}
+/* ---------- small helpers that should work straight away ---------- */
+const bs=$('#find');if(bs)bs.addEventListener('input',()=>{const q=bs.value.trim().toLowerCase();let n=0;$$('.pc').forEach(c=>{const v=c.textContent.toLowerCase().includes(q);c.hidden=!v;c.style.display=v?'':'none';n+=v});$('#found').textContent=q?n+(n==1?' article':' articles'):''});
+/* carry the visitor's website through to the booking page */
+const site=new URLSearchParams(location.search).get('site')||'';const cal=$('#cal');
+if(cal){const base=cal.dataset.url,G=$('.cg7',cal),T=$('.mo b',cal),[pv,nx]=$$('.mo button',cal),now=new Date;let y=now.getFullYear(),m=now.getMonth();const z=n=>String(n).padStart(2,'0');
+ const dr=()=>{T.textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});$$('a,i',G).forEach(e=>e.remove());const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(let i=0;i<f;i++)G.append(D.createElement('i'));for(let d=1;d<=n;d++){const t=new Date(y,m,d),w=t.getDay(),ok=t>now&&w&&w<6,e=D.createElement(ok?'a':'i');e.textContent=d;if(ok){e.href=`${base}?month=${y}-${z(m+1)}&date=${y}-${z(m+1)}-${z(d)}${site?'&notes='+encodeURIComponent('Website: '+site):''}`;e.setAttribute('aria-label',t.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', see times')}G.append(e)}pv.disabled=y==now.getFullYear()&&m==now.getMonth();nx.disabled=(y-now.getFullYear())*12+m-now.getMonth()>=2};
+ try{$('#tz').textContent='Times show in your time zone, '+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ').split('/').pop()+'.'}catch(e){}pv.onclick=()=>{m--;if(m<0){m=11;y--}dr()};nx.onclick=()=>{m++;if(m>11){m=0;y++}dr()};if(new Date(y,m+1,0).getDate()-now.getDate()<4){m++;if(m>11){m=0;y++}}dr();if(site){const e=$('#site');e.textContent=`We'll look at ${site} together on the call.`;e.hidden=false}}
+
+/* plan finder */
+const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=20?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} questions.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} question${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
+/* remember what someone typed in the contact form if they leave and come back */
+$$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
+/* blog cover glides into the article header */
+$$('.pc h3 a').forEach(a=>a.addEventListener('click',()=>{const i=a.closest('.pc').querySelector('.cv img');i.style.viewTransitionName='cover'}));
+/* site search: opens with the button or the / key, index loads on first use */
+const sb=$('.sb');let sd,ix;const look=async()=>{if(!sd){sd=D.createElement('dialog');sd.className='sd';sd.setAttribute('aria-label','Search the site');sd.innerHTML='<form method="dialog"><input type="search" placeholder="Search pages and articles" aria-label="Search pages and articles"><button class="x" aria-label="Close search">Close</button></form><ul></ul>';D.body.append(sd);const q=$('input',sd),l=$('ul',sd);
+  const dr=()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const m=(ix||[]).filter(x=>w.every(k=>(x[1]+' '+x[2]).toLowerCase().includes(k))).slice(0,7);l.textContent='';m.forEach(x=>{const i=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');a.href=base+x[0];a.append(x[1]);s.textContent=x[2];a.append(s);i.append(a);l.append(i)});if(!m.length&&ix){const i=D.createElement('li');i.className='no';i.textContent='Nothing matches. Try a shorter word, like pricing or schema.';l.append(i)}};
+  q.addEventListener('input',dr);sd.addEventListener('click',e=>{if(e.target==sd)sd.close()});sd.addEventListener('keydown',e=>{const A=$$('a',sd),i=A.indexOf(D.activeElement);if(e.key=='ArrowDown'){e.preventDefault();(A[i+1]||A[0]||q).focus()}if(e.key=='ArrowUp'){e.preventDefault();(i>0?A[i-1]:q).focus()}if(e.key=='Enter'&&D.activeElement==q){e.preventDefault();A[0]&&A[0].click()}});
+  const sc=$('script[src$="app.js"]').getAttribute('src'),base=sc.startsWith('/')?'':sc.replace('app.js','');sd.showModal();q.focus();ix=await fetch(sc.replace('app.js','search.json')).then(r=>r.json()).catch(()=>[]);dr()}else{sd.showModal();$('input',sd).select()}};
+if(sb){sb.onclick=look;addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName)){e.preventDefault();look()}})}
+const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this goes to your Formspark inbox.'});
+const go=()=>'requestIdleCallback'in window?requestIdleCallback(start,{timeout:900}):setTimeout(start,200);D.readyState=='complete'?go():addEventListener('load',go);
+})();
