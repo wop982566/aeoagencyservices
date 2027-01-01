@@ -1,0 +1,1009 @@
+{
+ "https://aeoagencyservices.com/": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/",
+  "file": "crawl/pages/index.html",
+  "size": 557205,
+  "insitemap": true,
+  "nlinks": 26,
+  "title": "AEO SEO Services | #1 Answer Engine Optimization Agency USA",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/perplexity-seo-aeo": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/perplexity-seo-aeo",
+  "file": "crawl/pages/perplexity-seo-aeo.html",
+  "size": 460200,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Perplexity SEO Agency | Expert AEO Services for B2B",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/perplexity-seo-aeo"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/chatgpt-seo-aeo": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/chatgpt-seo-aeo",
+  "file": "crawl/pages/chatgpt-seo-aeo.html",
+  "size": 460378,
+  "insitemap": true,
+  "nlinks": 21,
+  "title": "ChatGPT SEO Agency | AEO Services That Drive 3x Leads",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/chatgpt-seo-aeo"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/aeo-shopify": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/aeo-shopify",
+  "file": "crawl/pages/aeo-shopify.html",
+  "size": 459716,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Leading AEO Firm for Shopify | Best Shopify AEO Services & Specialists",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/aeo-shopify"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/aeo-wordpress": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/aeo-wordpress",
+  "file": "crawl/pages/aeo-wordpress.html",
+  "size": 462248,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Leading AEO Firm for WordPress | Best WordPress AEO Services & Specialists",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/aeo-wordpress"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/why-choose-us": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/why-choose-us",
+  "file": "crawl/pages/why-choose-us.html",
+  "size": 414035,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Why Choose Us - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/why-choose-us"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/aeo-uk": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/aeo-uk",
+  "file": "crawl/pages/aeo-uk.html",
+  "size": 431499,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Top AEO Services UK | Expert AEO Agency United Kingdom",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/aeo-uk"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/cbd-aeo": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/cbd-aeo",
+  "file": "crawl/pages/cbd-aeo.html",
+  "size": 432043,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "CBD AEO Agency | Answer Engine Optimization for CBD Brands",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/cbd-aeo"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/aeo-australia": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/aeo-australia",
+  "file": "crawl/pages/aeo-australia.html",
+  "size": 432309,
+  "insitemap": true,
+  "nlinks": 21,
+  "title": "AEO Services Australia | Leading Answer Engine Optimization",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/aeo-australia"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/aeo-agency-europe": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/aeo-agency-europe",
+  "file": "crawl/pages/aeo-agency-europe.html",
+  "size": 432606,
+  "insitemap": true,
+  "nlinks": 21,
+  "title": "Best AEO Agency Europe | Leading Answer Engine Optimization Services",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/aeo-agency-europe"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/About-page": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/About-page",
+  "file": "crawl/pages/About-page.html",
+  "size": 362820,
+  "insitemap": true,
+  "nlinks": 21,
+  "title": "About Web of Picasso | Leading AEO & Digital Agency Team",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/About-page"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page",
+  "file": "crawl/pages/Blog-Page.html",
+  "size": 518325,
+  "insitemap": true,
+  "nlinks": 54,
+  "title": "AEO Blog | Answer Engine Optimization Tips | Web of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Contact-Page": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Contact-Page",
+  "file": "crawl/pages/Contact-Page.html",
+  "size": 296239,
+  "insitemap": true,
+  "nlinks": 19,
+  "title": "Contact Us | Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Contact-Page"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/404-page": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/404-page",
+  "file": "crawl/pages/404-page.html",
+  "size": 286704,
+  "insitemap": true,
+  "nlinks": 19,
+  "title": "404",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/404-page"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Terms-&-conditions": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Terms-&-conditions",
+  "file": "crawl/pages/Terms-&-conditions.html",
+  "size": 292422,
+  "insitemap": true,
+  "nlinks": 19,
+  "title": "Terms & Conditions | Web of Picasso AEO Agency Legal Terms",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Terms-&-conditions"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Privacy-policy": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Privacy-policy",
+  "file": "crawl/pages/Privacy-policy.html",
+  "size": 277041,
+  "insitemap": true,
+  "nlinks": 20,
+  "title": "Privacy Policy | Web of Picasso AEO Agency Protection",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Privacy-policy"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/book-a-call": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/book-a-call",
+  "file": "crawl/pages/book-a-call.html",
+  "size": 297831,
+  "insitemap": true,
+  "nlinks": 19,
+  "title": "Book a Free AEO Consultation | Web of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/book-a-call"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-services-in-dubai-vetted-answer-engine-providers": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-services-in-dubai-vetted-answer-engine-providers",
+  "file": "crawl/pages/Blog-Page__aeo-services-in-dubai-vetted-answer-engine-providers.html",
+  "size": 372610,
+  "insitemap": true,
+  "nlinks": 29,
+  "title": "AEO Services in Dubai: 11 Vetted Answer Engine Providers - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-services-in-dubai-vetted-answer-engine-providers"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-pricing-models-19-ways-agencies-structure-costs": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-pricing-models-19-ways-agencies-structure-costs",
+  "file": "crawl/pages/Blog-Page__aeo-pricing-models-19-ways-agencies-structure-costs.html",
+  "size": 394319,
+  "insitemap": true,
+  "nlinks": 23,
+  "title": "AEO Pricing Models: 19 Ways Agencies Structure Costs - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-pricing-models-19-ways-agencies-structure-costs"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-services-by-industry-sector-specific-strategies": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-services-by-industry-sector-specific-strategies",
+  "file": "crawl/pages/Blog-Page__aeo-services-by-industry-sector-specific-strategies.html",
+  "size": 381204,
+  "insitemap": true,
+  "nlinks": 25,
+  "title": "AEO Services by Industry: 23 Sector-Specific Strategies - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-services-by-industry-sector-specific-strategies"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/why-chatgpt-seo-agency-services-cost-what-they-do-15-factors": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/why-chatgpt-seo-agency-services-cost-what-they-do-15-factors",
+  "file": "crawl/pages/Blog-Page__why-chatgpt-seo-agency-services-cost-what-they-do-15-factors.html",
+  "size": 389473,
+  "insitemap": true,
+  "nlinks": 25,
+  "title": "Why ChatGPT SEO Agency Services Cost What They Do: 15 Factors - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/why-chatgpt-seo-agency-services-cost-what-they-do-15-factors"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/top-aeo-services-companies-b2b-results-specialists": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/top-aeo-services-companies-b2b-results-specialists",
+  "file": "crawl/pages/Blog-Page__top-aeo-services-companies-b2b-results-specialists.html",
+  "size": 391784,
+  "insitemap": true,
+  "nlinks": 43,
+  "title": "15 Top AEO Services Companies: B2B Results & Specialists - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/top-aeo-services-companies-b2b-results-specialists"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/leading-chatgpt-seo-agencies-ai-search-optimization-specialists": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/leading-chatgpt-seo-agencies-ai-search-optimization-specialists",
+  "file": "crawl/pages/Blog-Page__leading-chatgpt-seo-agencies-ai-search-optimization-specialists.html",
+  "size": 419776,
+  "insitemap": true,
+  "nlinks": 51,
+  "title": "20 Leading ChatGPT SEO Agencies for AI Search Optimization (2026) - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/leading-chatgpt-seo-agencies-ai-search-optimization-specialists"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide",
+  "file": "crawl/pages/Blog-Page__best-perplexity-seo-agencies-complete-ai-optimization-guide.html",
+  "size": 382176,
+  "insitemap": true,
+  "nlinks": 36,
+  "title": "10 Best Perplexity SEO Agencies: Complete AI Optimization Guide - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/top-generative-engine-optimization-agencies-geo-services-that-work": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/top-generative-engine-optimization-agencies-geo-services-that-work",
+  "file": "crawl/pages/Blog-Page__top-generative-engine-optimization-agencies-geo-services-that-work.html",
+  "size": 386223,
+  "insitemap": true,
+  "nlinks": 40,
+  "title": "14 Top Generative Engine Optimization Agencies: GEO Services That Work - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/top-generative-engine-optimization-agencies-geo-services-that-work"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/what-are-aeo-services-essential-things-business-owners-should-know": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/what-are-aeo-services-essential-things-business-owners-should-know",
+  "file": "crawl/pages/Blog-Page__what-are-aeo-services-essential-things-business-owners-should-know.html",
+  "size": 399391,
+  "insitemap": true,
+  "nlinks": 28,
+  "title": "What Are AEO Services: 22 Essential Things Business Owners Should Know - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/what-are-aeo-services-essential-things-business-owners-should-know"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-vs-geo-key-differences-marketing-teams-need": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-vs-geo-key-differences-marketing-teams-need",
+  "file": "crawl/pages/Blog-Page__aeo-vs-seo-vs-geo-key-differences-marketing-teams-need.html",
+  "size": 396099,
+  "insitemap": true,
+  "nlinks": 29,
+  "title": "AEO vs SEO vs GEO: 17 Key Differences Marketing Teams Need - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-vs-geo-key-differences-marketing-teams-need"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/chatgpt-perplexity-google-ai-32-platform-optimization-tips": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/chatgpt-perplexity-google-ai-32-platform-optimization-tips",
+  "file": "crawl/pages/Blog-Page__chatgpt-perplexity-google-ai-32-platform-optimization-tips.html",
+  "size": 448433,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "ChatGPT, Perplexity & Google AI: 32 Platform Optimization Tips - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/chatgpt-perplexity-google-ai-32-platform-optimization-tips"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/best-aeo-services-in-the-philippines-local-answer-engine-optimization": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/best-aeo-services-in-the-philippines-local-answer-engine-optimization",
+  "file": "crawl/pages/Blog-Page__best-aeo-services-in-the-philippines-local-answer-engine-optimization.html",
+  "size": 395690,
+  "insitemap": true,
+  "nlinks": 39,
+  "title": "12 Best AEO Services in the Philippines: Local Answer Engine Optimization - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/best-aeo-services-in-the-philippines-local-answer-engine-optimization"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu",
+  "file": "crawl/pages/Blog-Page__european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu.html",
+  "size": 427912,
+  "insitemap": true,
+  "nlinks": 57,
+  "title": "European AEO Agency Landscape: 29 Answer Engine Optimization Providers Across EU - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success",
+  "file": "crawl/pages/Blog-Page__geo-agency-roi-calculator-metrics-we-track-for-client-success.html",
+  "size": 411067,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "GEO Agency ROI Calculator: 12 Metrics We Track for Client Success - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/making-your-enterprise-future-ready-aeo-implementation-steps-for-2026": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/making-your-enterprise-future-ready-aeo-implementation-steps-for-2026",
+  "file": "crawl/pages/Blog-Page__making-your-enterprise-future-ready-aeo-implementation-steps-for-2026.html",
+  "size": 415721,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "Making Your Enterprise Future Ready: 15 AEO Implementation Steps for 2026 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/making-your-enterprise-future-ready-aeo-implementation-steps-for-2026"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results",
+  "file": "crawl/pages/Blog-Page__roi-of-aeo-services-ways-answer-engine-optimization-drives-results.html",
+  "size": 426844,
+  "insitemap": true,
+  "nlinks": 34,
+  "title": "ROI of AEO Services: 18 Ways Answer Engine Optimization Drives Results - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b",
+  "file": "crawl/pages/Blog-Page__how-to-choose-an-aeo-agency-critical-questions-for-b2b.html",
+  "size": 411745,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "How to Choose an AEO Agency: 21 Critical Questions for B2B - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies",
+  "file": "crawl/pages/Blog-Page__best-aeo-agency-in-australia-top-answer-engine-optimization-companies.html",
+  "size": 473201,
+  "insitemap": true,
+  "nlinks": 45,
+  "title": "Best AEO Agency in Australia (2026): 14 Top AEO Companies - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/best-generative-engine-optimization-geo-agencies": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/best-generative-engine-optimization-geo-agencies",
+  "file": "crawl/pages/Blog-Page__best-generative-engine-optimization-geo-agencies.html",
+  "size": 478472,
+  "insitemap": true,
+  "nlinks": 51,
+  "title": "13 Best Generative Engine Optimization (GEO) Agencies 2026 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/best-generative-engine-optimization-geo-agencies"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/best-aeo-trackers": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/best-aeo-trackers",
+  "file": "crawl/pages/Blog-Page__best-aeo-trackers.html",
+  "size": 420737,
+  "insitemap": true,
+  "nlinks": 52,
+  "title": "20 Best AEO Tracking Tools That Actually Deliver Results 2026 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/best-aeo-trackers"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-12-reasons-answer-engine-optimization-wins": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-12-reasons-answer-engine-optimization-wins",
+  "file": "crawl/pages/Blog-Page__aeo-vs-seo-12-reasons-answer-engine-optimization-wins.html",
+  "size": 361873,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "AEO vs SEO: 12 Reasons Answer Engine Optimization Wins - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-vs-seo-12-reasons-answer-engine-optimization-wins"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/how-to-optimize-your-website-for-ai-search-engines": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/how-to-optimize-your-website-for-ai-search-engines",
+  "file": "crawl/pages/Blog-Page__how-to-optimize-your-website-for-ai-search-engines.html",
+  "size": 391648,
+  "insitemap": true,
+  "nlinks": 61,
+  "title": "How to Optimize Your Website for AI Search Engines Learn Step By Step - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/how-to-optimize-your-website-for-ai-search-engines"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/leading-aeo-companies-globally": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/leading-aeo-companies-globally",
+  "file": "crawl/pages/Blog-Page__leading-aeo-companies-globally.html",
+  "size": 485354,
+  "insitemap": true,
+  "nlinks": 43,
+  "title": "14 Best Answer Engine Optimization (AEO) Agencies 2026 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/leading-aeo-companies-globally"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/what-is-answer-engine-optimization": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/what-is-answer-engine-optimization",
+  "file": "crawl/pages/Blog-Page__what-is-answer-engine-optimization.html",
+  "size": 375912,
+  "insitemap": true,
+  "nlinks": 38,
+  "title": "What is Answer Engine Optimization? Complete AEO Guide for 2025 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/what-is-answer-engine-optimization"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/top-answer-engine-optimization-strategies-for-ai-products": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/top-answer-engine-optimization-strategies-for-ai-products",
+  "file": "crawl/pages/Blog-Page__top-answer-engine-optimization-strategies-for-ai-products.html",
+  "size": 376020,
+  "insitemap": true,
+  "nlinks": 30,
+  "title": "Top Answer Engine Optimization Strategies for AI Products (2026) - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/top-answer-engine-optimization-strategies-for-ai-products"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-guide-ai-search-2025": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-guide-ai-search-2025",
+  "file": "crawl/pages/Blog-Page__answer-engine-optimization-guide-ai-search-2025.html",
+  "size": 375353,
+  "insitemap": true,
+  "nlinks": 32,
+  "title": "The Complete Guide to Answer Engine Optimization in 2026 - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-guide-ai-search-2025"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-technical-audit": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-technical-audit",
+  "file": "crawl/pages/Blog-Page__answer-engine-optimization-technical-audit.html",
+  "size": 348084,
+  "insitemap": true,
+  "nlinks": 32,
+  "title": "AEO Technical Audit: 47 Critical Factors That Make or Break Your AI Search Performance - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-technical-audit"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-revenue-strategies-b2b-d2c-companies": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-revenue-strategies-b2b-d2c-companies",
+  "file": "crawl/pages/Blog-Page__aeo-revenue-strategies-b2b-d2c-companies.html",
+  "size": 385568,
+  "insitemap": true,
+  "nlinks": 27,
+  "title": "AEO Strategy for B2B: A Simple Guide to Getting Found by Business Buyers - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-revenue-strategies-b2b-d2c-companies"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 2
+ },
+ "https://aeoagencyservices.com/Blog-Page/free-aeo-trackers": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/free-aeo-trackers",
+  "file": "crawl/pages/Blog-Page__free-aeo-trackers.html",
+  "size": 377516,
+  "insitemap": true,
+  "nlinks": 40,
+  "title": "14 Free AEO Trackers to Monitor AI Search Visibility (2026) - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/free-aeo-trackers"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-agency-for-b2b-businesses": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-agency-for-b2b-businesses",
+  "file": "crawl/pages/Blog-Page__aeo-agency-for-b2b-businesses.html",
+  "size": 407888,
+  "insitemap": true,
+  "nlinks": 31,
+  "title": "AEO Agency for B2B Businesses: The Complete 2026 Guide - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-agency-for-b2b-businesses"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-for-saas": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-for-saas",
+  "file": "crawl/pages/Blog-Page__aeo-for-saas.html",
+  "size": 401100,
+  "insitemap": true,
+  "nlinks": 33,
+  "title": "AEO for SaaS: The 2026 Playbook to Get Cited by AI Assistants - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-for-saas"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/aeo-tools": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/aeo-tools",
+  "file": "crawl/pages/Blog-Page__aeo-tools.html",
+  "size": 417621,
+  "insitemap": true,
+  "nlinks": 33,
+  "title": "AEO Tools in 2026: The Complete Buyer's Guide - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/aeo-tools"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/ai-citations-and-mentions": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/ai-citations-and-mentions",
+  "file": "crawl/pages/Blog-Page__ai-citations-and-mentions.html",
+  "size": 409944,
+  "insitemap": true,
+  "nlinks": 29,
+  "title": "How to Get Cited by AI Search Engines: 2026 Playbook - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/ai-citations-and-mentions"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/ai-search-content-optimization": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/ai-search-content-optimization",
+  "file": "crawl/pages/Blog-Page__ai-search-content-optimization.html",
+  "size": 399488,
+  "insitemap": true,
+  "nlinks": 30,
+  "title": "AI Search Content Optimization: The Complete 2026 Guide - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/ai-search-content-optimization"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-services": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-services",
+  "file": "crawl/pages/Blog-Page__answer-engine-optimization-services.html",
+  "size": 403519,
+  "insitemap": true,
+  "nlinks": 28,
+  "title": "Answer Engine Optimization Services: The Complete 2026 Buyer Guide - Web Of Picasso",
+  "robots": [
+   "max-image-preview:large"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Blog-Page/answer-engine-optimization-services"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ },
+ "https://aeoagencyservices.com/Pricing-page": {
+  "status": "200",
+  "final": "https://aeoagencyservices.com/Pricing-page",
+  "file": "crawl/pages/Pricing-page.html",
+  "size": 391070,
+  "insitemap": false,
+  "nlinks": 20,
+  "title": "Answer Engine Optimization Agency | AEO Services USA",
+  "robots": [
+   "noindex"
+  ],
+  "canon": [
+   "https://aeoagencyservices.com/Pricing-page"
+  ],
+  "schemas": [
+   "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n "
+  ],
+  "h1": 1
+ }
+}
