@@ -2,6 +2,7 @@ import {header,MENU_SHAPES,sprite,mini,GROUPS} from './menu.mjs';
 import {blocks} from './blocks.mjs';
 import {SERVICE_PAGES,SERVICES_ALL,LABEL} from '../content/services/index.mjs';
 import {HUB} from '../content/hub.mjs';
+import {PLANS} from '../content/plans.mjs';
 import {AUTHOR,EDITORIAL,person} from '../content/author.mjs';
 import {LINKS} from '../content/links.mjs';
 const LIVEP=new Set(['','services','why-choose-us','Pricing-page','free-ai-visibility-report','perplexity-seo-aeo','chatgpt-seo-aeo','aeo-uk','aeo-australia','aeo-agency-europe','aeo-shopify','aeo-wordpress','cbd-aeo',...SERVICE_PAGES.map(c=>c.path)]);
@@ -200,11 +201,12 @@ const SV=blocks({md,ic,btn,sec,hd,px,hero,ck,faq,cta,stats,esc,ei,LIVE,BOOKT,QUO
 const ctxNote='rewritten for 2027 with the answer first in every section, new charts, and a short version you can read in a few minutes.';
 // the author page, in the form Google asks for: a ProfilePage about one person
 const profile=u=>({'@graph':[{'@type':'ProfilePage','@id':`${SITE}/${AUTHOR.path}`,url:`${SITE}/${AUTHOR.path}`,name:AUTHOR.name,description:AUTHOR.desc,inLanguage:'en',isPartOf:{'@id':SITE+'/#website'},breadcrumb:{'@id':`${SITE}/${AUTHOR.path}#breadcrumb`},dateModified:u+'T12:00:00+00:00',mainEntity:person(1)}]});
+const money=n=>'$'+n.toLocaleString('en-US');
 export const PAGES=ctx=>{UPD=ctx.updated||{};const P=[];const add=(path,c,body,o={})=>P.push({path,title:c.title,desc:c.desc,body,...o});
  add('',SERVICE[''],service(SERVICE['']));
  for(const c of SERVICE_PAGES){const o={css:4,og:'share-'+(c.card_img||c.path)},i=P.findIndex(x=>x.path==c.path);if(i<0)add(c.path,c,SV.page(c),o);else P[i]={path:c.path,title:c.title,desc:c.desc,body:SV.page(c),...o}}
  add('services',HUB,hero({...HUB,shape:'bird,hub'},{tag:LIVE,b:X.heroBtns()})+sec(`<div class="ix1">${Object.entries(SERVICES_ALL).filter(([,L])=>L.length).map(([g,L])=>`<section id="${g}"><div><h2 class="sm">${HUB.g[g][0]}</h2><p>${md(HUB.g[g][1])}</p></div><ul>${L.map(c=>`<li><a href="/${c.path}">${mini(c.shape)}<b>${c.name}</b><span>${c.card}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`)+HUB.blocks.map(([k,d])=>SV.B[k](d)).join('')+faq(HUB.faq)+X.offer(HUB.c),{css:4});
- add('why-choose-us',WHY,X.why(),{css:1});add('About-page',ABOUT,X.about(),{css:1});add('Pricing-page',PRICING,X.pricing(),{robots:'noindex',css:1});add('free-ai-visibility-report',X.P.REPORT,X.report(),{css:2});
+ add('why-choose-us',WHY,X.why(),{css:1});add('About-page',ABOUT,X.about(),{css:1});add('Pricing-page',{...PRICING,title:`AEO Pricing: Plans From ${money(PLANS[0].price)} a Month | Web of Picasso`,desc:`AEO pricing, all public: ${PLANS.map(p=>p.n+' '+money(p.price)).join(', ')} a month. Compare the plans line by line. Billed monthly, no setup fee.`},X.pricing(),{css:1});add('free-ai-visibility-report',X.P.REPORT,X.report(),{css:2});
  add(AUTHOR.path,AUTHOR,X.author(POSTS.filter(p=>ctx.posts[p[0]]).map(p=>({slug:p[0],title:p[1],born:p[3],updated:when(p[0],p[3]),group:p[6]}))),{css:4,extra:profile});
  add(EDITORIAL.path,EDITORIAL,X.editorial(),{css:4});
  add('Blog-Page',{title:'AEO Blog | Answer Engine Optimization Tips | Web of Picasso',desc:'Guides, comparisons and pricing advice on Answer Engine Optimization and AI search, from the team at Web of Picasso.'},blogIx());

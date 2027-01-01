@@ -82,7 +82,8 @@ export const ABOUT={title:'About Web of Picasso | Leading AEO & Digital Agency T
   ['Do you offer any AEO discounts or promotions?','Sometimes. Book a discovery call so we can look at the work involved, and we will talk pricing and any current offers there.']]},
  c:{h:'Meet us on a call',p:"Bring your website. We'll look at what AI says about you today, and you'll leave with a roadmap you can keep."}};
 
-export const PRICING={title:'Answer Engine Optimization Agency | AEO Services USA',desc:'Compare the Core, Pro and Elite AEO plans line by line: pages, new content, buyer questions tested and AI platforms. Billed monthly, no setup fee.',shape:'bird,bars',
+// its Google title and description are written from content/plans.mjs, in src/templates.mjs
+export const PRICING={shape:'bird,bars',
  h1:'Choose the Right AI Search Optimization Plan for Your Business',
  lede:'Three monthly plans. They differ in how many questions you want to win, how many AI platforms we test, and how much work we do beyond your own website.',
  h:'Choose the perfect plan for your business',p:'Slide to the number of buyer questions you care about and we will point at a plan.',
