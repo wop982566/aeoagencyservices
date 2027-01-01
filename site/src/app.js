@@ -138,7 +138,7 @@ const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide
  D.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(cur){const b=cur.firstElementChild;set(null);b.focus()}else if(hd.classList.contains('sh')){sheet(false);bu.focus()}});
  bu.addEventListener('click',()=>sheet(!hd.classList.contains('sh')));wide.addEventListener('change',()=>sheet(false));addEventListener('pageshow',e=>e.persisted&&sheet(false))}
 /* site search: opens with the button or the / key, index loads on first use */
-const sb=$('.sb');let so;const look=async()=>{if(so){so();return}const u=$('script[src$="app.js"]').getAttribute('src'),base=u.startsWith('/')?'':u.replace('app.js','');so=()=>{};so=await import(new URL(u.replace('app.js','search.js'),location.href).href).then(m=>m.default({base,Px,S,fields,track}))};
+const sb=$('.sb');let so;const look=async()=>{if(so){so();return}const base=new URL('.',$('script[src$="app.js"]').src).href;so=()=>{};try{so=await import(base+'search.js').then(m=>m.default({base,Px,S,fields,track}))}catch(e){so=null}};
 if(sb){sb.onclick=look;addEventListener('keydown',e=>{if(e.key=='/'&&!e.ctrlKey&&!e.metaKey&&!$('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName)){e.preventDefault();look()}})}
 
 /* ask-your-AI panel and prompt cards: copy buttons, close on outside click or Escape */
