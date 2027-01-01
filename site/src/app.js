@@ -129,6 +129,9 @@ const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide
   b.addEventListener('click',()=>{if(cur!=m)set(m);else if(!wide.matches||performance.now()-at>500)set(null)});
   b.addEventListener('keydown',e=>{if(e.key=='ArrowDown'){e.preventDefault();set(m);$('.mg a',m).focus()}})});
  const pick=e=>{const a=e.target.closest('.ms~*,[data-p]');if(!a||!a.dataset.p||!wide.matches||!$('#m1').contains(a))return;want=a.dataset.p;$('b',ms).textContent=$('b',a).textContent;$('span',ms).textContent=$('span',a).textContent;if(art&&art.to)art.to(want)};
+ /* groups inside Services: point at one, or reach it with Tab, and its pages show */
+ const grp=e=>{const a=e.target.closest('.mgt a');if(a&&wide.matches&&!a.classList.contains('on'))$$('.mgt a,.mgp .mc',nv).forEach(x=>x.classList.toggle('on',x.dataset.g==a.dataset.g))};let gt;
+ nv.addEventListener('pointerover',e=>{clearTimeout(gt);if(e.target.closest('.mgt a'))gt=setTimeout(()=>grp(e),cur?90:0)});nv.addEventListener('focusin',grp);
  nv.addEventListener('pointerover',pick);nv.addEventListener('focusin',pick);
  nv.addEventListener('focusout',e=>{if(cur&&wide.matches&&e.relatedTarget&&!cur.contains(e.relatedTarget))set(null)});
  D.addEventListener('pointerdown',e=>{if(cur&&wide.matches&&(e.target==hd||!hd.contains(e.target)))set(null)});

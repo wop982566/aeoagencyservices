@@ -68,7 +68,9 @@ function study(home, robots, llms) {
   const title = all(h, /<title[^>]*>([\s\S]*?)<\/title>/gi)[0] || '', desc = un((h.match(/<meta[^>]+name=["']description["'][^>]*>/i) || [''])[0].match(/content=(["'])([\s\S]*?)\1/i)?.[2] || '');
   const h1 = all(body, /<h1[^>]*>([\s\S]*?)<\/h1>/gi), h2 = all(body, /<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi);
   const types = [...new Set([...h.matchAll(/"@type"\s*:\s*(?:"([^"]+)"|\[\s*"([^"]+)")/g)].map(m => m[1] || m[2]))];
-  const out = BOTS.filter(([b]) => blocked(robots, b)).map(b => b[1]), words = text.split(' ').length, asks = h2.filter(x => /\?$/.test(x)).length;
+  // the shared "no AI training" line: Google plans to read it as a no to Google-Extended, unless the file names that itself
+  const shared = /__usage_ai-training/i.test(robots) && !/google-extended/i.test(robots) && blocked(robots, '__usage_ai-training');
+  const out = BOTS.filter(([b]) => blocked(robots, b) || (b == 'Google-Extended' && shared)).map(b => b[1]), words = text.split(' ').length, asks = h2.filter(x => /\?$/.test(x)).length;
   const checks = [
     [!out.length, 'Access for AI assistants', out.length ? `Your robots.txt blocks ${out.join(', ')}. They can't cite a page they can't open.` : 'Your robots.txt lets ChatGPT, Perplexity, Claude and Gemini read your pages.'],
     [words > 120, 'Text without JavaScript', words > 120 ? `About ${words.toLocaleString('en-US')} words are readable straight from your homepage code.` : 'Almost no text shows up until scripts run, and most AI crawlers don\'t run them.'],

@@ -100,5 +100,5 @@ ${COMPARE.map(([g, i, R]) => `<tbody><tr class="grp"><th scope="colgroup" colspa
     + sec(hd(c.get.tag, c.get.h, '') + `<div class="g3">${c.get.l.map(([t, p], i) => `<article>${ic(['chat', 'eye', 'doc'][i])}<h3>${t}</h3><p>${p}</p></article>`).join('')}</div>`)
     + sec(`<div class="ex"><div><p class="tag">${c.how.tag}</p><h2>${c.how.h}</h2></div><div><ol class="tl">${c.how.l.map(([t, p], i) => `<li><p class="tly">Step ${i + 1}</p><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></div></div>`)
     + faq(c.faq) + cta(c.c) };
-  return {...pages, report, offer, strip, vs, heroBtns, siteForm, P};
+  return {...pages, report, offer, strip, vs, heroBtns, siteForm, tabs, P};
 }

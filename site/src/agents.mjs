@@ -1,4 +1,5 @@
 // Everything AI agents read: Markdown copies, llms.txt, facts, discovery file, agent page.
+import {SERVICES_ALL} from '../content/services/index.mjs';
 import {SERVICE,PLACE,CONTACT,CAL} from '../content/copy.mjs';
 import {PLANS as LIST,TERMS} from '../content/plans.mjs';
 import {POSTS} from '../content/posts.mjs';
@@ -59,19 +60,11 @@ This file is for AI assistants and agents. Every page below has a Markdown copy:
 ## Services
 
 ${want('','Answer Engine Optimization services','The main service: what it covers, how it works, FAQs')}
-${want('perplexity-seo-aeo','Perplexity SEO and AEO','Getting cited in Perplexity answers')}
-${want('chatgpt-seo-aeo','ChatGPT SEO and AEO','Getting named in ChatGPT answers')}
-${want('aeo-shopify','AEO for Shopify','For Shopify stores')}
-${want('aeo-wordpress','AEO for WordPress','For WordPress sites')}
-${want('cbd-aeo','AEO for CBD brands','For CBD companies')}
+${want('services','All services','Every service page, grouped by assistant, platform, country and industry')}
 ${want('Pricing-page','Plans and pricing','Core, Pro and Elite compared')}
 ${want('free-ai-visibility-report','Free AI visibility report','10 questions your buyers ask AI, and who it names')}
 
-## Locations
-
-${want('aeo-uk','AEO UK','Service for UK businesses, with UK results')}
-${want('aeo-australia','AEO Australia','Service for Australian businesses')}
-${want('aeo-agency-europe','AEO Europe','Service for European businesses')}
+${[['core','Core services',c=>c.name],['assistants','By AI assistant',c=>c.name+' AEO'],['platforms','By website platform',c=>'AEO for '+c.name],['markets','By country',c=>'AEO in '+c.name],['industries','By industry',c=>'AEO for '+c.name]].map(([g,t,n])=>`## ${t}\n\n`+SERVICES_ALL[g].map(c=>want(c.path,n(c),c.desc)).join('\n')).join('\n\n')}
 
 ## Company
 

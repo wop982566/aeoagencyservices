@@ -30,5 +30,11 @@ const z = $('.zn'); if (z) {
   $('.znq', a).textContent = Q[h < 5 || h > 21 ? 'night' : h < 9 ? 'early' : h < 17 ? 'day' : 'eve'][i];
  }); tick(); setInterval(tick, 20000);
 }
+/* check your own site: counts ticks and says what that means */
+$$('[data-score]').forEach(s => {
+ const C = $$('input', s), n = $('.scn', s), I = $$('.scb i', s), u = () => { const k = C.filter(c => c.checked).length, T = C.length; I.forEach((i, j) => i.classList.toggle('f', j < k));
+  n.innerHTML = `<b>${k}</b> of ${T}`; if (k) n.append(k == T ? '. You are ahead of most sites we look at.' : '. ' + s.dataset.last) };
+ C.forEach(c => c.onchange = u);
+});
 const f = $('#dif'); if (f) f.onchange = () => $('.cpt').classList.toggle('only', f.checked);
 })();
