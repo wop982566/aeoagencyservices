@@ -55,6 +55,14 @@ Everything about the author sits in `content/author.mjs`: name, role, LinkedIn, 
 - Add only what is true and can be checked. For a talk, a certificate or another profile: put it in the visible text first, then in the schema (`sameAs` for profiles).
 - If the way we work changes (who checks articles, how sources are linked, whether we list ourselves first), change `/how-we-write` the same day.
 
+## Service pages
+- One file per page in `content/services/`: what it says, its links, questions and Google title. `content/services/index.mjs` decides the group and order. The menu, footer, home page finder, `/services`, sitemap, search, llms.txt and share images all follow from it.
+- To add a page: copy a file, read `content/services/WRITING.md`, add the path to `ORDER`, run `node tools/pages-check.mjs <path>`, then `python3 tools/images.py <temp folder>` for its share image.
+- Only add a page when there is something true to say that fits that page alone. Near-identical pages for places or products are what Google calls doorway pages.
+- `content/links.mjs` picks the three or four articles and the services shown after each article. `tools/pages-check.mjs` also checks sources, repeated wording between pages, keyword repetition and links.
+- Articles: the last section is "Frequently asked questions". A question lives in one article only.
+- The word SEO stays in the Google title of four pages (the ChatGPT and Perplexity services and their two agency lists) to protect their rankings. Everywhere else visitors read AEO.
+
 ## Header menu
 
 Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are in `src/menu.css` and behavior is under "header menu" in `src/app.js`. One set of links makes both the wide mega menu and the full-screen menu on phones and tablets (1040px and below). Each item names a picture from `content/shapes.json`: it becomes the small icon and the large pixel art. `menu.json` holds those pictures and loads only when someone first opens the menu. "Newest guides" picks the two most recent articles by itself.
