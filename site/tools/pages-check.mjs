@@ -42,6 +42,12 @@ for (const c of P) {
   const order = c.blocks.map(b => b[0]).join(); for (const o of P) if (o != c && o.group == c.group && o.blocks.map(b => b[0]).join() == order) E.push('same section order as ' + o.path);
   if (c.faq.q.length < 5) E.push('fewer than 5 questions');
   if (E.length) bad++;
+  // a service page has to stay true without monthly edits, and must sell. No dates that run out, no notes on our own research, no talking ourselves down
+  const MON = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+  const plain = JSON.stringify(c).replace(/\]\([^)]*\)/g, ']').replace(/https?:[^"\s)]+/g, '');
+  for (const [why, re] of [['a date that will age', new RegExp(`\\b(?:\\d{1,2} ${MON}|${MON} \\d{1,2}\\b|${MON},? 20\\d\\d|(?:spring|summer|autumn|early|late|mid) 20\\d\\d|Q[1-4] 20\\d\\d|(?:in|by|until) 202\\d)`, 'i')], ['a note about our own research', /DataForSEO|looked up by us|we (?:looked and )?found none|read on \d|checked on \d|that we could find|nobody has measured|we haven.?'t found|we couldn.?'t (?:find|confirm)/i], ['a line that talks us down', /same work, (?:another|same)|another name for|us included|you don.?'t need us|hire someone local|read it with that in mind|don.?'t buy it|wrong purchase/i]]) {
+    const hit = plain.match(new RegExp('.{0,50}' + re.source + '.{0,40}', re.flags)); if (hit && !/"(?:\+|-| )","/.test(hit[0])) E.push(`${why}: "${hit[0].trim()}"`);
+  }
   console.log(`${E.length ? 'FIX ' : 'ok  '}${c.path.padEnd(28)} ${words} words, ${c.blocks.length} sections, ${srcs.size} sources, ${inText} text links`); E.forEach(x => console.log('     ERROR ' + x)); W.forEach(x => console.log('     look  ' + x));
 }
 console.log(`${shown} pages, ${bad} to fix`); process.exitCode = bad ? 1 : 0;

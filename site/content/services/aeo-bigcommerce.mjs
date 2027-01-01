@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027 against Cornerstone 6.24.0 and Catalyst source code. When a new Cornerstone ships, reread templates/components/products/schema.html first.
 export default {
-  path: 'aeo-bigcommerce', group: 'platforms', shape: 'crate', name: 'BigCommerce', card: 'Parts and B2B catalogs',
+  path: 'aeo-bigcommerce', group: 'platforms', shape: 'crate', name: 'BigCommerce', card: 'Get big catalogs recommended',
   title: 'BigCommerce AEO Agency for Parts and B2B Catalogs',
   desc: 'BigCommerce\'s default theme drops the price from its markup when an item has more than one. See the code, test your store, then get your parts named by AI.',
   h1: 'BigCommerce AEO agency for parts, industrial and B2B catalogs',
@@ -11,7 +11,7 @@ export default {
       tag: 'In short', q: 'What does AEO involve on a BigCommerce store?',
       a: 'AEO (Answer Engine Optimization) here means three jobs, in order. Complete the product data on your pages, because the stock theme leaves gaps on anything with options. Fill in the part numbers, barcodes and fit details that buyers ask by. Then get into the comparisons and forum threads an assistant reads before it tells somebody which part to buy, and from whom.',
       facts: [
-        ['Theme we read', '[Cornerstone 6.24.0](https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md), released 23 December 2026'],
+        ['Theme we read', '[Cornerstone](https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md), BigCommerce\'s own theme'],
         ['An item with one price', 'Price printed correctly'],
         ['An item with a price range', 'No price field. A minimum and a maximum instead'],
         ['Sizes and options', 'Not described separately']]
@@ -91,7 +91,7 @@ export default {
     ['field', {
       tag: 'Theme notes', h: 'Three things to know before you brief a developer',
       items: [
-        {t: 'Attributes only recently reached the page', p: 'Since Cornerstone 6.23.0 on 8 December 2026, product attributes show on the product page, before the custom fields. A store on an older version has the data in its admin and nothing for a reader to see.', src: ['Cornerstone changelog', 'https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md']},
+        {t: 'Attributes only recently reached the page', p: 'In current Cornerstone versions, product attributes show on the product page, before the custom fields. A store on an older version has the data in its admin and nothing for a reader to see.', src: ['Cornerstone changelog', 'https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md']},
         {t: 'The built-in tabs are fine', p: 'Description, warranty, extra information and reviews are all in the page when it loads. The tabs only hide them from view. Tabs added by an app are the ones to test.', src: ['Cornerstone, description tabs', 'https://raw.githubusercontent.com/bigcommerce/cornerstone/master/templates/components/products/description-tabs.html']},
         {t: 'Headless stores have a different list', p: 'If you run Catalyst, BigCommerce\'s headless storefront, the price problem is already solved: it prints one proper price. It leaves out the review text and, like Cornerstone, anything about separate sizes. Ask for those two instead.', src: ['Catalyst source code', 'https://raw.githubusercontent.com/bigcommerce/catalyst/canary/core/app/%5Blocale%5D/%28default%29/product/%5Bslug%5D/_components/product-schema/index.tsx']}]
     }],
@@ -123,8 +123,8 @@ export default {
   faq: {h: 'Before you call: BigCommerce questions', p: 'The ones about themes, feeds and Google come up most.', q: [
     ['Our theme adds schema already. Isn\'t that enough?', 'For items with a single price, nearly. For anything with a price range, the stock theme leaves out the price, and that\'s the field Google\'s merchant listings require. Run the minPrice test near the top of this page. If nothing turns up, your theme may already handle it and we\'ll spend the time on content.'],
     ['We pay for Feedonomics. Doesn\'t it cover this?', 'It covers the feed: clean product data sent out to shopping channels. A feed doesn\'t explain which of four jacks suits a skid steer trailer, and it won\'t get you into the forum thread an assistant is quoting. Keep it. We do the other half.'],
-    ['Can people buy our products inside ChatGPT?', 'Not through anything we\'ve found for BigCommerce. ChatGPT can show a product and send the buyer to your own checkout. So far, finishing an order in the chat is [something Shopify stores get](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt). We cover [being recommended by ChatGPT](/chatgpt-seo-aeo) separately, because that doesn\'t depend on your platform.'],
-    ['Does Google\'s buy button work for BigCommerce stores yet?', 'For some. BigCommerce\'s parent company [announced it on 10 December 2026](https://www.commerce.com/press/commerce-enables-bigcommerce-merchants-to-integrate-ucp-across-google-search-including-ai-mode-and-the-gemini-app/), and live checkout is limited to selected US merchants for now. Ask your account manager whether your category is in. Correct prices on every size will help whichever way the answer goes.'],
+    ['Can people buy our products inside ChatGPT?', 'Not on BigCommerce yet. ChatGPT can show a product and send the buyer to your own checkout. So far, finishing an order in the chat is [something Shopify stores get](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt). We cover [being recommended by ChatGPT](/chatgpt-seo-aeo) separately, because that doesn\'t depend on your platform.'],
+    ['Does Google\'s buy button work for BigCommerce stores yet?', 'For some. BigCommerce\'s parent company [has announced it](https://www.commerce.com/press/commerce-enables-bigcommerce-merchants-to-integrate-ucp-across-google-search-including-ai-mode-and-the-gemini-app/), starting with selected US merchants. Ask your account manager whether your category is in. Correct prices on every size will help whichever way the answer goes.'],
     ['Do you need to see our contract prices?', 'No, and we\'d rather not. We work with what you\'re willing to show the public: a range, a minimum order, a lead time. If you can\'t publish a figure at all, we write about fit, stock and terms. [Our B2B page](/b2b-aeo) explains how that plays out in longer sales.'],
     ['We have 40,000 parts. What would a plan even cover?', 'The template fix reaches all 40,000 at once. Page work is then 7, 15 or 30 pages depending on the plan, plus new ones each month, aimed at the categories that bring in the best accounts. [Plans and limits](/Pricing-page) are public: $1,999, $2,999 or $4,499 a month, no setup fee.'],
     ['Will you guarantee that AI recommends our store?', 'Nobody can. We can show you, question by question and month by month, whether you\'re being named more than before. If you aren\'t, you\'ll see that too.']]},

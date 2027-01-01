@@ -1,9 +1,9 @@
 // Facts checked 1 January 2027. Each one shows its source on the page. After 1 March 2027, reread the dates in `steps`, the answer and the description.
 const PREFS = 'https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d', RULES = 'https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a', WEB = 'https://learn.microsoft.com/en-us/copilot/microsoft-365/manage-public-web-access';
 export default {
-  path: 'copilot-aeo', group: 'assistants', shape: 'duo', name: 'Microsoft Copilot', card: 'Bing, and a 1 March deadline',
+  path: 'copilot-aeo', group: 'assistants', shape: 'duo', name: 'Microsoft Copilot', card: 'Reach buyers at work',
   title: 'Copilot AEO Agency: Get Cited in Microsoft Copilot',
-  desc: 'B2B buyers ask Microsoft Copilot for suppliers while they work, and Copilot asks Bing. We get you cited, and your pages ready for Bing\'s 1 March 2027 deadline.',
+  desc: 'B2B buyers ask Microsoft Copilot for suppliers while they work, and Copilot asks Bing. We get you cited, and make sure Bing\'s AI settings let Copilot use your pages.',
   h1: 'Copilot AEO agency for companies whose buyers work in Microsoft 365',
   lede: 'Your buyer never opens a search engine. She\'s in Word, she needs three suppliers by Thursday, and she asks Microsoft Copilot. Copilot asks Bing. Our Copilot AEO work makes sure Bing may use your pages, and that they answer her well enough to get you named.',
   cta: 'Book my free Copilot check', terms: ['Copilot AEO', 'Microsoft Copilot', 'AEO agency', 'Bing Webmaster Tools'],
@@ -11,20 +11,20 @@ export default {
     ['answer', {
       tag: 'In short', q: 'What does it take to be cited by Microsoft Copilot?',
       a: 'Three things. Bing has to hold your page. The page\'s settings have to let Microsoft use it in AI answers. And the page has to answer a short search clearly, because Copilot boils a long question down to a few words before it looks anything up. Miss any one of them and a competitor gets quoted.',
-      more: ['The second one has a date on it. Microsoft has replaced the tags that control AI answers. The new ones count from 1 February 2027, and sites still on the old tags have until 1 March.'],
+      more: ['The second one trips up good companies. An old tag in a page template can shut you out without anyone noticing.'],
       facts: [
-        ['Paid seats at work', 'Over 30 million, up from 15 million in January 2026 ([Microsoft, July 2026](https://www.microsoft.com/en-us/microsoft-365/blog/2026/07/30/the-next-measure-of-ai-momentum-is-work-transformed/))'],
-        ['Used to research products', 'By 45% of US B2B professionals who use AI ([Semrush, spring 2026](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
+        ['Paid seats at work', 'Over 30 million, and growing fast ([Microsoft](https://www.microsoft.com/en-us/microsoft-365/blog/2026/07/30/the-next-measure-of-ai-momentum-is-work-transformed/))'],
+        ['Used to research products', 'By 45% of US B2B professionals who use AI ([Semrush](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
         ['Where it searches', `Bing ([Microsoft](${WEB}))`],
         ['Owner\'s report', 'Yes, free, in Bing Webmaster Tools']]
     }],
     ['steps', {
-      dark: 1, tag: 'The Bing deadline', h: 'Four dates your web team should know', p: 'The old NoArchive and NoCache tags answered two questions at once. Microsoft now asks them separately. AI Training: may we learn from this page? AI Grounding: may we use it in an answer?',
+      dark: 1, tag: 'Bing\'s AI settings', h: 'Four checks we do before writing a word', p: 'Microsoft lets every site answer two separate questions. AI Training: may we learn from this page? AI Grounding: may we use it in an answer? The second one decides whether Copilot can name you.',
       items: [
-        ['30 October 2026', 'The tags are split in two', 'Microsoft [announces](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) AI Training and AI Grounding as separate settings.'],
-        ['15 December 2026', 'A stopgap opens', 'Sites that used the old tags on that day get a temporary grounding setting in Bing Webmaster Tools while they update their pages.'],
-        ['1 February 2027', 'The new settings start to count', 'Page by page, each time Bing crawls one. A page Bing seldom visits will take longer to change over.'],
-        ['1 March 2027', 'Time is up for the old tags', `Anyone still relying on NoArchive or NoCache needs the [new settings](${PREFS}) in place. If you never used them, there is nothing to change. You do have to look.`]]
+        ['Check 1', 'Find the old tags', 'NoArchive and NoCache used to control AI answers. Microsoft [replaced them](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) with two separate settings, and many sites still carry the old ones in a template.'],
+        ['Check 2', 'Leave AI Grounding on', 'It is allowed by default. One tag added years ago, for a reason nobody remembers, can turn it off for every page built from the same template.'],
+        ['Check 3', 'Decide on AI Training', 'That is a business choice. You can say no to training and still be quoted in answers, as long as the two are set apart.'],
+        ['Check 4', 'Get Bing to come back', `A setting counts once Bing has read the page again, so we ask it to revisit the pages that earn you money first. Microsoft lists the [exact tags](${PREFS}).`]]
     }],
     ['code', {
       tag: 'The exact tag', h: 'A forgotten privacy tag can keep you out of Copilot',
@@ -75,14 +75,14 @@ export default {
       tag: 'Microsoft\'s own report', h: 'What Bing will tell you about Copilot, and where it goes quiet', p: 'The AI Performance report in Bing Webmaster Tools is free. We open it on day one.',
       items: [
         {t: 'You see the searches, never the questions', p: 'The report lists "grounding queries": the short phrases Copilot searched with before it cited you. We know of no other assistant that shows site owners this. Our headings come from that list.', src: ['Microsoft, AI Performance', 'https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c']},
-        {t: 'You see your share of a topic', p: 'Since June 2026 it also shows intents, topics and Citation Share, with a way to compare. We watch share more than the raw count, which can rise because Copilot is busier and for no better reason.', src: ['Bing, June 2026', 'https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare']},
+        {t: 'You see your share of a topic', p: 'It also shows intents, topics and Citation Share, with a way to compare. We watch share more than the raw count, which can rise because Copilot is busier and for no better reason.', src: ['Bing', 'https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare']},
         {t: 'It is silent on clicks', p: 'A citation isn\'t a visit. Google Analytics has an AI Assistant channel that includes Copilot, so we put the two side by side.', src: ['Google Analytics Help', 'https://support.google.com/analytics/answer/9756891']},
         {t: 'Some answers cite nobody', p: 'In a 20-day test by Ahrefs, more than half of Copilot\'s answers had no links at all. Microsoft\'s report can\'t show those. We ask your buyers\' questions ourselves and record when you are named without one.', src: ['Ahrefs', 'https://ahrefs.com/blog/how-stable-are-ai-citations/']}]
     }],
     ['fit', {
       h: 'When Copilot deserves a place in your plan',
       yes: ['Your buyers work in offices that run on Microsoft 365', 'People compare you in a spreadsheet before they call: IT, software, equipment, advice', 'Your site has changed hands or templates, and nobody knows which tags it carries', 'You can share proof, such as certificates, prices or contract terms'],
-      no: ['You sell to shoppers. Start with [AEO for online stores](/ecommerce-aeo)', 'Bing holds your pages, the tags are clean and your citations are climbing. You need a good writer more than you need us', 'You want to read the exact prompts people typed. Microsoft doesn\'t give site owners those']
+      no: ['You sell to shoppers. Start with [AEO for online stores](/ecommerce-aeo)', 'Bing holds your pages, the tags are clean and your citations are already climbing', 'You want to read the exact prompts people typed. Microsoft doesn\'t give site owners those']
     }]
   ],
   related: [
@@ -94,9 +94,9 @@ export default {
   faq: {h: 'Copilot and Bing, answered', p: 'For people who haven\'t opened Bing in years.', q: [
     ['Nobody we know uses Bing. Why should we care?', 'Your buyers don\'t have to use it. Copilot sits inside the Office apps their employer already pays for, and it searches Bing for them. They may never notice that Bing was involved.'],
     ['Can we refuse AI training and still be cited?', 'Yes, they are separate now. At Microsoft, the shared "no AI training" line in robots.txt affects training only. Leave AI Grounding on Allow and your pages can still be used in answers. [Google reads that same line differently](/gemini-aeo), so check both before you add it.'],
-    ['Will the new settings change our Bing ranking?', 'Microsoft says no. What changes is the AI side. According to [Relevant Audience](https://www.relevantaudience.com/geo/bing-temporary-ai-grounding-preference-15-december-noarchive-nocache/), an agency that quotes the notice, Microsoft warns that either Disallow option will "significantly reduce" how visible you are in AI answers.'],
-    ['Does a Microsoft partner listing get us cited more?', 'We found no evidence from Microsoft that it does. If you sell to companies that run on Microsoft, hold one anyway, because buyers look there. Make sure its description matches your website.'],
-    ['Does work for Copilot help with ChatGPT?', 'Perhaps a little. Microsoft sells its Bing-based search to other AI companies under the name Web IQ, and [Search Engine Land](https://searchengineland.com/microsoft-releases-web-iq-powered-by-bing-but-designed-for-how-ai-agents-search-479194) reports that ChatGPT uses it. OpenAI hasn\'t confirmed that. Plan for [ChatGPT separately](/chatgpt-seo-aeo) and treat any overlap as a bonus.'],
+    ['Will the new settings change our Bing ranking?', 'Microsoft says no. What changes is the AI side. As [Relevant Audience](https://www.relevantaudience.com/geo/bing-temporary-ai-grounding-preference-15-december-noarchive-nocache/) reports, Microsoft warns that either Disallow option will "significantly reduce" how visible you are in AI answers.'],
+    ['Does a Microsoft partner listing get us cited more?', 'Not on its own. If you sell to companies that run on Microsoft, hold one anyway, because buyers look there. Make sure its description matches your website.'],
+    ['Does work for Copilot help with ChatGPT?', 'Perhaps a little. Microsoft sells its Bing-based search to other AI companies under the name Web IQ, and [Search Engine Land](https://searchengineland.com/microsoft-releases-web-iq-powered-by-bing-but-designed-for-how-ai-agents-search-479194) reports that ChatGPT uses it. Plan for [ChatGPT separately](/chatgpt-seo-aeo) and treat any overlap as a bonus.'],
     ['How long before Copilot starts citing us?', 'Clients usually see first citations 30 to 60 days after the first pages go live, across the assistants we test. We can\'t guarantee that Copilot, or anyone else, will name you. What we can do is show you the citation count and share from Microsoft\'s own report each month, next to the answers we saved.']]},
   c: {h: 'Find out whether Bing may use your pages', p: 'On the call we check three of your pages for old tags, look them up in Bing, and ask Copilot something your buyers would ask. You\'ll know where you stand before we hang up.'}
 };

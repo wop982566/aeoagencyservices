@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'aeo-hubspot', group: 'platforms', shape: 'hub', name: 'HubSpot', card: 'The work behind your AEO tool',
+  path: 'aeo-hubspot', group: 'platforms', shape: 'hub', name: 'HubSpot', card: 'Act on what HubSpot shows you',
   title: 'HubSpot AEO Agency | We Do What Your AEO Tool Recommends',
   desc: 'HubSpot tells you which AI answers leave you out. Somebody still has to write, fix and pitch. We work through that list and follow the leads to closed deals.',
   h1: 'HubSpot AEO agency for teams with a tool and nobody to work the list',
@@ -56,7 +56,7 @@ export default {
       p: 'You don\'t need a developer for any of these, and you can do them all in one sitting.', end: 'Start with the first one you left empty.',
       items: [
         ['One person owns the AEO recommendations', 'If nobody\'s name is on the list, next quarter\'s list will look the same.'],
-        ['A live blog post has one block of article schema', 'Open a post, view the source and search for BlogPosting. We couldn\'t find an official page that says what HubSpot adds by itself, so look before anybody pastes in a second copy.'],
+        ['A live blog post has one block of article schema', 'Open a post, view the source and search for BlogPosting. Look at what HubSpot already adds before anybody pastes in a second copy.'],
         ['Company and service pages have schema too', 'HubSpot\'s [public starter theme](https://github.com/HubSpot/cms-theme-boilerplate/blob/main/src/templates/layouts/base.html) has none in its base template. If your theme grew out of it, yours may be empty as well.'],
         ['AI crawlers are allowed in', 'Add /robots.txt to your address and read it. HubSpot keeps [one for each domain](https://knowledge.hubspot.com/seo/prevent-content-from-appearing-in-search-results), so check the blog and the knowledge base separately.'],
         ['Your best answer is on a page', 'Price ranges, timelines and limits belong in the open. Keep the form for templates and calculators.'],
@@ -73,11 +73,11 @@ export default {
         'None of them is complete alone. Side by side they are good enough to decide whether to keep paying us. Our article on [what AEO returns](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results) goes further into the sums.']
     }],
     ['field', {
-      tag: 'Small print', h: 'Four details people get wrong about HubSpot and AI search', p: 'Checked on 1 January 2027.',
+      tag: 'Small print', h: 'Four details people get wrong about HubSpot and AI search', p: 'Small settings that decide whether your content gets picked up.',
       items: [
         {t: 'There is no built-in llms.txt, and that is fine', p: 'Customers have asked for one. HubSpot\'s own blog puts the file on its list of things to skip, and [Google says it doesn\'t use it](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). If someone on your side insists, an app from HubSpot\'s marketplace will make one.', src: ['HubSpot', 'https://blog.hubspot.com/marketing/optimize-website-ai-search']},
         {t: 'The sample schema is labeled as news', p: 'HubSpot\'s developer guide uses NewsArticle in its example. That is the wrong type for a company blog, so check what your developer copied.', src: ['HubSpot developers', 'https://developers.hubspot.com/blog/how-to-use-structured-data-schema-markup-in-hubspot-to-improve-seo']},
-        {t: 'Extra assistants use up your allowance faster', p: 'Going beyond the three default engines is a beta option that spends twice the answers. HubSpot\'s pages also disagree on how many prompts each tier includes, so trust your own account over any article, this one too.', src: ['HubSpot help center', 'https://knowledge.hubspot.com/seo/set-up-and-analyze-ai-visibility']},
+        {t: 'Extra assistants use up your allowance faster', p: 'Going beyond the three default engines is a beta option that spends twice the answers. Your own account shows how many prompts your tier includes.', src: ['HubSpot help center', 'https://knowledge.hubspot.com/seo/set-up-and-analyze-ai-visibility']},
         {t: 'Software and service are priced worlds apart', p: 'HubSpot\'s explainer lists its own tool at $50 a month and full-service agency programs in the thousands. If somebody quotes you a service at software prices, ask who writes the pages.', src: ['HubSpot blog', 'https://blog.hubspot.com/marketing/how-much-does-aeo-cost']}]
     }],
     ['asks', {

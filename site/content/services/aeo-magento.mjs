@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027 against Magento's 2.4-develop branch. Recheck what Adobe says about shopping protocols before each edit, its pages are changing.
 export default {
-  path: 'aeo-magento', group: 'platforms', shape: 'hexa', name: 'Magento', card: 'Big catalogs, busy developers',
+  path: 'aeo-magento', group: 'platforms', shape: 'hexa', name: 'Magento', card: 'Make every product readable',
   title: 'Magento AEO Agency for Adobe Commerce & Open Source Stores',
   desc: 'On a stock Magento theme, review text never reaches the page\'s HTML. Seven tickets that fix what AI can\'t read, plus a first month that needs no deployment.',
   h1: 'Magento AEO agency for big catalogs and busy developers',
@@ -75,7 +75,7 @@ export default {
       p: 'We understand the temptation. Each of these gets suggested in the same meeting.',
       items: [
         {t: 'Adding product schema through a tag manager', p: 'It skips the deploy, and it also means the markup only exists after scripts run. Google warns that product markup made by JavaScript can make its shopping crawls "less frequent and less reliable", which is a poor trade for prices and stock that change daily.', src: ['Google, merchant listing structured data', 'https://developers.google.com/search/docs/appearance/structured-data/merchant-listing']},
-        {t: 'Assuming a Hyvä theme already covers it', p: 'Hyvä is a different front end, and a good reason to retest everything here. One Magento developer\'s 2026 guide says it ships without product schema, so you\'d be adding ticket 5 to it yourself.', src: ['Angeo on DEV, product schema guide', 'https://dev.to/angeo/magento-2-product-json-ld-schema-for-ai-search-complete-guide-2026-2b41']},
+        {t: 'Assuming a Hyvä theme already covers it', p: 'Hyvä is a different front end, and a good reason to retest everything here. One Magento developer\'s guide says it ships without product schema, so you\'d be adding ticket 5 to it yourself.', src: ['Angeo on DEV, product schema guide', 'https://dev.to/angeo/magento-2-product-json-ld-schema-for-ai-search-complete-guide-2026-2b41']},
         {t: 'Going headless and only testing in a browser', p: 'A storefront that builds the page in the visitor\'s browser can look perfect to you and send a crawler an empty shell. Switch scripts off and reload a product. If the page is blank, server rendering goes to the top of the list, above everything in the table.'}]
     }],
     ['asks', {
@@ -100,7 +100,7 @@ export default {
     ['Blog-Page/making-your-enterprise-future-ready-aeo-implementation-steps-for-2026', 'Rolling AEO out across a large company', 'Fifteen steps, in phases.'],
     ['copilot-aeo', 'Being named in Microsoft Copilot', 'Where its answers come from, and how to be in them.']],
   faq: {h: 'Questions from Magento and Adobe Commerce teams', p: 'From the people who own the roadmap, mostly.', q: [
-    ['Does it matter whether we\'re on Adobe Commerce or Open Source?', 'For being named in answers, no. For shopping inside an assistant, it might. [Adobe says](https://business.adobe.com/products/commerce/ai-commerce.html) Adobe Commerce supports the standards used by Google and OpenAI. Its [February 2026 post](https://business.adobe.com/blog/adobe-commerce-commits-to-agentic-commerce-standards) put it as something it was moving towards, so ask your rep what is live. On Open Source we\'ve only found third-party modules.'],
+    ['Does it matter whether we\'re on Adobe Commerce or Open Source?', 'For being named in answers, no. For shopping inside an assistant, it might. [Adobe says](https://business.adobe.com/products/commerce/ai-commerce.html) Adobe Commerce supports the standards used by Google and OpenAI. Adobe [says it is moving that way](https://business.adobe.com/blog/adobe-commerce-commits-to-agentic-commerce-standards), so ask your rep what is live. On Open Source it takes a third-party module.'],
     ['Our sprints are full until spring. Is there any point starting now?', 'Yes. Four of the seven tickets are settings or catalog data, and all of the writing happens in the admin. By the time a developer is free, you\'ll know which categories are winning questions and which template fix would help the most of them.'],
     ['Adobe sells an AI visibility product. Isn\'t that the same thing?', 'It\'s a tool, and a serious one. Adobe Brand Visibility, [the new name for LLM Optimizer](https://business.adobe.com/au/resources/sdk/adobe-brand-visibility-guide.html), tracks where you appear and suggests changes. Somebody still has to write the category page, get it approved and persuade a trade magazine to include you. We\'re happy to work from its reports.'],
     ['Who writes the code?', 'Your developers, or the agency you already trust with the store. A Magento AEO agency has no business in your production code. We write the ticket, the expected output and the test, and answer questions while they build it. You keep one team responsible for production, which is how it should be.'],

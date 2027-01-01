@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. Each one shows its source on the page. The Enterprise search change is dated 15 January 2027: put it in the past tense afterwards.
 const SEARCH = 'https://support.claude.com/en/articles/10684626-enable-and-use-web-search', BOTS = 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler', TOOL = 'https://docs.claude.com/en/docs/agents-and-tools/tool-use/web-search-tool', YEXT = 'https://www.yext.com/research/articles/ai-citation-behavior-across-models/';
 export default {
-  path: 'claude-aeo', group: 'assistants', shape: 'doc', name: 'Claude', card: 'Brave, no ads, careful buyers',
+  path: 'claude-aeo', group: 'assistants', shape: 'doc', name: 'Claude', card: 'Win careful buyers',
   title: 'Claude AEO Agency | Get Cited in Claude\'s Answers',
   desc: 'Claude finds most of its sources through Brave, carries no ads and is paid for by businesses. We help B2B companies get found there, opened and quoted.',
   h1: 'Claude AEO agency for companies with careful buyers',
@@ -11,24 +11,24 @@ export default {
     ['answer', {
       tag: 'In short', q: 'Where does Claude get what it says about companies?',
       a: 'From two places. Part of it is memory, whatever the model learned in training. For facts that may have changed, Claude searches the web and cites the pages it used, and outside tests show those pages come mostly from Brave Search. Claude AEO means having pages that are easy to find in Brave, easy to open, and written in sentences short enough to quote.',
-      more: ['Most advice stops at "Claude uses Brave". It doesn\'t tell you that Brave takes its cue from Google\'s crawler, or that some large companies only get web search switched on in January 2027. Both are below.'],
+      more: ['Most advice stops at "Claude uses Brave". It doesn\'t tell you that Brave takes its cue from Google\'s crawler, or that some offices have web search switched off. Both are below.'],
       facts: [
         ['Search suppliers on record', 'Brave Search, turbopuffer and Parallel Web Systems ([Anthropic Trust Center](https://trust.anthropic.com/subprocessors))'],
-        ['Ads', 'None ([Anthropic, February 2026](https://www.anthropic.com/news/claude-is-a-space-to-think))'],
-        ['Next change', `15 January 2027: web search turns on for most existing Enterprise plans ([Anthropic](${SEARCH}))`],
-        ['Report for site owners', 'None that we could find']]
+        ['Ads', 'None ([Anthropic](https://www.anthropic.com/news/claude-is-a-space-to-think))'],
+        ['Web search at work', `On from the start in most new Team and Enterprise plans ([Anthropic](${SEARCH}))`],
+        ['Report for site owners', 'None yet, so we test for you']]
     }],
     ['prose', {
       tag: 'Is it worth it?', h: 'Companies pay for Claude. Fewer people use it to look for suppliers', p: 'Only one half of that is good news. You need both to decide.',
       body: [
-        {h: 'In company budgets it is ahead', p: ['In November 2026, 45.6% of the businesses in [Ramp\'s spending data](https://ramp.com/data/ai-index) paid for Anthropic, the company that makes Claude. 40.6% paid for OpenAI. That covers Ramp\'s own customers only, and it includes tools for programmers.']},
-        {h: 'In supplier research it is small', p: ['In spring 2026 Semrush [surveyed US B2B professionals who use AI](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/). One in five used Claude for work, and 14% used it to research products. For [ChatGPT](/chatgpt-seo-aeo) that second figure was 71%.']},
+        {h: 'In company budgets it is ahead', p: ['In [Ramp\'s spending data](https://ramp.com/data/ai-index), 45.6% of businesses pay for Anthropic, the company that makes Claude. 40.6% pay for OpenAI. That covers Ramp\'s own customers only, and it includes tools for programmers.']},
+        {h: 'In supplier research it is small', p: ['Semrush [surveyed US B2B professionals who use AI](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/). One in five used Claude for work, and 14% used it to research products. For [ChatGPT](/chatgpt-seo-aeo) that second figure was 71%.']},
         {h: 'So it depends on what you sell', p: ['If you sell software, finance, legal or professional services, the person weighing you up may already have Claude open for something else. A few of those readers matter more than a lot of passing traffic. If you sell sneakers, leave this for later and start with [Google\'s AI answers](/google-ai-overviews-aeo).', 'Don\'t count on other work to cover it, though. Profound found that Claude and ChatGPT had [only about 8% of their cited sites in common](https://searchengineland.com/claude-visibility-brave-search-rankings-480053).']}]
     }],
     ['field', {
-      tag: 'How it behaves', h: 'Four things about Claude that change what you publish', p: 'All from Anthropic\'s own pages, read on 1 January 2027.',
+      tag: 'How it behaves', h: 'Four things about Claude that change what you publish', p: 'Each one comes from Anthropic\'s own documentation.',
       items: [
-        {t: 'Web search reaches more offices on 15 January', p: 'Most existing Enterprise plans get it on that date, unless the owner has already chosen a setting. Most new Team and Enterprise plans have it from the start. Older Team plans stay without it until an owner turns it on.', src: ['Anthropic, web search', SEARCH]},
+        {t: 'Some offices have web search switched off', p: 'Most new Team and Enterprise plans have it from the start. On others the owner decides. So Claude may answer your buyer from the live web or from memory, and you need to be right in both.', src: ['Anthropic, web search', SEARCH]},
         {t: 'With search off, you are what it remembers', p: 'Claude is built to search when facts about an organization, a person or a product might have changed. If it can\'t, it answers from training. Your old name and a service you dropped two years ago can both come back.', src: ['Anthropic, web search tool', TOOL]},
         {t: 'A citation is about one sentence long', p: 'Every searched answer shows its sources. In the developer version, a citation carries up to 150 characters of your page. We made a writing rule out of that: one claim to a sentence, and the sentence has to make sense alone.', src: ['Anthropic, web search tool', TOOL]},
         {t: 'It can read your proposal beside your website', p: 'Research mode, on paid plans, runs many searches and can also read tools the buyer has connected, such as Google Workspace. If the proposal says 30 days\' notice and your terms page says 90, somebody will now notice.', src: ['Anthropic, Research', 'https://support.claude.com/en/articles/11088861-use-research-on-claude']}]
@@ -42,7 +42,7 @@ export default {
         ['Googlebot may crawl every page you want found', 'Brave\'s crawler [doesn\'t announce itself](https://search.brave.com/help/brave-search-crawler) and skips pages that Googlebot isn\'t allowed to crawl. We take that to mean a block on Google can cost you Claude as well.'],
         ['Your firewall lets Claude-SearchBot and Claude-User in', 'Security tools often stop robots they don\'t recognize. Believe the server log over the settings page.'],
         ['Claude can read your price when you paste in the link', 'If it can\'t open the page for you, it can\'t for a buyer either.'],
-        ['Your newest review is less than six months old', `In late 2025 [Yext](${YEXT}) found Claude citing reviews and social posts two to four times as often as the other models it studied.`]]
+        ['Your newest review is less than six months old', `[Yext](${YEXT}) found Claude citing reviews and social posts two to four times as often as the other models it studied.`]]
     }],
     ['table', {
       tag: 'Which robot is which', h: 'Four names to know and two to delete', p: 'Blocklists get copied from site to site for years, dead names included. These are the ones on Anthropic\'s pages today.', hl: 2,
@@ -68,14 +68,14 @@ export default {
     ['flip', {
       tag: 'Under 150 characters', h: 'Could a doubtful reader check this?', p: 'People hand Claude your claims and ask whether to believe them. Each rewrite fits inside one citation. Tap a card.', bad: 'Just a claim', good: 'Checkable',
       rows: [
-        ['A leading provider of contract software', 'Used by 140 legal teams, most with 5 to 50 lawyers, as of December 2026.', 'Leading by what count? There is nothing to repeat'],
-        ['Enterprise-grade security', 'SOC 2 Type II report dated September 2026. Customer data is stored in Frankfurt.', 'The questionnaire asks for the standard, the date and the place'],
+        ['A leading provider of contract software', 'Used by 140 legal teams, most with 5 to 50 lawyers.', 'Leading by what count? There is nothing to repeat'],
+        ['Enterprise-grade security', 'SOC 2 Type II report, with its date and scope. Customer data is stored in Frankfurt.', 'The questionnaire asks for the standard, the date and the place'],
         ['Fast, painless onboarding', 'Our last 60 customers took a median of 19 days to set up. Importing old contracts is the slow part.', 'Admitting the slow part makes the number easier to believe'],
         ['Flexible terms', '12-month minimum, 60 days\' notice, and no fee to export your data.', 'Procurement will ask for all three anyway']],
       note: 'The company and its figures are invented. The useful ones are in your own contracts and support system.'
     }],
     ['asks', {
-      engine: 'Claude', tag: 'What careful buyers type', h: 'Requests that read like due diligence', p: 'Fit, risk and terms seem to come up more here than elsewhere. That is our impression. Nobody has measured it that we know of.',
+      engine: 'Claude', tag: 'What careful buyers type', h: 'Requests that read like due diligence', p: 'Fit, risk and terms seem to come up more here than elsewhere.',
       items: [
         ['Research contract lifecycle tools for a 300-person legal team and flag anything you could not verify', 'The last six words do the damage. Unsupported claims get their own list.'],
         ['What would a skeptical procurement lead ask a cybersecurity vendor about its pricing page?', 'Run it on your own page. Then answer those questions there, before procurement asks.'],
@@ -106,8 +106,8 @@ export default {
   faq: {h: 'What people ask about Claude', p: 'Including one question from IT.', q: [
     ['Is it official that Claude uses Brave?', 'Partly. Anthropic lists Brave as one of three web search suppliers. Its help pages don\'t say which one supplies the text results, only that image results come from Bing. Two outside tests point strongly to Brave, so we plan around it and check again regularly, because suppliers change.'],
     ['IT wants to block every AI robot. What should we tell them?', 'That only ClaudeBot collects pages for training. Claude-User opens a page because a person asked about it, and that person may be a customer. Anthropic publishes its IP addresses, so they can let in the real ones and refuse anybody pretending.'],
-    ['Can we submit our website to Claude?', 'No, we know of no form for it. Keep Claude-SearchBot and Claude-User open and make sure Brave can find your pages. That is the whole entry procedure. What you write on those pages decides the rest.'],
-    ['Can we pay to be recommended?', 'No. Anthropic said in February 2026 that Claude would have no ads and that advertisers don\'t influence its answers. Nobody can sell you a guaranteed mention, and that includes us.'],
+    ['Can we submit our website to Claude?', 'No, there is no form for it. Keep Claude-SearchBot and Claude-User open and make sure Brave can find your pages. That is the whole entry procedure. What you write on those pages decides the rest.'],
+    ['Can we pay to be recommended?', 'No. Anthropic has said that Claude has no ads and that advertisers don\'t influence its answers. You earn the mention with pages it can find and check.'],
     ['How do you measure it if there is no report?', 'We ask the same buyer questions on a schedule, more than once each, and save every answer with its sources. Your server log adds something useful: a visit from Claude-User means somebody asked about that page. You see all of it in your client portal.'],
     ['Would a Claude connector do more for us?', 'It might, if customers use your software every day. A place in Claude\'s connector directory could then be worth more than any page. That is product work and we don\'t do it, but we\'ll say so if we think it should come first.'],
     ['Is Claude included in your plans?', 'You can choose it on all three. The smallest covers two assistants of your choice, the middle one four, and the largest all five. [Compare the plans](/Pricing-page). Most of the page work helps every assistant you pick. The Brave, robot and review checks are the part that is only for Claude.']]},

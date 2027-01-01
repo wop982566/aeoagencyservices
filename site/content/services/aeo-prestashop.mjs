@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. PrestaShop behavior was read in its public source code; each fact links to the file or page it comes from.
 export default {
-  path: 'aeo-prestashop', group: 'platforms', shape: 'price', name: 'PrestaShop', card: 'Right part, right language',
+  path: 'aeo-prestashop', group: 'platforms', shape: 'price', name: 'PrestaShop', card: 'Sell in every language',
   title: 'PrestaShop AEO Agency for Shops Selling Across Europe',
   desc: 'Older PrestaShop themes print part numbers that don\'t exist, and new languages start as copies. We fix both, then get your shop named in AI answers by country.',
   h1: 'PrestaShop AEO agency for shops that sell in several languages',
@@ -12,7 +12,7 @@ export default {
       a: 'AEO (Answer Engine Optimization) for PrestaShop comes down to three jobs: correct the product data your theme prints, finish the pages in each language you really sell in, and get sites in each country to mention you. Then ChatGPT, Google AI or Perplexity has something true to quote when a shopper asks who stocks a part.',
       more: ['Most of it can be done on the version you run today. You\'ll find the exact lines to change below, free to use whether you hire us or not.'],
       facts: [
-        ['PrestaShop 9.2', 'Out since 30 September 2026. It [moved structured data into the core](https://devdocs.prestashop-project.org/9/modules/core-updates/9.2/)'],
+        ['PrestaShop 9.2', 'It [moved structured data into the core](https://devdocs.prestashop-project.org/9/modules/core-updates/9.2/)'],
         ['Need to upgrade first?', 'No. The main fix works on 1.7.8 and 8'],
         ['European countries we work in', '[Germany](/aeo-germany), [the Netherlands](/aeo-netherlands) and [Sweden](/aeo-sweden)'],
         ['First citations', 'Usually 30 to 60 days after the first pages go live']]
@@ -43,7 +43,7 @@ export default {
         ['9.1 with Hummingbird', 'The theme', 'The same guess', 'Correct the template, or move to 9.2 and update Hummingbird with it'],
         ['9.2 with Hummingbird 2.1 or later', 'PrestaShop itself', 'Nothing. Only real codes are printed', 'Add ratings and return terms through a module, then read what comes out'],
         ['9.2 with Classic or an old custom theme', 'Still the theme', 'The same guess', 'Have the theme print the core\'s data. [Hummingbird\'s head.tpl](https://github.com/PrestaShop/hummingbird/blob/develop/templates/_partials/head.tpl) shows how in a few lines']],
-      note: 'We read the public code of [Classic](https://github.com/PrestaShop/classic-theme/blob/develop/templates/_partials/head.tpl), Hummingbird and [the 9.2 product page](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/ProductController.php) on 1 January 2027. Bought themes differ, so open your own product page, view the source and search for "mpn".'
+      note: 'Based on the public code of [Classic](https://github.com/PrestaShop/classic-theme/blob/develop/templates/_partials/head.tpl), Hummingbird and [the 9.2 product page](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/ProductController.php). Bought themes differ, so open your own product page, view the source and search for "mpn".'
     }],
     ['prose', {
       tag: 'Languages', h: 'A new language starts as a copy of your old one', p: 'That is how the software is built. It\'s easy to miss, because the shop looks finished.',
@@ -52,7 +52,7 @@ export default {
         'It also tells search engines that a Polish version exists. Those language tags are [printed for every active language](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/controller/FrontController.php), translated or not.',
         'Google says language versions [count as duplicates only when the main text is untranslated](https://developers.google.com/search/docs/specialty/international/localized-versions), which describes a half-finished shop exactly. And when a shopper in Gdansk asks an assistant, you have no Polish sentence for it to use.',
         {h: 'How we finish the job', p: 'Two languages done properly before a sixth is added.'},
-        {ul: ['Compare each text with the default language. Identical means nobody has translated it', 'Choose the two languages with the best margin and delivery times, and start there', 'Switch off the ones nobody will write this year', 'Have a native speaker, from your team or agreed with you, write or check the final wording']},
+        {ul: ['Compare each text with the default language. Identical means nobody has translated it', 'Choose the two languages with the best margin and delivery times, and start there', 'Switch off the ones nobody will write', 'Have a native speaker, from your team or agreed with you, write or check the final wording']},
         'How buyers differ from one country to the next is a subject of its own. We cover it on our page about [selling across European markets](/aeo-agency-europe).']
     }],
     ['chat', {
@@ -75,7 +75,7 @@ export default {
       items: [
         {t: 'Features become labeled facts', p: 'In 9.2, whatever you store as a product feature, such as voltage, material or "fits model", goes out as a name and a value. Shops that typed those facts into the description miss it.', src: ['PrestaShop 9.2 source', 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/ProductController.php']},
         {t: '"Ask AI" works for your staff', p: 'The assistant in the 9.2 back office helps your team run the shop. It has no bearing on whether ChatGPT recommends you to a shopper.', src: ['Ecommerce Nation', 'https://www.ecommerce-nation.fr/prestashop-9-2-one-page-checkout-ia-extra-properties/']},
-        {t: 'No official way to sell inside ChatGPT yet', p: 'We found none. Paid modules can build a product feed, but the guide for one of them, by Webkul, said in April 2026 that merchant sign-up was limited to the US. Being named and sending the shopper to your own checkout is the realistic goal.', src: ['Webkul', 'https://webkul.com/blog/prestashop-agentic-commerce-with-chatgpt/']},
+        {t: 'No official way to sell inside ChatGPT yet', p: 'Not officially. Paid modules can build a product feed, though merchant sign-up has been limited to the US. Being named and sending the shopper to your own checkout is the realistic goal.', src: ['Webkul', 'https://webkul.com/blog/prestashop-agentic-commerce-with-chatgpt/']},
         {t: 'Fewer ghost carts from AI bots', p: 'Since 9.2 the shop recognizes GPTBot, ClaudeBot and PerplexityBot, so they stop opening carts. OpenAI\'s search crawler, OAI-SearchBot, isn\'t on the list. This cleans up your statistics. It doesn\'t change who can read your pages.', src: ['PrestaShop 9.2 source', 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Connection.php']}]
     }],
     ['asks', {
@@ -97,7 +97,7 @@ export default {
     ['fit', {
       h: 'Is your shop ready for this?',
       yes: ['You run PrestaShop 1.7, 8 or 9 and somebody can edit the theme', 'You sell to at least two countries, or want to', 'Your products have model numbers, sizes or fittings that people ask about', 'A new customer comes back and orders again'],
-      no: ['You sell a few low-margin items. The fee won\'t pay for itself', 'You want checkout inside ChatGPT this year', 'The supplier forbids any change to product texts']
+      no: ['You sell a few low-margin items. The fee won\'t pay for itself', 'You only want checkout inside ChatGPT', 'The supplier forbids any change to product texts']
     }]
   ],
   related: [

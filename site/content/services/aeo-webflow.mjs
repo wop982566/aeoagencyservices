@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Webflow changes its plans often: recheck the Enterprise rows and the Team plan before each edit.
 export default {
-  path: 'aeo-webflow', group: 'platforms', shape: 'layers', name: 'Webflow', card: 'With or without Enterprise',
+  path: 'aeo-webflow', group: 'platforms', shape: 'layers', name: 'Webflow', card: 'Get quoted on any plan',
   title: 'Webflow AEO Agency | Most of It Works Without Enterprise',
   desc: 'What Webflow keeps for Enterprise, what any paid plan can do, and the template fix most B2B blogs need. From a Webflow AEO agency that publishes its prices.',
   h1: 'Webflow AEO agency: most of the work doesn\'t need Enterprise',
@@ -11,7 +11,7 @@ export default {
       tag: 'In short', q: 'Do you need Webflow Enterprise to do AEO?',
       a: 'No. Enterprise adds a tracker that shows where your brand appears in AI answers, and automatic text versions of your pages for AI agents. The rest works on a normal paid plan: pages that say what you sell and for how much, schema, crawler settings, comparison content, and mentions on other people\'s sites. That second list is what a Webflow AEO agency works on, and it\'s the one that gets a company named.',
       facts: [
-        ['Webflow\'s own AEO product', 'For Enterprise. [Launched 21 May 2026](https://webflow.com/updates/now-available-webflow-aeo), now covers ChatGPT, Claude, Gemini and Perplexity'],
+        ['Webflow\'s own AEO product', 'For Enterprise. [Webflow\'s own AEO tool](https://webflow.com/updates/now-available-webflow-aeo) covers ChatGPT, Claude, Gemini and Perplexity'],
         ['Schema on your pages today', 'None, unless somebody added it'],
         ['Room for content on Premium', '[20,000 CMS items and 40 collections](https://help.webflow.com/hc/en-us/articles/51059955082387-Updated-pricing-and-simplified-plans-for-May-2026)'],
         ['Access we need', 'An editor seat. You approve every page']]
@@ -27,7 +27,7 @@ export default {
         ['Add author and category to blog schema', 'No', 'That same box can\'t do it. You need a code embed on the template, shown further down.'],
         ['Let AI crawlers in, or keep them out', 'No', '[Indexing, in Site settings](https://help.webflow.com/hc/en-us/articles/41954080897683-Set-robots-txt-rules). Every bot is allowed by default. Changes do nothing until you republish.'],
         ['Publish an llms.txt file', 'No', '[LLMs.txt, in Site settings](https://help.webflow.com/hc/en-us/articles/43240104183315-Upload-an-llms-txt-file-to-your-site). You write it, under 100 KB, and it shows on your custom domain only. [Google ignores it](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).'],
-        ['Build 60 comparison and integration pages', 'No', 'Premium has had ten times the CMS items of the old CMS plan since May 2026. "Webflow can\'t hold enough content" is an old complaint.'],
+        ['Build 60 comparison and integration pages', 'No', 'Premium has ten times the CMS items of the old CMS plan. "Webflow can\'t hold enough content" is an old complaint.'],
         ['Get into the articles AI quotes', 'No plan sells this', 'It happens on other websites. Somebody has to write to people.']]
     }],
     ['flip', {
@@ -36,7 +36,7 @@ export default {
       rows: [
         ['Work, reimagined', 'Expense approvals for finance teams of 20 to 200 people, from $9 a seat', 'No product, no buyer, no price. It could be a chair'],
         ['Pricing that scales with you', '$49 a month covers five users. Each extra one is $9. Single sign-on starts on Business', 'Asked what you cost, an assistant will take the number from someone else\'s page'],
-        ['Enterprise-grade security', 'SOC 2 Type II since March 2026, data stored in Frankfurt, report on request', 'Buyers ask for the certificate by name'],
+        ['Enterprise-grade security', 'SOC 2 Type II, data stored in Frankfurt, report on request', 'Buyers ask for the certificate by name'],
         ['We partner with ambitious brands', 'Fractional finance team for US software companies between $2M and $20M in revenue', 'For service firms this is the costly one. Nobody searches for "ambitious"']],
       note: 'Made-up companies. Your designer keeps the big line if they love it. The plain sentence goes directly under it, as text.'
     }],
@@ -116,7 +116,7 @@ export default {
     ['Our Webflow agency says it does AEO. Why add you?', 'Maybe you don\'t need to. Ask them which buyer questions you were named for last month, and to show you the answers. If they can, stay. If they talk about page speed, they\'re good builders and you still have a gap. Plenty of our work can go through them.'],
     ['How do your prices compare with Webflow agencies?', 'Lists by [Omnius](https://www.omnius.so/blog/webflow-seo-agencies) and [Brix](https://brixtemplates.com/blog/best-webflow-agencies) put retainers with AEO at several studios between $4,500 and about $6,000 a month. Ours are $1,999, $2,999 and $4,499, with [the limits of each plan](/Pricing-page) in public. We don\'t design or build sites, so you aren\'t paying for that.'],
     ['Can AI crawlers read Webflow tabs and accordions?', 'Check yours, because custom scripts change the answer. Open the page, view source, and search for a sentence from a closed tab. If it\'s there, leave it alone. If not, the text arrives by script, and we\'d move it into the page.'],
-    ['Should we paste FAQ schema on every page?', 'Not for Google. Its FAQ results [ended on 7 May 2026](https://developers.google.com/search/updates), and plenty of guides haven\'t caught up. Questions and answers written for your readers are still worth having. They just don\'t need special code to be quoted.'],
+    ['Should we paste FAQ schema on every page?', 'Not for Google. Its FAQ results [have ended](https://developers.google.com/search/updates), and plenty of guides haven\'t caught up. Questions and answers written for your readers are still worth having. They just don\'t need special code to be quoted.'],
     ['Will you break the design?', 'No. We write in your existing classes and components and work on drafts that you review. If a page needs a section you don\'t have, we describe it and your designer makes it.'],
     ['We sell consulting, not software. Does this still apply?', 'Yes, often more so. Software at least has review sites. A consultancy is judged on its own pages and a handful of lists, so clear scope, fees and named people count for a lot. Our [B2B page](/b2b-aeo) goes into that.'],
     ['Is a switch from WordPress to Webflow worth it for AI search?', 'We wouldn\'t move for that reason. Assistants quote pages from both. What decides it is the text on the page and who else mentions you. If you\'re [staying on WordPress](/aeo-wordpress), your host is the first thing to check.']]},

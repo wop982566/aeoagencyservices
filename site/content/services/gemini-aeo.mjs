@@ -2,7 +2,7 @@
 const EXT = 'https://developers.google.com/crawling/docs/google-extended', LINE = 'https://developers.google.com/search/blog/2026/10/ai-training-control', HELP = 'https://support.google.com/gemini/answer/14143489', CONTROLS = 'https://developers.google.com/search/docs/fundamentals/gen-ai-controls';
 const Q = 'Which helpdesk tool suits a support team of 12 that works in English and German?';
 export default {
-  path: 'gemini-aeo', group: 'assistants', shape: 'gem', name: 'Gemini app', card: 'Its own off switch, no report',
+  path: 'gemini-aeo', group: 'assistants', shape: 'gem', name: 'Gemini app', card: 'Show up in Google\'s AI app',
   title: 'Google Gemini AEO Agency | Get Named in the Gemini App',
   desc: 'The Gemini app has its own off switch, no report for site owners, and plenty of answers with no link. We get your company named there, with the facts right.',
   h1: 'Google Gemini AEO agency: get named, even when there\'s no link',
@@ -14,14 +14,14 @@ export default {
       a: 'It gets your company named in the Gemini app, with the right facts attached. First we make sure your robots.txt allows it to use your pages. Then we work on your own wording, your profiles and the discussions it reads about you. Since there is no report to open, we also ask your buyers\' questions on a schedule and keep score.',
       more: [`This page is about the app people open and talk to. The summaries at the top of a Google search are a [separate job with a separate switch](/google-ai-overviews-aeo).`],
       facts: [
-        ['Monthly users', '950 million ([Alphabet, Q2 2026](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/))'],
+        ['Monthly users', '950 million ([Alphabet](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/))'],
         ['Off switch', `<code>Google-Extended</code>, in robots.txt ([Google](${CONTROLS}))`],
         ['Report for site owners', 'None'],
         ['In the office', 'Included with commercial Google Workspace plans ([Google](https://cloud.google.com/gemini-enterprise/faq)). If your buyers run on Microsoft 365, read about [Copilot](/copilot-aeo) too']]
     }],
     ['code', {
       tag: 'The accidental off switch', h: 'A line about AI training can take you out of Gemini',
-      p: `Google-Extended is a name you can use in robots.txt, and it controls two things together: training Google's models, and letting Gemini answer from your pages. Old advice said to block it. In October 2026 several AI companies also backed one shared "no AI training" line, which Google [plans to support from early 2027](${LINE}). Use that line without naming Google-Extended, and Google will read it as a block.`,
+      p: `Google-Extended is a name you can use in robots.txt, and it controls two things together: training Google's models, and letting Gemini answer from your pages. Old advice said to block it. Several AI companies also back one shared "no AI training" line, which Google [plans to support](${LINE}). Use that line without naming Google-Extended, and Google will read it as a block.`,
       li: ['Name Google-Extended yourself, so the shared line can\'t decide for you', 'Google offers no middle setting. If Gemini may answer from your pages, Google may train on them too', 'It has no crawler, so your server logs will never show it', 'Ours allows it. Look at /robots.txt on this site'],
       src: ['Google, Google-Extended', EXT], file: 'yoursite.com/robots.txt',
       lines: [
@@ -43,29 +43,29 @@ export default {
         ['Links', `[Not in every answer](${HELP}). If there is no Sources button, there are none`, 'The pages that support the answer are linked', 'Count being named and being linked as two results'],
         ['Most cited site', '[Reddit](https://ahrefs.com/blog/most-cited-domains-gemini/)', '[YouTube](https://ahrefs.com/blog/most-cited-domains-ai-overviews/) in AI Overviews, [google.com](https://ahrefs.com/blog/most-cited-domains-ai-mode/) in AI Mode', 'Plan the work outside your website separately for each'],
         ['What people bring', 'A task: draft this, compare those, use the file in my Drive', 'A question they would once have searched', 'Publish facts that fit in a table cell']],
-      note: 'Most cited sites: Ahrefs, November 2026, US questions on all topics. Your sector may look different, which is why we test it.'
+      note: 'Most cited sites: Ahrefs, US questions on all topics. Your sector may look different, which is why we test it.'
     }],
     ['chat', {
       id: 'gemwins', tag: 'What counts as a win', h: 'Three ways to turn up in Gemini. One is bad news', p: 'In a 20-day test by [Ahrefs](https://ahrefs.com/blog/how-stable-are-ai-citations/), more than half of Gemini\'s answers had no links at all. So the middle one below is common. Tidemark is a made-up helpdesk company.',
       tabs: [
         ['<b>Named and linked</b> Easy to count', 'en', Q, 'For a team of 12 working in two languages, *Tidemark* is a good fit. It lists German support hours on its site and starts at $29 per agent.', 'There is a Sources button, and Analytics may record a visit', 'Gemini'],
         ['<b>Named, no link</b> Missing from your reports', 'en', Q, 'Teams of this size often look at *Tidemark*, Kestrel and Plainworks. Tidemark supports both English and German.', 'No Sources button. The buyer searches for Tidemark by name, and the search gets the credit', 'Gemini'],
-        ['<b>Told by strangers</b> Named, and wrong', 'en', Q, '*Tidemark* is popular with small teams, although some users say German support ended in 2024.', 'It never ended. An old thread says it did, and Tidemark\'s own site says nothing', 'Gemini']],
+        ['<b>Told by strangers</b> Named, and wrong', 'en', Q, '*Tidemark* is popular with small teams, although some users say German support has ended.', 'It never ended. An old thread says it did, and Tidemark\'s own site says nothing', 'Gemini']],
       note: `Careful with Gemini's double-check option. It [runs a fresh Google search](${HELP}) for pages that agree or disagree, so the page it shows isn't necessarily one Gemini used.`
     }],
     ['nums', {
-      tag: 'Studies so far', h: 'What Gemini reads, and how fast that changes', p: 'All three come from companies that sell tools or services. We use them to decide where to look first.',
+      tag: 'What studies show', h: 'What Gemini reads, and how fast that changes', p: 'We use them to decide where to look first.',
       items: [
-        ['29.9%', 'of the citations among its 50 most cited sites go to Reddit. Consumer topics are in there too, so expect a different mix for industrial pumps.', ['Ahrefs, November 2026', 'https://ahrefs.com/blog/most-cited-domains-gemini/']],
+        ['29.9%', 'of the citations among its 50 most cited sites go to Reddit. Consumer topics are in there too, so expect a different mix for industrial pumps.', ['Ahrefs', 'https://ahrefs.com/blog/most-cited-domains-gemini/']],
         ['12.6%', 'of sources overlap between Gemini and AI Mode. Two Google products, two mostly separate reading lists.', ['Yotpo', 'https://www.yotpo.com/blog/do-ai-engines-cite-the-same-sources/']],
-        ['23 pts', 'is how far Gemini\'s use of citations fell between February and March 2026, across 82,000 answers. Last spring\'s plan may not fit this one.', ['Seer Interactive', 'https://www.seerinteractive.com/insights/gemini-citations-decreased-23pp-why-that-matters']]]
+        ['23 pts', 'is how far Gemini\'s use of citations once fell within a month, across 82,000 answers. It\'s why we test every month.', ['Seer Interactive', 'https://www.seerinteractive.com/insights/gemini-citations-decreased-23pp-why-that-matters']]]
     }],
     ['fixes', {
       tag: 'After the robots.txt', h: 'Four reasons Gemini gets a company wrong', p: 'None of them needs a new website.',
       items: [
         ['You have four descriptions of yourself', 'The website says "workforce platform". LinkedIn says "payroll software". Your Google Business Profile has last year\'s address, and a directory has the old name.', 'One name, one sentence about what you do, one address and one list of services, used word for word in every place you control.'],
         ['The loudest page about you is a complaint', 'With Reddit at the top of the list, one angry thread can turn into the summary.', 'We list the threads and reviews that keep coming up. Your team replies where the rules allow, under its own name. Nobody poses as a customer.'],
-        ['Your own site is too polite to be useful', 'In late 2025 [Yext found](https://www.yext.com/research/articles/ai-citation-behavior-across-models/) that Gemini leaned on companies\' own websites more than other models did. "Tailored solutions" wastes that.', 'Plain pages for services, prices, locations and limits, [written so a sentence can be lifted whole](/Blog-Page/ai-search-content-optimization) and corrected the day something changes.'],
+        ['Your own site is too polite to be useful', '[Yext found](https://www.yext.com/research/articles/ai-citation-behavior-across-models/) that Gemini leaned on companies\' own websites more than other models did. "Tailored solutions" wastes that.', 'Plain pages for services, prices, locations and limits, [written so a sentence can be lifted whole](/Blog-Page/ai-search-content-optimization) and corrected the day something changes.'],
         ['You tested it from your own account', 'If you switched on [Personal Intelligence](https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence/), Gemini can use your Gmail and search history. Your inbox is full of your company. Of course it recommended you.', 'We test signed out or with personalization off, from the country your buyer is in.']]
     }],
     ['steps', {

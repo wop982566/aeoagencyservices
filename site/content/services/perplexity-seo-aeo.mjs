@@ -10,20 +10,20 @@ export default {
     ['answer', {
       tag: 'In short', q: 'How do you get cited by Perplexity?',
       a: 'Have one page that answers the question better than anything else you own. Give the answer its own section, put the evidence straight after it, and let PerplexityBot in to read it. Then get mentioned in places it already cites: review sites, forums, comparison articles. You can\'t buy your way in, because there are no ads to buy.',
-      more: ['It\'s one of the smaller assistants, and we\'d rather say so here than after you\'ve signed. For most companies it belongs inside a wider [Answer Engine Optimization plan](/), next to ChatGPT and Google. For a few it should come first, and further down you can see which group you\'re in.'],
+      more: ['It\'s smaller than ChatGPT, and the people who use it are researching. For most companies it belongs inside a wider [Answer Engine Optimization plan](/), next to ChatGPT and Google. For a few it should come first, and further down you can see which group you\'re in.'],
       facts: [
-        ['Used at work by', '22% of US B2B professionals who use AI. ChatGPT gets 76% ([Semrush survey, spring 2026](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
+        ['Used at work by', '22% of US B2B professionals who use AI. ChatGPT gets 76% ([Semrush survey](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
         ['Sources shown', '[On every answer, on every plan](https://www.perplexity.ai/hub/pricing)'],
-        ['Ads', '[Dropped in February 2026](https://www.emarketer.com/content/perplexity-retreat-ads-marks-split-on-ai-monetization-models)'],
+        ['Ads', '[None](https://www.emarketer.com/content/perplexity-retreat-ads-marks-split-on-ai-monetization-models)'],
         ['First citations', 'Usually 30 to 60 days in']]
     }],
     ['field', {
       tag: 'How it picks', h: 'Two in three pages it has on file aren\'t in the live index',
       p: 'Perplexity has published a fair amount about how it chooses. Some of it should change what you do on Monday.',
       items: [
-        {t: 'It keeps the best copy and drops the rest', p: 'In December 2026 the company said its live index holds 100 billion documents, chosen from an archive of 300 billion once duplicates are out and the rest are scored. If you have five posts answering one question, we merge them into a single strong page.', src: ['Perplexity, December 2026', 'https://www.perplexity.ai/hub/blog/improving-perplexity-search-api']},
+        {t: 'It keeps the best copy and drops the rest', p: 'The company says its live index holds 100 billion documents, chosen from an archive of 300 billion once duplicates are out and the rest are scored. If you have five posts answering one question, we merge them into a single strong page.', src: ['Perplexity', 'https://www.perplexity.ai/hub/blog/improving-perplexity-search-api']},
         {t: 'It scores pieces of a page', p: 'Sections are weighed against the question, as well as the page as a whole. A good answer sitting under a heading that says "Overview" gives it very little to match.', src: ['Perplexity, on its Search API', 'https://www.perplexity.ai/hub/blog/introducing-the-perplexity-search-api']},
-        {t: 'A new page can be in within minutes', p: 'Freshly crawled pages are said to enter the index in minutes now, where it used to take days. Handy if you changed a price this morning. It also leaves you no excuse for last year\'s price.', src: ['Perplexity, December 2026', 'https://www.perplexity.ai/hub/blog/improving-perplexity-search-api']},
+        {t: 'A new page can be in within minutes', p: 'Freshly crawled pages are said to enter the index in minutes now, where it used to take days. Handy if you changed a price this morning. It also leaves you no excuse for last year\'s price.', src: ['Perplexity', 'https://www.perplexity.ai/hub/blog/improving-perplexity-search-api']},
         {t: 'It sends two robots, and one ignores the sign on the door', p: 'PerplexityBot builds the index and obeys robots.txt. Perplexity-User opens a page when a person asks about it, and generally ignores that file. If your firewall stops either, let them through by name and by the published IP list.', src: ['Perplexity crawler docs', 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers']},
         {t: 'Blocking it doesn\'t make you disappear', p: 'Shut PerplexityBot out and your domain, a headline and a short factual summary may still be listed. You lose the part where you explain yourself.', src: ['Perplexity help center', 'https://www.perplexity.ai/help-center/en/articles/10354969-how-does-perplexity-follow-robots-txt']},
         {t: 'It may remember who is asking', p: 'Saved memories and past searches can shape an answer, and it shows which memory it used. So the founder\'s own account is the worst place to test from.', src: ['Perplexity help center', 'https://www.perplexity.ai/help-center/en/articles/10968016-memory']}]
@@ -40,14 +40,14 @@ export default {
         [' ', ''],
         ['+', '<h2>How much do picking errors fall with Oakfold?</h2>'],
         ['+', '<p>By 31% on average, across 42 warehouses'],
-        ['+', '  measured from January to June 2026.'],
+        ['+', '  measured over six months.'],
         ['+', '  <a href="/method">How we measured it</a></p>'],
         ['+', '<p>Sites that already used barcode scanners'],
         ['+', '  saw less: about 12%.</p>']]
     }],
     ['nums', {
       tag: 'Whose pages it trusts', h: 'Your rivals for a citation are Reddit, YouTube and Wikipedia',
-      p: 'Ahrefs looked at [the 50 sites cited most](https://ahrefs.com/blog/most-cited-domains-perplexity/) for US questions in November 2026. These three led, across all topics. Business questions will look different, so we pull the list for yours.',
+      p: 'Ahrefs looked at [the 50 sites cited most](https://ahrefs.com/blog/most-cited-domains-perplexity/) for US questions. These three led, across all topics. Business questions will look different, so we pull the list for yours.',
       items: [
         ['24.6%', '**Reddit.** We find the threads that get quoted in your market (on Pro and Elite). Someone from your company can then answer, under their own name and with their job stated. We don\'t plant posts.'],
         ['14.2%', '**YouTube.** A plain product demo with a title that says what it shows is worth more here than the brand film. You may already have one sitting in a sales folder.'],
@@ -66,7 +66,7 @@ export default {
       engine: 'Perplexity', tag: 'See for yourself', h: 'Questions from people who want a source', p: 'We wrote these to show the type. Open one, ignore the answer, and read the list of sources.',
       items: [
         ['Market size for warehouse robotics in the Netherlands, most recent figure, and who published it', 'They need something to put in a footnote. A dated page with a method can be it.'],
-        ['What changed in EU packaging rules for 2027, and which compliance tools cover it?', 'A news question with a buying question attached. One good explainer can win both.'],
+        ['What changed in EU packaging rules, and which compliance tools cover it?', 'A news question with a buying question attached. One good explainer can win both.'],
         ['Independent reviews of contract analytics software, not from the vendors\' own sites', 'Your website has been ruled out before you start. What else is there about you?'],
         ['Options for outsourcing tier 1 support in English and German, with costs and risks', 'Pages that print a price range get used. "Contact us for a quote" can\'t be.'],
         ['Which AEO agencies publish their prices and work with B2B companies under 200 people?', 'This is us under the microscope. See which page it cites for each agency, and whether the agency wrote it.'],
@@ -84,7 +84,7 @@ export default {
       note: 'Visits, leads and sales come from your own analytics. Google\'s list of sites for its [AI Assistant channel](https://support.google.com/analytics/answer/9756891) doesn\'t show Perplexity, so we look for those visits by name instead of trusting the channel total.'
     }],
     ['steps', {
-      dark: 1, tag: 'How we start', h: 'We read the footnotes before we write a word', p: 'The first three months, if this is where your buyers are. When Perplexity changes how it picks, as it did in December, we go back to the lists and tell you what moved in that week\'s report.',
+      dark: 1, tag: 'How we start', h: 'We read the footnotes before we write a word', p: 'The first three months, if this is where your buyers are. When Perplexity changes how it picks, we go back to the lists and tell you what moved in that week\'s report.',
       items: [
         ['Week 1', 'Collect the sources', 'We ask your buyers\' questions and log every numbered source. At the end of it you know which sites own your subject and where you\'re missing.'],
         ['Weeks 2 to 4', 'Merge and unblock', 'Overlapping posts become one page. Both robots get tested against your firewall. Numbers that are out of date come down.'],
@@ -107,8 +107,8 @@ export default {
   faq: {h: 'Perplexity questions, answered straight', p: 'If yours isn\'t here, ask us.', q: [
     ['How quickly can a brand new page be cited?', 'The company says a page can enter its index minutes after being crawled. Being picked is slower, because the page then has to beat everything else on that question. New evidence tends to have less competition than a new opinion.'],
     ['We\'d like to keep AI robots out. Can we block it?', 'Partly. robots.txt works on PerplexityBot. Perplexity-User needs a firewall rule, since it generally ignores robots.txt. Before you add one, picture a buyer pasting in your address and asking what you do. With the rule in place, they get somebody else\'s description of you.'],
-    ['Does schema help here?', 'We have found nothing from Perplexity that says it uses structured data, so we don\'t sell it as a way in. We still add it, because it lets other systems, Google\'s included, read your prices, dates and authors without guessing. For this assistant, the sentences matter more.'],
-    ['We were quoted for "Perplexity SEO". Is that something different?', 'No, it\'s the same work under an older word. We say AEO because there are no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
+    ['Does schema help here?', 'Not as a way in. We still add it, because it lets other systems, Google\'s included, read your prices, dates and authors without guessing. For this assistant, the sentences matter more.'],
+    ['We were quoted for "Perplexity SEO". Is that something different?', 'It is the older label. Perplexity has no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
     ['Our tracker already shows we\'re not cited. Now what?', 'Now somebody has to read the pages that are, work out what yours lacks, and write it. That is the part we do. If you don\'t have a tracker, [some of the free ones](/Blog-Page/free-aeo-trackers) are good enough to begin with.'],
     ['Will the work carry over to ChatGPT and Google?', 'Some of it. Clear sections and sourced claims help everywhere. The sites each assistant likes to cite are different, so a mention that earns you a place here may do nothing elsewhere. That is why we check each one on its own.'],
     ['Do you sell this on its own?', 'No, it comes with our normal plans: $1,999, $2,999 or $4,499 a month, billed monthly. On Core you can make Perplexity one of your two assistants. [Here is what each plan includes](/Pricing-page).']]},

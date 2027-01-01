@@ -47,7 +47,7 @@ export function blocks(h, X) {
   };
   const post = s => POSTS.find(p => p[0] == s);
   /* pages to read next: [page or article, the words of the link, why] */
-  const related = (c, g) => { const P = (c.related || []).map(([p, a, w]) => `<li><a href="/${p}">${a}</a> <span>${t(w)}</span></li>`).join(''); return sec(`<div class="rl1"><div><p class="tag">Keep going</p><h2 class="sm">${c.relh || 'Related services and guides'}</h2><p class="fine"><a href="/${AUTHOR.path}">${AUTHOR.name}</a>, founder, is responsible for this page. See <a href="/${EDITORIAL.path}">how we write and source what we publish</a>.</p></div><ul>${P}</ul></div>`) };
+  const related = (c, g) => { const P = (c.related || []).map(([p, a, w]) => `<li><a href="/${p}">${a}</a> <span>${t(w)}</span></li>`).join(''); return sec(`<div class="rl1"><div><p class="tag">Keep going</p><h2 class="sm">${c.relh || 'Related services and guides'}</h2><p class="fine">Questions about this page? <a href="/Contact-Page">Ask us</a>, or connect with <a href="/${AUTHOR.path}">${AUTHOR.name}</a>, our founder.</p></div><ul>${P}</ul></div>`) };
   const crumb = g => `<nav class="cr cr2" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services${g ? '#' + g : ''}">${g ? LABEL[g] : 'All services'}</a></nav>`;
   const page = c => hero({...c, shape: 'bird,' + c.shape}, {crumb: crumb(c.group), tag: LIVE, b: X.heroBtns(c.cta)}) + c.blocks.map(([k, d]) => { if (!B[k]) throw Error(c.path + ': no block called ' + k); return B[k](d) }).join('') + related(c) + faq(c.faq) + (c.end == 'report' ? X.offer(c.c || {}) : cta(c.c));
   return {page, B, crumb};

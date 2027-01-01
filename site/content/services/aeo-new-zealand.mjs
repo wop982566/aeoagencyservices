@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'aeo-new-zealand', group: 'markets', shape: 'nz', name: 'New Zealand', area: ['New Zealand'], card: 'Not the customs scheme',
+  path: 'aeo-new-zealand', group: 'markets', shape: 'nz', name: 'New Zealand', area: ['New Zealand'], card: 'Be the local AI recommends',
   title: 'Answer Engine Optimisation (AEO) Agency New Zealand',
   desc: 'An AEO agency for New Zealand companies: the AI search kind, not the customs scheme. See who ChatGPT and Google AI recommend here, and how to join them.',
   h1: 'An AEO agency for New Zealand, and not the customs kind',
@@ -10,11 +10,11 @@ export default {
     ['answer', {
       tag: 'First things first', q: 'Which AEO is this?',
       a: 'The AI search one. We get New Zealand companies named and cited when someone asks an assistant who to buy from. If you came here for Authorised Economic Operator status, you want the [Secure Exports Scheme run by NZ Customs](https://www.customs.govt.nz/business/export/secure-exports-scheme/). We can\'t help with that, and they don\'t do this.',
-      more: ['The clash has a cost. When we searched for an AEO agency here on 1 January 2027, most of the results were about customs. Software that meets a name with two meanings tends to go with the one it sees more often, and your company name or your town can lose out the same way.', 'We work with companies in New Zealand. This page covers the parts of the job that are different for them.'],
+      more: ['The clash has a cost. Search for an AEO agency here and most of the results are about customs. Software that meets a name with two meanings tends to go with the one it sees more often, and your company name or your town can lose out the same way.', 'We work with companies in New Zealand. This page covers the parts of the job that are different for them.'],
       facts: [
-        ['ChatGPT messages sent from NZ', 'Almost 10 million a day, 36% of them about work ([OpenAI figures, 1News, September 2026](https://www.1news.co.nz/2026/09/04/kiwis-send-10-million-chatgpt-messages-a-day-as-work-use-climbs/))'],
-        ['Who gets the chatbot traffic', 'ChatGPT about 72%, Gemini 11%, Copilot 9% ([Statcounter, July 2026](https://gs.statcounter.com/ai-chatbot-market-share/all/new-zealand))'],
-        ['Google AI Mode', '[Open since 22 August 2025](https://blog.google/intl/en-nz/products/google-search-introducing-ai-mode-in-aotearoa-new-zealand/), almost seven weeks before Australia'],
+        ['ChatGPT messages sent from NZ', 'Almost 10 million a day, 36% of them about work ([OpenAI figures, 1News](https://www.1news.co.nz/2026/09/04/kiwis-send-10-million-chatgpt-messages-a-day-as-work-use-climbs/))'],
+        ['Who gets the chatbot traffic', 'ChatGPT about 72%, Gemini 11%, Copilot 9% ([Statcounter](https://gs.statcounter.com/ai-chatbot-market-share/all/new-zealand))'],
+        ['Google AI Mode', '[Open here](https://blog.google/intl/en-nz/products/google-search-introducing-ai-mode-in-aotearoa-new-zealand/), and it opened before Australia'],
         ['Prices', '[On the website](/Pricing-page), in US dollars, billed monthly']]
     }],
     ['flip', {
@@ -55,23 +55,23 @@ export default {
       head: ['Listing', 'What it settles', 'Skip it if'],
       rows: [
         ['NZBN Register', 'Who you are in law, and the name you trade under.', 'Nobody should skip this one.'],
-        ['NZQA', 'That a training provider is registered. In a case [written up for the Marketing Association](https://marketing.org.nz/resource-hub/ai/why-some-nz-businesses-get-cited-by-ai), an AI answer put a safety training firm among its top options while universities led the normal results. NZQA had the firm on record. The author warns that one case proves nothing.', 'You don\'t teach or certify anyone.'],
+        ['NZQA', 'That a training provider is registered. In a case [written up for the Marketing Association](https://marketing.org.nz/resource-hub/ai/why-some-nz-businesses-get-cited-by-ai), an AI answer put a safety training firm among its top options while universities led the normal results. NZQA had the firm on record.', 'You don\'t teach or certify anyone.'],
         ['NoCowboys', 'What customers thought of a tradie. It holds [about 145,000 ratings](https://www.nocowboys.co.nz/about-us).', 'You sell software or advice, or only to other businesses.'],
-        ['Trade Me Property', 'What is for sale or rent, and through whom. In February 2026 it became the [first local company with an app inside ChatGPT](https://itbrief.co.nz/story/trade-me-launches-chatgpt-property-search-app-in-nz).', 'You aren\'t in property. If you are, read [how buyers use AI to pick an agent](/real-estate-aeo) too.'],
+        ['Trade Me Property', 'What is for sale or rent, and through whom. It was the [first local company with an app inside ChatGPT](https://itbrief.co.nz/story/trade-me-launches-chatgpt-property-search-app-in-nz).', 'You aren\'t in property. If you are, read [how buyers use AI to pick an agent](/real-estate-aeo) too.'],
         ['A business profile in ChatGPT', 'Your own description of an online shop or service. Firms with physical premises [join a waitlist for now](https://marketing.org.nz/resource-hub/ai-search-marketing/openai-chatgpt-business-listings-nz-business-guide).', 'You expect it to move you up. OpenAI says claiming one changes nothing about how visible you are.'],
         ['IT Brief, NZBusiness, Scoop', 'That something happened: a contract, an export deal, a new branch.', 'You have no news. A release about nothing doesn\'t get quoted.']]
     }],
     ['field', {
-      tag: 'Tested on New Zealanders', h: 'What 76 people found when they asked three assistants', p: 'In July 2026 The Optimisers, an agency, had them put the same buying questions to ChatGPT, Google AI Mode and Copilot. Three markets is a narrow test, but it is the best local evidence we have found.',
+      tag: 'Tested on New Zealanders', h: 'What 76 people found when they asked three assistants', p: 'The Optimisers, an agency, put the same buying questions to ChatGPT, Google AI Mode and Copilot.',
       items: [
         {t: 'The favourite depends on who you ask', p: 'For KiwiSaver, ChatGPT mostly put Kernel first, Google mostly Milford and Copilot mostly Simplicity. Across all three markets, the assistants disagreed about first place in 134 of 211 comparisons. Checking ChatGPT and stopping there tells you about ChatGPT.', src: ['IT Brief New Zealand', 'https://itbrief.co.nz/story/ai-search-answers-vary-widely-across-major-platforms']},
         {t: 'Sometimes one company owns the question', p: 'Accounting software was the exception: every answer put Xero first. If your market has a giant like that, don\'t fight for the general question. Go for the narrow one, with a trade, a staff count or a tricky rule in it.', src: ['Marketing Association', 'https://marketing.org.nz/resource-hub/digital-marketing/what-ai-really-tells-new-zealanders']},
         {t: 'The ChatGPT on your phone is biased', p: 'It remembers you. When people asked again in a temporary chat with no memory, 69% saw the recommended provider change at least once. Use a temporary chat when you check your own company, or you may be reading your own history back.', src: ['Marketing Association', 'https://marketing.org.nz/resource-hub/digital-marketing/what-ai-really-tells-new-zealanders']},
-        {t: 'Separately: Google may ring you', p: 'In December 2026 Google named New Zealand as one of four countries where its Gemini agent can phone a business for a quote, a booking or a stock check. Whoever picks up needs to know the price, and it had better match the website.', src: ['Google', 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/']}]
+        {t: 'Separately: Google may ring you', p: 'New Zealand is one of the first countries where Google\'s Gemini agent can phone a business for a quote, a booking or a stock check. Whoever picks up needs to know the price, and it had better match the website.', src: ['Google', 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/']}]
     }],
     ['band', {
       tag: 'Is it worth it here?', h: 'We would rather start in a small market than a big one',
-      p: ['This is an opinion, and nobody has measured it. In many trades here only a handful of firms compete for the answer, and one clear page with prices on it can be enough to stand out. In the US the same page would be the four hundredth of its kind.', 'The catch is that an assistant also has less to read. When a subject is covered by three thin websites and an old directory entry, it may borrow an Australian answer. So the rival to watch may be a firm in Melbourne you have never once lost a job to.', 'Exporters have the problem upside down. At home you are one of five. To a buyer in Chicago you are one of hundreds, and he has to take your word for where Tauranga is.']
+      p: ['In many trades here only a handful of firms compete for the answer, and one clear page with prices on it can be enough to stand out. In the US the same page would be the four hundredth of its kind.', 'The catch is that an assistant also has less to read. When a subject is covered by three thin websites and an old directory entry, it may borrow an Australian answer. So the rival to watch may be a firm in Melbourne you have never once lost a job to.', 'Exporters have the problem upside down. At home you are one of five. To a buyer in Chicago you are one of hundreds, and he has to take your word for where Tauranga is.']
     }],
     ['steps', {
       tag: 'If you hire us', h: 'We start by taking the country out', p: 'It is the quickest way to see what is wrong.',
@@ -79,7 +79,7 @@ export default {
         ['Week 1', 'Ask twice', 'Your buyers\' questions go to the assistants once as they\'d type them and once with "New Zealand" added. If local firms only show up in the second set, the assistants can\'t tell who is local. That is fixable, and it is where we begin.'],
         ['Weeks 2 and 3', 'Make you one company', 'Legal name, trading name, NZBN and region, the same on your website, your register entry and the two or three listings that matter.'],
         ['From week 3', 'Write what was missing', 'New pages and repaired old ones, in local English and NZ$, for the questions you lost. You approve each page before it goes live, and you keep all of it.'],
-        ['Every month', 'Ask again', 'The same questions, with every answer saved in your portal. The first citations usually turn up 30 to 60 days after the first pages. Nobody can promise you one, us included.']]
+        ['Every month', 'Ask again', 'The same questions, with every answer saved in your portal. The first citations usually turn up 30 to 60 days after the first pages.']]
     }],
     ['fit', {
       tag: 'Before you book', h: 'Who this suits',

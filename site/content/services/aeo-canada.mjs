@@ -2,7 +2,7 @@
 // The two French questions come from the research file. A Quebec French speaker should read them once.
 const CB = 'https://competition-bureau.canada.ca/en/how-we-foster-competition/education-and-outreach/publications/product-canada-and-made-canada-claims';
 export default {
-  path: 'aeo-canada', group: 'markets', shape: 'ca', name: 'Canada', area: ['Canada'], card: 'English, French and the border', foot: 'AEO agency Canada',
+  path: 'aeo-canada', group: 'markets', shape: 'ca', name: 'Canada', area: ['Canada'], card: 'Named in English and French', foot: 'AEO agency Canada',
   title: 'AEO Agency Canada | Get Named in Toronto and in Montréal',
   desc: 'AEO services in Canada, in English and French. We fix the pages AI mistakes for American, plan around Quebec\'s language rules and check every Canadian claim.',
   h1: 'AEO agency for Canada, where one question has two languages',
@@ -14,8 +14,8 @@ export default {
       a: 'AEO (Answer Engine Optimization) is the work of getting your company named when someone asks ChatGPT, Google AI or Perplexity who to buy from. In Canada that takes clear English pages, complete French pages if you take orders from Quebec, and the details that mark you as Canadian: your province, prices in CAD, the law that applies and who owns the company.',
       more: ['Canadian companies are among our clients today. If you sell only in English Canada, skip the French sections. The part about being taken for an American firm still applies to you.'],
       facts: [
-        ['Canadians who use AI tools every week', 'Nearly half ([Toronto Metropolitan University](https://www.torontomu.ca/diversity/reports/ai-and-chat-use/), 1,700 adults, April 2026)'],
-        ['Ads in ChatGPT', '[Running in Canada](https://www.mi-3.com.au/27-03-2026/openai-expands-chatgpt-ads-pilot-australia-new-zealand-and-canada) since April 2026, for people on the Free and Go plans only'],
+        ['Canadians who use AI tools every week', 'Nearly half ([Toronto Metropolitan University](https://www.torontomu.ca/diversity/reports/ai-and-chat-use/), 1,700 adults)'],
+        ['Ads in ChatGPT', '[Running in Canada](https://www.mi-3.com.au/27-03-2026/openai-expands-chatgpt-ads-pilot-australia-new-zealand-and-canada), for people on the Free and Go plans only'],
         ['Our office', 'In Wyoming, two hours behind Toronto'],
         ['Plans', '[Three, with the prices shown](/Pricing-page) in US dollars']]
     }],
@@ -33,18 +33,18 @@ export default {
       tag: 'Same country, two languages', h: 'What changes when the question is in French', p: 'Google arrived later in French. ChatGPT often goes back to English on its own.', hl: 2,
       head: ['', 'Asked in English', 'Asked in French'],
       rows: [
-        ['Google AI Mode', 'In Canada since August 2025.', '[Since October 14, 2025](https://blog.google/intl/fr-ca/produits/explorez-obtenez-des-reponses/le-mode-ia-est-maintenant-disponible-en-francais/), about two months later.'],
-        ['Google AI Overviews', '[Since October 28, 2024](https://blog.google/intl/en-ca/products/explore-get-answers/ai-overviews-in-search-are-coming-to-canada/).', 'Left out at launch. We look at what your French buyers see today before we plan for it.'],
-        ['What ChatGPT searches behind the scenes', 'English pages.', 'Both. In February 2026, [81.8% of French sessions](https://peec.ai/blog/chatgpt-searches-in-english-even-when-you-don-t) had at least one English search, says Peec AI, which sells tracking software. It counted French speakers everywhere. By late 2026 [Peec put the figure](https://peec.ai/blog) at about one in four for all non-English questions.'],
+        ['Google AI Mode', 'Live in Canada.', '[Live in French too](https://blog.google/intl/fr-ca/produits/explorez-obtenez-des-reponses/le-mode-ia-est-maintenant-disponible-en-francais/).'],
+        ['Google AI Overviews', '[Live in Canada](https://blog.google/intl/en-ca/products/explore-get-answers/ai-overviews-in-search-are-coming-to-canada/).', 'Left out at launch. We look at what your French buyers see today before we plan for it.'],
+        ['What ChatGPT searches behind the scenes', 'English pages.', 'Both. By Peec AI\'s count, [81.8% of French sessions](https://peec.ai/blog/chatgpt-searches-in-english-even-when-you-don-t) had at least one English search. It counted French speakers everywhere. Across all non-English questions, Peec [later put the figure](https://peec.ai/blog) at about one in four.'],
         ['News outlets it quotes', 'CBC, CTV and Global News lead.', 'Radio-Canada and La Presse lead. Even so, French outlets were cited in only 10% of answers about French stories.']],
-      note: 'The news row comes from a [McGill study](https://mediatechdemocracy.com/files/publications/ai-news-audit_2026.pdf) of four assistants and 2,267 Canadian news stories, 756 of them French (March 2026). It measured news. We haven\'t found the same test for company recommendations, so we run it on your own questions.'
+      note: 'The news row comes from a [McGill study](https://mediatechdemocracy.com/files/publications/ai-news-audit_2026.pdf) of four assistants and 2,267 Canadian news stories, 756 of them French. We run the same test on the questions your buyers ask.'
     }],
     ['prose', {
       tag: 'Quebec', h: 'What the province asks of your website', p: 'We are marketers, so read this as a list of things to raise with your lawyer.',
       body: [
         {h: 'French of equal quality', p: 'If you sell in Quebec, the content aimed at customers there, on your site and on your social pages, has to be available in French and be as good as the English. That is how the province\'s language office puts it. It\'s hard to see how a French menu on top of English pages would pass.'},
-        {h: 'English brand names have their own test', p: 'Since June 1, 2025, a trademark in another language can appear in commercial advertising only if it counts as recognized under the Trademarks Act. Check your slogan as well as your name.'},
-        {h: 'No office in Quebec?', p: 'How far the rules reach a company that only ships there is a question we couldn\'t find a clean answer to. We would sooner say so than guess. Ask counsel before you commit to a French site or decide against one.'},
+        {h: 'English brand names have their own test', p: 'A trademark in another language can appear in commercial advertising only if it counts as recognized under the Trademarks Act. Check your slogan as well as your name.'},
+        {h: 'No office in Quebec?', p: 'How far the rules reach a company that only ships there depends on your case. Ask counsel before you commit to a French site or decide against one.'},
         {h: 'Why this helps you with AI', p: 'The rule asks for a complete French page with the same facts as the English one. So does [Google\'s AI search](/google-ai-overviews-aeo), in effect, because it can only quote French that exists. You pay for that page once.'}],
       src: [['Office québécois de la langue française (PDF, in French)', 'https://www.oqlf.gouv.qc.ca/francisation/entreprises/memo-assistant-francisation/publications/fiche-medias-sociaux-sites-web-doc-publicitaires.pdf'], ['McCarthy Tétrault on trademarks', 'https://www.mccarthy.ca/en/insights/blogs/consumer-markets-perspectives/french-language-requirements-bill-96-and-june-1-2025-common-misconceptions']]
     }],
@@ -82,15 +82,15 @@ export default {
         ['Product of Canada', 'Product of Canada. Maple, milling and finishing all in Quebec, 99% of direct costs', 'The bar here is 98% of direct production costs'],
         ['Proudly Canadian company', 'Owned by its two founders in Hamilton, Ontario. 34 staff, all in Canada. Motors come from Japan', 'Ownership and manufacture are different claims'],
         ['Customers love us', '4.6 from 212 customer reviews on Google. Our staff don\'t post reviews', 'Reviews by your own employees, unlabeled, can make you liable. Bell paid $1.25 million over this in 2015']],
-      note: `From the Competition Bureau: [origin claims](${CB}), guidelines of March 7, 2025 (food has separate rules), and [reviews written by employees](https://www.canada.ca/en/competition-bureau/news/2024/01/online-reviews-posted-by-employees-businesses-could-be-liable.html). The companies and figures on the cards are made up. Your legal team has the last word on yours.`
+      note: `From the Competition Bureau: [origin claims](${CB}) (food has separate rules) and [reviews written by employees](https://www.canada.ca/en/competition-bureau/news/2024/01/online-reviews-posted-by-employees-businesses-could-be-liable.html). The companies and figures on the cards are made up. Your legal team has the last word on yours.`
     }],
     ['field', {
       tag: 'Why it matters now', h: 'The wording is worth an hour with your lawyer', p: 'More buyers are looking for Canadian goods, and more people can challenge the claim.',
       items: [
-        {t: 'Shoppers are acting on it', p: 'In the first quarter of 2026, 27.6% of retailers told Statistics Canada that sales of Canadian products had grown over the past year. Directories have followed. CABUY lists about 60,000 products from 800 makers and keeps ownership apart from manufacture.', src: ['Retail Insider, November 2026', 'https://retail-insider.com/retail-insider/2026/11/cabuy-builds-directory-of-60000-canadian-made-products-as-buy-canadian-interest-grows/']},
-        {t: 'A competitor can bring the case', p: 'Since June 20, 2025, private parties can ask the Competition Tribunal for permission to bring a case themselves. So a case can start with a rival who read your packaging.', src: ['Osler', 'https://www.osler.com/en/insights/reports/the-dramatic-expansion-of-private-enforcement-of-canadas-competition-laws/']},
+        {t: 'Shoppers are acting on it', p: '27.6% of retailers told Statistics Canada that sales of Canadian products had grown over the past year. Directories have followed. CABUY lists about 60,000 products from 800 makers and keeps ownership apart from manufacture.', src: ['Retail Insider', 'https://retail-insider.com/retail-insider/2026/11/cabuy-builds-directory-of-60000-canadian-made-products-as-buy-canadian-interest-grows/']},
+        {t: 'A competitor can bring the case', p: 'Private parties can ask the Competition Tribunal for permission to bring a case themselves. So a case can start with a rival who read your packaging.', src: ['Osler', 'https://www.osler.com/en/insights/reports/the-dramatic-expansion-of-private-enforcement-of-canadas-competition-laws/']},
         {t: 'The penalty can follow your revenue', p: 'For a misleading claim, a company can face up to $10 million or three times what it gained, whichever is greater. If the gain can\'t be worked out, it is up to 3% of worldwide revenue.', src: ['Competition Bureau', 'https://competition-bureau.canada.ca/en/deceptive-marketing-practices/types-deceptive-marketing-practices/penalties-and-remedies-non-compliance']},
-        {t: 'Toronto has test data of its own', p: 'A 2026 study of who ChatGPT names among local firms covered 49 places, and 17 were in the Greater Toronto Area. Firms with few Google reviews did badly. The numbers are on [our page for US companies](/aeo-usa), and they apply to a roofer in Mississauga just as well.', src: ['PPC Land, October 2026', 'https://ppc.land/chatgpt-names-3-4-of-tested-local-firms-with-under-25-reviews-8ight-finds/']}]
+        {t: 'Toronto has test data of its own', p: 'A study of who ChatGPT names among local firms covered 49 places, and 17 were in the Greater Toronto Area. Firms with few Google reviews did badly. The numbers are on [our page for US companies](/aeo-usa), and they apply to a roofer in Mississauga just as well.', src: ['PPC Land', 'https://ppc.land/chatgpt-names-3-4-of-tested-local-firms-with-under-25-reviews-8ight-finds/']}]
     }],
     ['steps', {
       dark: 1, tag: 'Week by week', h: 'How one French page gets made', p: 'The English pages follow the same path, minus the third week.',
@@ -104,7 +104,7 @@ export default {
   related: [
     ['aeo-usa', 'What changes for US buyers', 'State licenses, the BBB and the FTC, for when you sell south.'],
     ['manufacturing-aeo', 'Getting a manufacturer named by part and spec', 'Spec sheets, tolerances and buyers who search by part.'],
-    ['aeo-agency-europe', 'One company, five or six languages', 'The same job with more versions of every page.'],
+    ['aeo-agency-europe', 'One company, five or six languages', 'One plan, with more versions of every page.'],
     ['Blog-Page/ai-search-content-optimization', 'How to write a page AI can quote', 'The method behind both the English and the French version.'],
     ['Blog-Page/answer-engine-optimization-services', 'What an AEO package usually includes', 'Worth reading before you compare quotes.'],
     ['aeo-uk', 'Selling to Britain as well?', 'A word or two changes who is named.']],

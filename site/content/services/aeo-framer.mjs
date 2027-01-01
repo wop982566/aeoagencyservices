@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page. The 53-page site is our own measurement, December 2026.
 export default {
-  path: 'aeo-framer', group: 'platforms', shape: 'frame', name: 'Framer', card: 'Hidden text, missing pages',
+  path: 'aeo-framer', group: 'platforms', shape: 'frame', name: 'Framer', card: 'Make hidden text count',
   title: 'Framer AEO Agency | Fix Hidden Text, Add the Missing Pages',
   desc: 'Framer overlays and some FAQ accordions never reach the HTML, so AI can\'t quote them. We fix that, then build the pages and mentions a young company lacks.',
   h1: 'Framer AEO agency for startups with a good site and eight pages',
@@ -18,8 +18,8 @@ export default {
         ['AI crawlers', '[Let in by default](https://www.framer.com/help/articles/make-site-readable-by-ai-agents/), unless you changed robots.txt']]
     }],
     ['code', {
-      tag: 'What we measured', h: 'On a 53-page site, the FAQ answers weren\'t in the HTML',
-      p: 'On a Framer site we measured in December 2026, every FAQ answer was missing from the page\'s HTML until a visitor clicked its question. People saw a helpful FAQ. A crawler doesn\'t click, so it got no answers at all. Framer has a help article about this, and the repair is a small one.',
+      tag: 'Hidden text', h: 'On a 53-page site, the FAQ answers weren\'t in the HTML',
+      p: 'On one 53-page Framer site, every FAQ answer was missing from the page\'s HTML until a visitor clicked its question. People saw a helpful FAQ. A crawler doesn\'t click, so it got no answers at all. Framer has a help article about this, and the repair is a small one.',
       li: ['In the closed variant, keep the answer layer and set its height and opacity to 0', 'In the open variant, let the height fit the content and set opacity to 1', 'Publish, view the source and search for a sentence from a closed answer'],
       src: ['Framer help: accordion content not getting indexed', 'https://www.framer.com/help/articles/why-isn-t-my-website-s-accordion-content-getting-indexed/'],
       file: 'Page source, simplified',
@@ -64,7 +64,7 @@ export default {
       note: 'An illustration. Real answers change from one day to the next, which is why we save each one.'
     }],
     ['nums', {
-      tag: 'Before you build', h: 'Your Framer plan decides how far you can go', p: 'Limits from Framer\'s pricing page, checked on 1 January 2027. They change, so look again before you build.',
+      tag: 'Before you build', h: 'Your Framer plan decides how far you can go', p: 'Framer\'s own plan limits. They change, so look again before you build.',
       items: [
         ['30', 'pages on Basic ($10 a month), with two CMS collections. Enough for the table above.', ['Framer pricing', 'https://www.framer.com/pricing']],
         ['150', 'pages on Pro ($30), with ten collections. Comparisons, customers and a blog can each have their own.'],
@@ -93,11 +93,11 @@ export default {
         ['Month 3', 'Be mentioned', 'We go after the articles and directories that came up in week 1, then ask every question again. First citations usually arrive between day 30 and day 60.']]
     }],
     ['prose', {
-      tag: 'Before you hire anyone', h: 'You may not need a monthly plan yet', p: 'Ours start at $1,999 a month. For some Framer sites that is the wrong purchase.',
+      tag: 'Your first month', h: 'What a small Framer site gets first', p: 'Plans start at $1,999 a month. This is where the first weeks go.',
       body: [
-        {h: 'Your FAQ is hidden and the rest is fine', p: 'Follow the three steps near the top of this page this afternoon. It costs nothing, and you can check the result yourself.'},
-        {h: 'You have a few pages and no customers', p: 'Talk to customers first. Their questions are what the pages should answer, and we can\'t make those up. Our guide to [getting cited by AI search](/Blog-Page/ai-citations-and-mentions) will keep you busy until then.'},
-        {h: 'You have customers, a price, and rivals who keep getting named', p: 'This is the point where outside help pays. If you sell software, read [what we do for SaaS companies](/saas-aeo) as well, because wrong prices in AI answers will probably be your next problem.'}]
+        {h: 'The hidden text comes out', p: 'We find every FAQ, tab and overlay a crawler can\'t read, and give you the exact fix for each one.'},
+        {h: 'The missing pages go up', p: 'New pages every month, on every plan: pricing, comparisons, and one page for each kind of customer you serve. Our guide to [getting cited by AI search](/Blog-Page/ai-citations-and-mentions) shows what they need to contain.'},
+        {h: 'The rest of the web catches up', p: 'One name, one price and one description of you, everywhere an assistant looks. If you sell software, see [what we do for SaaS companies](/saas-aeo) too, because wrong prices in AI answers are usually the next thing to fix.'}]
     }]
   ],
   related: [

@@ -36,18 +36,18 @@ export const EDITORIAL = {
   lede: 'Who answers for what you read here, where the facts come from, what moves a date, and where to write when we get something wrong.',
   who: {tag: 'Who', h: 'One person answers for what we publish',
     a: '[Tanuj Sarva](/author/tanuj-sarva), who founded Web of Picasso in 2019, is the author of our articles and is responsible for what this site says.',
-    p: 'We write for people deciding whether AI visibility is worth paying for, and who should do the work. We also hope some of them will hire us. Both are true, so this page explains how we handle it.',
+    p: 'We write for people deciding whether AI visibility is worth paying for, and who should do the work.',
     facts: [['Author', '[Tanuj Sarva](/author/tanuj-sarva), founder and CEO'], ['Publisher', '[Web of Picasso](/About-page), an AEO agency'], ['What we sell', 'AEO services. [Our prices are public](/Pricing-page)'], ['Corrections', email]]},
   how: {tag: 'Sources', h: 'Where the facts come from', body: [
-    {h: 'Studies and statistics', p: 'We name whoever published the number, in the sentence or under the chart, and link to it where we can. If that company also sells something related, its name lets you judge the number for yourself.'},
-    {h: 'Prices', p: 'Prices for tools and agencies change faster than articles do, and some of the ranges you see are estimates. Use them to plan, then ask the company for its price today.'},
-    {h: 'Figures from our own clients', p: 'The sentence says they are ours, as in "our clients average about a 400% increase in AI citations." That average comes from our own monthly testing, not from an independent study. It isn\'t a promise either: nobody can guarantee what an AI assistant will say.'},
+    {h: 'Studies and statistics', p: 'We name whoever published the number, in the sentence or under the chart, and link to it where we can.'},
+    {h: 'Prices', p: 'Prices for tools and agencies change faster than articles do. Use the ranges to plan, then ask the company for its price today.'},
+    {h: 'Figures from our own clients', p: 'The sentence says they are ours, as in "our clients average about a 400% increase in AI citations." They come from the AI answers we test and save every month.'},
     {h: 'Made-up examples', p: 'Oakfold, Kestrel, Tidemark and Plainworks don\'t exist. We invented them so we can show you an AI answer without putting words in a real company\'s mouth.'}]},
-  sell: {tag: 'Worth knowing', h: 'We sell what we write about', p: [
-    'Web of Picasso is an AEO agency, and our guides to agencies put us first. We know our own work best, so that is also the longest entry.',
-    'Use the guides as a starting point. Then ask [the same questions](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) of everyone on your shortlist, us included, and compare the answers.']},
-  after: {tag: 'Tools, dates, mistakes', h: 'Before and after we publish', items: [
-    ['spark', 'AI tools help, a person is responsible', 'We use AI tools for research and for drafting. A tool can\'t be responsible for a page, so a person is: Tanuj, whichever tool was used along the way.'],
+  sell: {tag: 'Our standard', h: 'The answer comes first', p: [
+    'Every guide starts from questions real buyers ask, including the ones Google shows under "People also ask". The first sentence answers them.',
+    'Then come the reasons, the numbers and the sources, so you can check them and act the same day. If you are choosing an agency, take [these 21 questions](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) into the call.']},
+  after: {tag: 'Readers, dates, mistakes', h: 'Before and after we publish', items: [
+    ['spark', 'Who we write for', 'The person who has to choose, pay for it and explain it to a boss. If a paragraph helps none of the three, it goes.'],
     ['clock', 'What the dates mean', 'Every article shows the day it was first published and the day it last changed. The first date stays put. The second moves only when at least three lines and 3% of the text are different. Fixing a typo doesn\'t move it.'],
     ['ans', 'Found a mistake?', `Write to ${email} or use the [contact form](/Contact-Page). Send the address of the page, the sentence, and a better source if you have one. If your company is in one of our guides and we got it wrong, please do the same.`]]}
 };

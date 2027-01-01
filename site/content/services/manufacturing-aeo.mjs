@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'manufacturing-aeo', group: 'industries', shape: 'gear', name: 'Manufacturing', audience: 'Manufacturers and industrial suppliers', card: 'Specs, parts and suppliers', foot: 'Manufacturing AEO', end: 'report',
+  path: 'manufacturing-aeo', group: 'industries', shape: 'gear', name: 'Manufacturing', audience: 'Manufacturers and industrial suppliers', card: 'Found by part and spec', foot: 'Manufacturing AEO', end: 'report',
   title: 'Manufacturing AEO Agency | Get Your Specs Quoted by AI',
   desc: 'Manufacturing AEO agency for companies that sell by the spec. We get part numbers, tolerances and certificates out of PDFs and into the answers engineers read.',
   h1: 'Manufacturing AEO agency for companies that sell by the spec',
@@ -11,7 +11,7 @@ export default {
       tag: 'In short', q: 'What does AEO do for a manufacturer?',
       a: 'AEO (Answer Engine Optimization) gets you onto the list when a buyer asks ChatGPT, Claude or Google AI who can make a part, or which part fits. For manufacturers that is mostly a data job: specs in page text, supplier directories that match what you can do today, and proof behind every certificate and origin claim.',
       facts: [
-        ['Technical buyers using AI while buying', '69%, in [a 2026 survey of over 1,000](https://www.elektormagazine.com/news/2026-state-of-marketing-to-engineers-where-technical-buyers-turn-for-answers-and-who-they-trust) by TREW Marketing and GlobalSpec'],
+        ['Technical buyers using AI while buying', '69%, in [a survey of over 1,000](https://www.elektormagazine.com/news/2026-state-of-marketing-to-engineers-where-technical-buyers-turn-for-answers-and-who-they-trust) by TREW Marketing and GlobalSpec'],
         ['Who find the AI summary enough', '6%, same survey. The rest go and check'],
         ['Thomasnet', '[Searchable from inside Claude and ChatGPT](https://www.thomasnet.com/mcp-plugins)'],
         ['First citations', 'Usually 30 to 60 days after the first pages go live']]
@@ -21,7 +21,7 @@ export default {
       p: 'Kestrel makes the coupling in this example. Whether it gets the inquiry depends on where its figures can be read.',
       tabs: [
         ['<b>Datasheet is a scan</b> The distributor wins', 'en', 'Stainless shaft coupling, 12 mm bore, at least 15 Nm, three weeks or less. Who makes one?', '*Plainworks Supply* lists a 12 mm stainless coupling rated at 18 Nm, in stock. Kestrel appears to make a similar part, but I couldn\'t confirm its torque rating.', 'The reseller gets the click, with Kestrel\'s own part', 'ChatGPT'],
-        ['<b>Specs are on the page</b> The maker wins', 'en', 'Stainless shaft coupling, 12 mm bore, at least 15 Nm, three weeks or less. Who makes one?', '*Kestrel KT-440* fits: 316L, bores from 6 to 25 mm, rated 18 Nm, minimum order 50, lead time 15 working days as of December 2026.', 'Every figure came from one page, with a date on it', 'Google AI'],
+        ['<b>Specs are on the page</b> The maker wins', 'en', 'Stainless shaft coupling, 12 mm bore, at least 15 Nm, three weeks or less. Who makes one?', '*Kestrel KT-440* fits: 316L, bores from 6 to 25 mm, rated 18 Nm, minimum order 50, lead time 15 working days.', 'Every figure came from one page, with a date on it', 'Google AI'],
         ['<b>Thomasnet is connected</b> The profile decides', 'en', 'Find US suppliers of 316L shaft couplings with ISO 9001 that take orders under 100 pieces.', 'Three suppliers match. *Oakfold* lists small runs and a current ISO 9001 certificate. Kestrel\'s profile doesn\'t state a minimum order.', 'Here the assistant searched the directory. Kestrel\'s website never came into it', 'Claude']],
       note: 'Companies, parts and answers are invented. Real answers vary from one day to the next, so we repeat each question and report how often you appear. Claude has its own habits, covered in [how we get companies recommended by Claude](/claude-aeo).'
     }],
@@ -42,7 +42,7 @@ export default {
         ['+', '  <tr><th>Temperature</th><td>-40 to 120 C</td></tr>'],
         ['+', '  <tr><th>Minimum order</th><td>50 pieces</td></tr>'],
         ['+', '  <tr><th>Lead time</th><td>15 working days'],
-        ['+', '      (checked 14 December 2026)</td></tr>'],
+        ['+', '      (date checked)</td></tr>'],
         ['+', '</table>'],
         ['+', '<p>Replaces KT-410. The keyway is wider.</p>'],
         ['+', '<p>ISO 9001:2015, certificate number, body, expiry.</p>'],
@@ -53,7 +53,7 @@ export default {
       head: ['Source', 'Why it matters now', 'What we do with it'],
       rows: [
         ['**Thomasnet**', 'Its connector lets Claude and ChatGPT search 500,000+ North American suppliers. If your profile skips a material, so will the answer.', 'Rewrite capabilities, materials, order sizes and certificates to match the shop floor today. Free listing first.'],
-        ['**Distributors and big catalogs**', 'Grainger, RS, Vevor and Made-in-China were among the industrial sites [AI cited most](https://www.semrush.com/blog/manufacturing-seo-ai-search/) in a Semrush study from September 2026.', 'Send resellers correct data, then put something on your own page they don\'t have: test results, fit notes, replacements.'],
+        ['**Distributors and big catalogs**', 'Grainger, RS, Vevor and Made-in-China were among the industrial sites [AI cited most](https://www.semrush.com/blog/manufacturing-seo-ai-search/) in a Semrush study.', 'Send resellers correct data, then put something on your own page they don\'t have: test results, fit notes, replacements.'],
         ['**GlobalSpec and The Blue Book**', 'Both were on the same Semrush list.', 'Bring the entries you already have into line with Thomasnet. Buyers notice when two directories disagree on a tolerance.'],
         ['**Your own site**', 'In Zen Media\'s test of [1,000 automation questions](https://manufacturingdigital.com/globenewswire/3371734), makers\' websites supplied 92% of citations.', 'One page per part family or process, with the table above on it.'],
         ['**Your certification body**', 'It can confirm in seconds what your logo only suggests.', 'Certificate number, scope, body and expiry in text, with a link to the public record where one exists.']]
@@ -61,7 +61,7 @@ export default {
     ['prose', {
       tag: 'The honest sum', h: 'AI sends manufacturers almost no visits. Here is why we\'d still do it', p: 'You will hear this objection from your own finance director, so let\'s take it first.',
       body: [
-        'Semrush looked at traffic to manufacturing sites and found that AI sent [0.48% of visits](https://ppc.land/only-0-48-of-manufacturing-site-traffic-comes-from-ai-semrush-finds/) between January and July 2026. If you judge this work on clicks, don\'t buy it.',
+        'Semrush looked at traffic to manufacturing sites and found that AI sent [0.48% of visits](https://ppc.land/only-0-48-of-manufacturing-site-traffic-comes-from-ai-semrush-finds/). So judge this work on quote requests, not on clicks.',
         'The same study shows the other half. Across 458 industrial keywords, Google\'s AI Overviews went from 38% of search volume to 57% in those seven months. More of the reading now happens before anyone reaches your site, and the supplier who isn\'t in that text doesn\'t know there was a question.',
         {h: 'Being known already helps. Being specific helps the rest', p: 'In the Zen Media test, the top 100 automation vendors came up for about 4% of questions on average. Siemens led with 21%. You won\'t outrank Siemens on fame. You can be the clearest source on a 12 mm stainless coupling, and that is the question with an order behind it.'},
         {h: 'So measure inquiries', p: 'Add "How did you find us?" to your RFQ form, with AI as an option. Give sales the same question. Then set one good contract against a year of our fee and decide whether it\'s worth the shelf space. We have a longer piece on [how to measure the return](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results).'}]
@@ -69,7 +69,7 @@ export default {
     ['field', {
       tag: 'Before anything is published', h: 'Four claims we stop and check', p: 'An assistant will repeat what you write, to people you\'ll never meet. These are the lines that cause trouble.',
       items: [
-        {t: '"Made in USA"', p: 'The FTC is enforcing this. It ran a sweep in April 2026, sent seven letters in July, and on 17 November announced its fourth action of the year, against a maker of fall protection gear. Final assembly here is not enough for an unqualified claim. We ask for your proof file, or write something narrower your lawyers accept.', src: ['McGuireWoods, November 2026', 'https://www.mcguirewoods.com/client-resources/alerts/2026/11/latest-made-in-usa-action-signals-sustained-ftc-enforcement-warning-to-companies-using-imported-components/']},
+        {t: '"Made in USA"', p: 'The FTC is enforcing this. It has run a sweep, sent warning letters and acted against several makers, including one of fall protection gear. Final assembly here is not enough for an unqualified claim. We ask for your proof file, or write something narrower your lawyers accept.', src: ['McGuireWoods', 'https://www.mcguirewoods.com/client-resources/alerts/2026/11/latest-made-in-usa-action-signals-sustained-ftc-enforcement-warning-to-companies-using-imported-components/']},
         {t: 'Anything from a defense drawing', p: 'Drawings for defense parts can be controlled technical data, and publishing first and asking later is a risk in itself. Your export officer clears each page. Please don\'t send us controlled files: we don\'t want them and don\'t need them.', src: ['Stony Brook University on 22 CFR 120.34', 'https://www.stonybrook.edu/research-security/export-controls/reference_guides/publicly-available.html']},
         {t: 'Certificates', p: 'A logo with no number reads as decoration. We print the standard, the scope, the issuing body and the expiry date, and the page has to change before the certificate lapses. If the scope covers one plant out of three, the page says which.'},
         {t: 'Star ratings and prices in Google', p: 'Google\'s product results need a price offer, a review or a rating. A part sold by quote often has none of them, so we won\'t promise you a fancy listing. Product markup still helps software read a part number correctly. That\'s all we claim for it.', src: ['Google Search Central', 'https://developers.google.com/search/docs/appearance/structured-data/product-snippet']}]
@@ -112,7 +112,7 @@ export default {
     ['ecommerce-aeo', 'How products get picked by AI shoppers', 'For stocked parts people buy with a card.'],
     ['Blog-Page/aeo-agency-for-b2b-businesses', 'What a B2B AEO agency should do for you', 'Our long guide, with questions to ask any agency.']],
   faq: {h: 'Questions from manufacturers', p: 'Mostly from sales directors. One from an export officer.', q: [
-    ['Our customers don\'t use ChatGPT. Why bother?', 'Some of them do. In the 2026 survey by TREW Marketing and GlobalSpec, 69% of technical buyers used generative AI during a purchase. They were wary of it, and only 6% stopped at the summary. So the answer gets you onto the list, and your page has to survive the check that follows.'],
+    ['Our customers don\'t use ChatGPT. Why bother?', 'Some of them do. In the survey by TREW Marketing and GlobalSpec, 69% of technical buyers used generative AI during a purchase. They were wary of it, and only 6% stopped at the summary. So the answer gets you onto the list, and your page has to survive the check that follows.'],
     ['Won\'t putting specs online help our competitors?', 'They probably have your brochure already. We publish what a buyer needs to decide whether to call: size, material, rating, standards, order size. Process settings, drawings and supplier names stay with you.'],
     ['We are ITAR registered. Can you still work with us?', 'Yes, on public material only. Your export control officer approves each page before it goes live, and we don\'t accept controlled technical data by email, portal or any other way. If a page needs controlled data to be useful, it doesn\'t get written.'],
     ['Should we pay for Thomasnet?', 'Complete the free listing first, then test. Ask Claude or ChatGPT with the Thomasnet connector for what you make and see whether you come up. If a full free profile does the job, keep your money.'],

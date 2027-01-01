@@ -1,100 +1,103 @@
-// Target: "generative engine optimization services / agency" and "GEO agency". Search figures: DataForSEO, looked up by us on 1 January 2027.
+// How we separate the two, everywhere on this site: AEO = quoted when AI answers one question (mostly your own pages).
+// GEO = recommended when AI compares suppliers and writes a shortlist (mostly what others say about you). In the plans, the GEO work starts with Pro.
 export default {
-  path: 'generative-engine-optimization', group: 'core', shape: 'target', name: 'GEO services', card: 'The same work, another name',
+  path: 'generative-engine-optimization', group: 'core', shape: 'target', name: 'GEO services', card: 'Get onto AI shortlists',
   title: 'Generative Engine Optimization (GEO) Services & Agency',
-  desc: 'GEO services that get your company named in answers from ChatGPT, Google AI and Perplexity. What GEO means, what the research shows, and what we do each month.',
-  h1: 'Generative engine optimization services, without the jargon',
-  lede: 'GEO, AEO, LLMO, AI visibility. Five years ago none of these had a budget line, and now every proposal uses a different one. They describe one job: when an AI writes an answer about your market, your company should be in it. That job is all we do.',
+  desc: 'GEO services that get your company recommended when ChatGPT, Google AI and Perplexity compare suppliers. See what we do each month and how GEO works with AEO.',
+  h1: 'Generative engine optimization services that get you on the shortlist',
+  lede: 'A buyer asks AI to compare five suppliers. It reads dozens of pages, most of them not yours, and writes one recommendation. Our GEO services work on what it finds out there: who mentions you, how they describe you, and why you are the one to pick.',
   cta: 'Book my free GEO visibility call', terms: ['generative engine optimization', 'GEO agency', 'GEO services'],
   blocks: [
     ['answer', {
-      tag: 'In short', q: 'What is a GEO agency, and how is it different from an AEO agency?',
-      a: 'A GEO agency gets your company named and cited in answers written by generative AI, such as ChatGPT, Google AI Overviews, Perplexity and Claude. In practice it does the same work as an AEO agency. GEO is the word used more in Britain and Germany and in research; AEO is as common in the United States.',
-      more: ['We call it AEO, and you will see that word on most of this site. If your brief says GEO, nothing changes: same plans, same people, same monthly test.'],
+      tag: 'In short', q: 'What does a GEO agency do that an AEO agency doesn\'t?',
+      a: 'AEO (Answer Engine Optimization) gets your page quoted when someone asks AI one question. GEO (Generative Engine Optimization) gets your company recommended when AI reads many sources and writes a comparison, a shortlist or a report. AEO works mostly on your own pages. GEO works on everything else the AI reads about you.',
+      more: ['Buyers do both in the same afternoon. They ask what something costs, then they ask who to choose. We are built for both questions, and our plans cover both.'],
       facts: [
-        ['Searches for "geo agency", US', '720 a month, the same as "aeo agency"'],
-        ['In the UK', '"geo agency" 320, "aeo agency" 170'],
-        ['In Germany', '"geo agentur" about 1,000'],
-        ['Where these come from', 'DataForSEO, looked up by us on 1 January 2027'],
-        ['Do buyers really ask AI?', '66% of 519 US business users of AI research products or vendors with it, in a [Semrush survey](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/) from spring 2026']]
+        ['What you win', 'A place in AI comparisons and shortlists'],
+        ['Where the work happens', 'Reviews, directories, articles and comparison pages'],
+        ['In our plans', '[From Pro](/Pricing-page), on top of the AEO work'],
+        ['First citations', 'Usually 30 to 60 days after the first pages go live']]
     }],
     ['table', {
-      tag: 'One job, many names', h: 'What people mean by each term', p: 'If two proposals on your desk use different words, compare what is done each month instead.',
-      head: ['Term', 'Short for', 'Who tends to say it', 'What it stresses'],
+      tag: 'AEO and GEO', h: 'Two kinds of question, two kinds of work', p: 'The same buyer, an hour apart.', hl: 2,
+      head: ['', 'AEO: get quoted', 'GEO: get recommended'],
       rows: [
-        ['GEO', 'Generative engine optimization', 'Researchers, agencies in the UK and [Germany](/aeo-germany)', 'Being used as a source in written answers'],
-        ['AEO', 'Answer engine optimization', 'US marketers, [HubSpot](/aeo-hubspot) and other software makers', 'Being the answer, in AI chats and in search'],
-        ['LLMO', 'Large language model optimization', 'Technical teams', 'What a model remembers about you'],
-        ['AI visibility', 'Nothing, it is a plain description', 'Founders and sales leaders', 'Whether you show up at all'],
-        ['AI search optimization', 'Also a plain description', 'Buyers comparing agencies', 'Search engines that write answers']],
-      note: 'Google treats all of them as part of ordinary search work, and says so in its [guide to AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). We think that is fair for Google. Other assistants have their own sources and their own rules.'
+        ['The buyer asks', '"What does payroll software cost for 50 people?"', '"Compare five payroll tools for a 50-person company"'],
+        ['What the AI does', 'Finds one or two clear pages and quotes them', 'Reads many sources, weighs them and writes its own verdict'],
+        ['What you win', 'Your sentence inside the answer', 'Your name on the shortlist, with a reason beside it'],
+        ['Where we work', 'Your pages, your facts, your schema', 'Reviews, directories, articles, comparison pages'],
+        ['How we measure it', 'How often your page is cited', 'How often you are recommended, in what words, against which rivals'],
+        ['Start here', '[AEO services](/)', 'You are on the right page']],
+      note: 'In a [Semrush survey](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/), 66% of US business users of AI said they research products or vendors with it.'
     }],
     ['prose', {
-      tag: 'What the research says', h: 'The study behind the name, and its limits',
+      tag: 'How it decides', h: 'How AI builds a shortlist', p: 'Know the three steps and you can see where you are losing.',
       body: [
-        'The term comes from a paper by researchers at Princeton and other institutes, presented at the KDD conference in 2024. They tested changes to web pages against a set of 10,000 questions and measured how much of each page ended up in the written answer.',
-        'The best changes raised a page\'s share of the answer by up to 40%. The authors also found that what worked depended on the subject.',
-        {h: 'How we use it', p: 'As a reason to test, and never as a promise. The experiments were run before today\'s assistants existed, on a research system. "Up to 40%" is the top of a range for how much of a page is used. It isn\'t a forecast for your sales.'},
-        {h: 'The part we build on', p: 'State a fact, say where it comes from and put a name to it. That makes a page easier to quote, and it is good writing for people too. So even if the assistants change their minds next year, the work still pays.'}],
-      src: ['GEO: Generative Engine Optimization, KDD 2024', 'https://arxiv.org/abs/2311.09735']
+        {h: 'It splits the question up', p: 'Ask for the best payroll software for a 50-person company and the assistant runs [several smaller searches](https://ahrefs.com/blog/query-fan-out-chatgpt/) behind the scenes: prices, reviews, complaints, alternatives. You can be perfect on one of them and invisible on the other four.'},
+        {h: 'It looks for agreement', p: '[ChatGPT leans on reference sites, forums and reviews](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) far more than on any one company\'s website. When several of them describe you the same way, it has something safe to repeat. When your website, your G2 profile and a three-year-old article all say something different, it has a reason to pick someone else.'},
+        {h: 'It needs a reason to choose', p: 'In the [Princeton-led study that gave GEO its name](https://arxiv.org/abs/2311.09735), the best page changes raised visibility in AI answers by up to 40%. What helps is concrete: a figure, a source, a named customer type. "Best for wholesalers with two warehouses" can go straight into a comparison.'}]
     }],
     ['flip', {
-      tag: 'Try it', h: 'Could an AI use this sentence?', p: 'A generated answer is stitched together from sentences like these. Tap a card to see the version that can be used.',
+      tag: 'Try it', h: 'Would AI have a reason to pick you?', p: 'A shortlist needs a "best for" line beside every name. Tap a card to see one it can use.', bad: 'Left out', good: 'Shortlisted',
       rows: [
-        ['We are a leading provider of innovative warehouse solutions', 'Oakfold makes inventory software for warehouses with 5 to 50 staff', 'Says nothing that can be checked or repeated'],
-        ['Flexible pricing to suit every business', 'Plans start at $49 a month for two users, with no setup fee', 'The assistant needs a number, so it quotes a rival'],
-        ['Our customers love how fast it is', 'A team of 15 was counting live stock the same afternoon, says its operations manager', 'No name, no time, no proof'],
-        ['Contact us to learn more about integrations', 'It syncs with Xero and QuickBooks every five minutes', 'The answer is hidden behind a form']],
-      note: 'Oakfold is made up. The mistakes are not.'
+        ['A leading provider of warehouse software', 'Best for warehouses with 5 to 50 staff that ship from two sites', '"Leading" gives it nothing to compare'],
+        ['Trusted by hundreds of companies', 'Rated 4.6 by 212 reviewers on G2, most of them wholesalers', 'AI repeats scores it can check'],
+        ['No competitor comes close', 'Costs more than Kestrel, and includes setup and training', 'A fair trade-off gets quoted in comparisons'],
+        ['Contact us for pricing', 'From $49 a month for two users, with no setup fee', 'With no number, your row in the table stays empty']],
+      note: 'Example companies are invented.'
     }],
     ['fixes', {
-      tag: 'Our GEO services', h: 'What we do each month', p: 'Five kinds of work. Your audit decides how much of each you need.',
+      tag: 'Our GEO services', h: 'What we do each month', p: 'All of it is done for you. You approve, we publish and follow up.',
       items: [
-        ['Test the questions', 'A buyer\'s question to an AI is longer and more personal than a search. Guessing at it wastes months.', 'We test 10, 25 or 45 real questions every month, save each answer and show you who was named. It begins with an [AEO audit](/aeo-audit).'],
-        ['Write what is missing', 'If no page on your site answers the question, the assistant quotes someone who did.', 'New pages every month, with the answer in the first lines, a real author and facts you can stand behind.'],
-        ['Repair what exists', 'Good pages often bury the one sentence that could be quoted.', 'We rewrite openings, prices, comparisons and dates on 7 to 30 existing pages.'],
-        ['Get mentioned elsewhere', 'Assistants lean on other people\'s lists, reviews and directories when they pick names.', 'From the Pro plan: outreach to articles that name your competitors, and profiles that say the same as your site.'],
-        ['Keep the door open', 'A firewall rule or an old robots.txt line can undo all of the above.', 'We check that [search robots](https://developers.openai.com/api/docs/bots) can read you, and tell your developer exactly what to change.']]
+        ['See who gets recommended', 'You can\'t win a shortlist you have never seen.', 'We test your buyers\' comparison questions every month, save each answer, and list who was recommended and which sites the AI relied on.'],
+        ['Get into the articles AI reads', 'Assistants lean on other people\'s lists when they pick names.', 'Outreach to the articles that name your competitors and not you.'],
+        ['Make every profile agree', 'Two old descriptions of you are enough to cause doubt.', 'Review and directory profiles built or refreshed, with one name, one offer and the same facts everywhere.'],
+        ['Publish the comparison yourself', 'If you never compare yourself with rivals, somebody else does it for you.', 'Comparison pages fair enough to be quoted, with prices and limits in plain sight.'],
+        ['Show up where users talk', 'Buyers trust what other buyers say, and AI reads those threads too.', 'A monthly list of the Reddit, Quora and G2 discussions worth answering.']]
     }],
     ['nums', {
-      tag: 'What you can expect', h: 'Honest numbers for a GEO program', p: 'Averages from our own clients. Yours depend on your market and your starting point.',
+      tag: 'Results', h: 'What clients see', p: 'Averages across the brands we work with.',
       items: [
         ['30 to 60 days', 'until the first citations usually appear, counted from the first pages going live'],
-        ['About 400%', 'average increase in AI citations across our clients'],
-        ['0', 'guaranteed places. The AI decides who it names. We improve the odds and show you the results']]
+        ['About 400%', 'average increase in AI citations'],
+        ['Up to 45', 'buyer questions tested for you every month, on up to five AI platforms']]
     }],
     ['asks', {
-      engine: 'Perplexity', tag: 'See it happen', h: 'Ask an AI about GEO agencies', p: 'These are questions buyers ask before they write to us. Perplexity shows its sources, so you can see exactly who shaped the answer.',
+      engine: 'Perplexity', tag: 'See it happen', h: 'Watch AI build a shortlist in your market', p: 'Swap in your own category and send one. Look at who is recommended, then at the sites listed underneath. That list is where GEO happens.',
       items: [
-        ['Which generative engine optimization agencies work with mid-size B2B companies and publish their prices?', 'Price and company size narrow the list quickly. Most agencies hide the first.'],
-        ['What should a GEO agency deliver every month for $3,000?', 'A fair question to put to us as well.'],
-        ['How can I tell whether a GEO agency is any good before I sign?', 'Look at which articles it quotes. Then read who wrote them.'],
-        ['Is generative engine optimization worth it for a company with 20 employees?', 'Sometimes it isn\'t. The answer depends on what one new client is worth to you.']]
+        ['Compare the five best [your category] companies for a business with 50 people', 'The classic shortlist. Are you on it?'],
+        ['What are the alternatives to [your biggest rival], and who is each one best for?', 'A good list to be on, because this buyer is ready to switch.'],
+        ['Which [your category] companies have the best reviews, and what do customers complain about?', 'Shows you which review sites it trusts.'],
+        ['Write a short report recommending one supplier of [your service] in [your country]', 'Now it has to commit to one name. This is the answer that gets forwarded to the boss.']],
+      note: 'Replace the words in brackets before you send.'
     }],
-    ['band', {
-      tag: 'Before you choose anyone', h: 'Ask what they will do in month two',
-      p: ['Any agency can explain GEO in a first meeting. Ask for the list of pages, questions and sites they would work on in the second month, and who does the writing.', 'Ask to see saved answers from a real client test, with dates. And ask what happens to the pages if you leave. With us, they stay yours.']
+    ['steps', {
+      dark: 1, tag: 'With us', h: 'Your first 90 days of GEO', p: 'You see every answer we save, from the first week.',
+      items: [
+        ['Weeks 1 and 2', 'See the shortlists', 'We collect the comparison questions your buyers ask and record who is recommended today.'],
+        ['Weeks 3 to 6', 'Get the facts straight', 'Your profiles, reviews and key pages start telling the same story.'],
+        ['Month 2', 'Publish and reach out', 'The first comparison pages go live, and we write to the articles that shape the answers.'],
+        ['Month 3', 'Test again and push', 'Same questions, new answers. We put more work behind whatever moved you up.']]
     }],
     ['fit', {
-      h: 'Is GEO worth paying for now?',
-      yes: ['Buyers research you before they get in touch', 'Your rivals are named in AI answers and you are not', 'One new client covers several months of our fee', 'You can share facts: prices, results, people, methods'],
-      no: ['You sell on impulse or only to people walking past', 'You need the phone to ring this week', 'Your website is about to be replaced. Do that first, and ask us to check the new one']
+      h: 'Is GEO right for you now?',
+      yes: ['Buyers compare several suppliers before they call', 'AI recommends your rivals and leaves you out', 'One new client covers several months of our fee', 'You have reviews, results or customers to point to'],
+      no: ['You sell on impulse, or only to people walking past', 'Your website doesn\'t answer basic questions yet. Start with [AEO](/)', 'You need the phone to ring this week']
     }]
   ],
   related: [
-    ['Blog-Page/best-generative-engine-optimization-geo-agencies', 'GEO agencies compared', 'Who does what, with us on the list.'],
-    ['Blog-Page/aeo-vs-seo-vs-geo-key-differences-marketing-teams-need', 'How the terms relate', 'A longer explanation with examples.'],
-    ['aeo-audit', 'Start with an audit', 'Ten checks you can run yourself.'],
-    ['aeo-germany', 'GEO for the German market', 'What you may claim there, and where AI looks.'],
-    ['aeo-uk', 'GEO and AEO in the UK', 'Why adding "UK" to a question changes who is named.'],
-    ['Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success', 'How to measure GEO', 'The figures worth watching.'],
-    ['Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide', 'Perplexity agencies, ranked', 'If that is where your buyers ask.']],
-  faq: {h: 'Questions about GEO services', p: 'The ones that decide whether people call us.', q: [
-    ['Do I need GEO and AEO?', 'You need the work once. The two names cover the same tasks: finding the questions, writing pages that can be quoted, fixing access and earning mentions on other sites. If someone sells you both as separate services, ask what the second one adds.'],
-    ['How much do GEO services cost?', 'Ours are $1,999, $2,999 or $4,499 a month, billed monthly with no setup fee. [The plans are compared line by line](/Pricing-page). Across the market, prices depend mainly on how many pages are written and how much outreach is done.'],
-    ['Is GEO only for big companies?', 'No. Large brands are already known to the models, so they often have less to gain. A specialist with clear facts and a narrow focus can be named ahead of a bigger rival on a specific question, and specific questions are the ones people ask.'],
-    ['Will GEO hurt our Google rankings?', 'It shouldn\'t. Clear answers, real expertise and a site that robots can read are good for both. We don\'t remove what already ranks, and nothing goes live until you approve it.'],
-    ['Do we need an llms.txt file or special markup?', 'Google says neither is needed for its AI answers. Markup still helps a machine read prices, stock and company details without guessing, so we keep it accurate. We don\'t sell either as a trick.'],
-    ['Which AI platforms do you cover?', 'You choose two, four or five on your plan. Start with the ones your buyers use. Our pages on [ChatGPT](/chatgpt-seo-aeo), [Claude](/claude-aeo) and [Google\'s AI answers](/google-ai-overviews-aeo) explain how each picks its sources.']]},
-  c: {h: 'Bring one question your buyers ask', p: 'We\'ll put it to the assistants while you watch, and go through the sources together. You\'ll leave knowing whether GEO is worth your money.'}
+    ['aeo-audit', 'Start with an audit', 'Find out what AI says about you today, and why.'],
+    ['Blog-Page/best-generative-engine-optimization-geo-agencies', 'GEO agencies compared', 'Thirteen of them, and who each one suits.'],
+    ['Blog-Page/aeo-vs-seo-vs-geo-key-differences-marketing-teams-need', 'AEO and GEO, explained in full', 'A longer comparison with examples.'],
+    ['aeo-uk', 'AEO and GEO in the UK', 'Why adding "UK" to a question changes who is named.'],
+    ['aeo-germany', 'AEO and GEO in Germany', 'The sources German answers are built on.'],
+    ['Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success', 'How to measure GEO', 'The figures worth watching.']],
+  faq: {h: 'Questions about GEO services', p: 'Before you book a call.', q: [
+    ['Do I need GEO, AEO or both?', 'Most companies need both, and the order matters. AEO comes first, because an assistant has to be able to read and quote your own pages. GEO builds on that and gets other sites to back you up. Our Core plan covers AEO. Pro and Elite add the GEO work.'],
+    ['How much do GEO services cost?', 'GEO starts with our Pro plan at $2,999 a month. It includes outreach, review and directory profiles, comparison pages and 25 tested questions. Elite, at $4,499, adds competitor tracking and more of everything. Both are billed monthly with no setup fee. [Compare the plans](/Pricing-page).'],
+    ['How do you measure GEO?', 'By asking. Every month we put your buyers\' comparison questions to the assistants on your plan and save the answers. You see how often you were recommended, how you were described, who stood beside you and which sites decided it.'],
+    ['Can a small company be recommended ahead of a big one?', 'Yes, on specific questions. Nobody asks AI for "the best software". They ask for the best one for their size, budget and industry. A specialist with clear facts and good reviews can take that spot from a much bigger name.'],
+    ['Will GEO hurt our Google rankings?', 'No. Better reviews, more mentions on good sites and clearer pages help you in ordinary search as well. Nothing on your site changes until you approve it.'],
+    ['Which AI platforms do you cover?', 'ChatGPT, Claude, Perplexity, Gemini and Grok. You pick four on Pro and get all five on Elite. Our pages on [ChatGPT](/chatgpt-seo-aeo), [Claude](/claude-aeo) and [Perplexity](/perplexity-seo-aeo) show how each one chooses its sources.']]},
+  c: {h: 'See who AI recommends today', p: 'Bring one rival you keep losing to. We\'ll ask the assistants to compare you while you watch, and show you what it would take to come out on top.'}
 };

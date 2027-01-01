@@ -1,6 +1,6 @@
 // Target: "ai visibility audit" and "aeo audit" (DataForSEO, January 2027). We don't sell the audit on its own: it is the baseline in every plan.
 export default {
-  path: 'aeo-audit', group: 'core', shape: 'lens', name: 'AEO audit', card: 'What AI says, and why', end: 'report',
+  path: 'aeo-audit', group: 'core', shape: 'lens', name: 'AEO audit', card: 'See what AI says about you', end: 'report',
   title: 'AEO Audit & AI Visibility Audit | What We Check and Why',
   desc: 'What a real AI visibility audit covers, ten checks you can run yourself in half an hour, what audits cost, and how we turn the findings into a plan.',
   h1: 'AEO audit: find out what AI says about you, and why',
@@ -36,7 +36,7 @@ export default {
         ['What it says about our price and customers is correct', 'A wrong price does more damage than silence.'],
         ['Our robots.txt lets search robots in', 'Open yourdomain.com/robots.txt. Look for rules against OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot or Bingbot.'],
         ['We know what we told Google-Extended', '[Google says](https://developers.google.com/crawling/docs/google-extended) that line doesn\'t affect Search. It can keep you out of the [Gemini app](/gemini-aeo).'],
-        ['Our site is switched on for AI features in Search Console', 'Google has offered site owners an [on and off switch](/google-ai-overviews-aeo) since 2026. Make sure nobody turned it off.'],
+        ['Our site is switched on for AI features in Search Console', 'Google gives site owners an [on and off switch](/google-ai-overviews-aeo). Make sure nobody turned it off.'],
         ['The main text is there with JavaScript turned off', 'Turn scripts off in your browser and reload a key page. If the text is gone, many crawlers never see it.'],
         ['Our homepage says what we sell, to whom and where in two sentences', 'Read only the first screen. Could a stranger repeat it?'],
         ['There is a page with a price, a range or how we charge', 'Assistants like to answer with a figure. If yours is missing, they use someone else\'s.'],
@@ -99,9 +99,9 @@ export default {
   related: [
     ['Blog-Page/answer-engine-optimization-technical-audit', 'The technical side, step by step', 'Our long checklist for developers and site owners.'],
     ['google-ai-overviews-aeo', 'Google\'s switch and its AI report', 'Where to find both in Search Console.'],
-    ['generative-engine-optimization', 'GEO services', 'What happens after the audit, under its other name.'],
+    ['generative-engine-optimization', 'GEO services', 'The next step: from being readable to being recommended.'],
     ['Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success', 'Which numbers to track afterwards', 'And which ones to ignore.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', 'Questions to ask whoever audits you', 'Us included.']],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', 'Questions to ask whoever audits you', 'Before you sign anything.']],
   faq: {h: 'Questions about AEO audits', p: 'Before you order one from anybody.', q: [
     ['How long does an AEO audit take?', 'Ours takes the first month, because each question is asked more than once over several weeks. A scan that is ready in five minutes can find technical problems, but it can\'t tell you how stable your place in an answer is.'],
     ['What does an audit cost?', 'We don\'t charge for it separately. It is the baseline in every plan, from $1,999 a month with no setup fee, and we repeat it monthly so you can see what moved. Elsewhere, prices depend mostly on how much of the work a person does.'],

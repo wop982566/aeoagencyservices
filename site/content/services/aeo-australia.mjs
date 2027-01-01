@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page. Title, h1 and path are kept from the page this replaces: people already find it.
 export default {
-  path: 'aeo-australia', group: 'markets', shape: 'au', name: 'Australia', area: ['Australia'], card: 'Two tests, two jobs',
+  path: 'aeo-australia', group: 'markets', shape: 'au', name: 'Australia', area: ['Australia'], card: 'Trusted, then recommended',
   title: 'AEO Services Australia | Leading Answer Engine Optimization',
   desc: 'AEO services in Australia that treat two jobs separately: passing the ABN and licence check, and being the business ChatGPT, Gemini or Google AI suggests.',
   h1: 'Best AEO Agency Australia: Top Answer Engine Optimization (AEO) Services Australia',
@@ -10,18 +10,18 @@ export default {
     ['answer', {
       tag: 'The short version', q: 'How does an Australian business end up in an AI answer?',
       a: 'By getting through two separate questions. "Can I trust them?" is answered largely from government sites, so your ABN, business name and licences have to line up. "Who should I use?" is answered from company websites, reviews and comparison articles. Passing the first wins you nothing on the second. AEO (Answer Engine Optimisation) has to cover both.',
-      more: ['The split was measured in December 2026, when AISearch Global put 390 questions about 39 Australian industries to six AI tools. It sells AI search services and published the study itself, so read the figures as a strong hint. They do match common sense: nobody asks the tax office to recommend a plumber.', 'Some Australian agencies sell this as GEO or AI search optimisation. It is the same work. This page follows the order above: test yourself on the first job, then see where the second one is won.'],
+      more: ['AISearch Global put 390 questions about 39 Australian industries to six AI tools, and the split was clear. It matches common sense: nobody asks the tax office to recommend a plumber.', 'In agency terms the first is AEO and the second is [GEO](/generative-engine-optimization), and we do both. This page follows the order above: test yourself on the first job, then see where the second one is won.'],
       facts: [
         ['Trust questions: links to government sites', '51.5%'],
         ['"Who should I use": links to government sites', '4.7% ([AISearch Global, 31,970 answers](https://www.academia.edu/184447528))'],
-        ['Australians using AI tools', '13.6 million people aged 14 and over in an average four weeks ([Roy Morgan, March quarter 2026](https://www.roymorgan.com/findings/10248-artificial-intelligence-ai-tools-usage-march-2026))'],
+        ['Australians using AI tools', '13.6 million people aged 14 and over in an average four weeks ([Roy Morgan](https://www.roymorgan.com/findings/10248-artificial-intelligence-ai-tools-usage-march-2026))'],
         ['Cost', '[Three plans with public prices](/Pricing-page), billed monthly']]
     }],
     ['score', {
       tag: 'Job one', h: 'Would you pass the trust check?', p: 'Anyone can look these up in ten minutes, and software does it faster. Tick what is true today.',
       end: 'The rest is mostly paperwork, and it comes before anything clever.',
       items: [
-        ['ABN Lookup shows the name customers know you by', 'It [stopped collecting trading names in May 2012](https://abr.business.gov.au/FaqNames.aspx). If your brand is newer than that, it only appears once it\'s a registered business name with ASIC.'],
+        ['ABN Lookup shows the name customers know you by', 'It [no longer registers trading names](https://abr.business.gov.au/FaqNames.aspx). If your brand is newer than that, it only appears once it\'s a registered business name with ASIC.'],
         ['One line in your footer has the ABN, the legal name and the brand', 'The invoice says one name and the ute says another. This line is where they meet.'],
         ['Your licence number is typed out', 'If it only exists inside a picture of a badge, it can\'t be searched or copied.'],
         ['The number links to the register it came from', 'Which one depends on your trade and your state: the QBCC, Service NSW, AHPRA, ASIC.'],
@@ -39,14 +39,14 @@ export default {
     }],
     ['table', {
       tag: 'Job two', h: 'Four assistants, four different reading lists', hl: 3,
-      p: 'Who gets recommended depends on what gets read. ClickedOn, an agency, looked at the sources behind 34,846 answers to buying questions here in October and November 2026.',
+      p: 'Who gets recommended depends on what gets read. ClickedOn, an agency, looked at the sources behind 34,846 answers to buying questions here.',
       head: ['Assistant', 'Links to .au sites', 'What stands out', 'What we do about it'],
       rows: [
         ['ChatGPT', '58%', '27.1% of its links go to .gov.au sites. It cited Reddit 3 times in 8,401 answers.', 'Registers first, then your own pages. No time spent on Reddit.'],
         ['Gemini', '43%', 'Reddit is a source in 7.5% of its answers.', 'Find the threads where your customers already talk shop. More on [how Gemini picks sources](/gemini-aeo).'],
         ['Claude', '42%', 'More than half its links are to overseas sites, and few are to government.', 'Write the page that beats a British or American one on detail, with Australian rules in it.'],
         ['Perplexity', '28%', 'The least Australian of the four.', 'Get onto the international comparisons it reads, and say "Australia" and "A$" on your own pages.']],
-      note: '[Reported by Mi3 on 30 November 2026](https://www.mi-3.com.au/30-11-2026/chatgpt-trusts-government-gemini-reads-reddit-clickedon-maps-where-ai-assistants-get). Of the sites cited for the same question, 79% were used by only one of the four, and 2% by all four. Company websites made up about 72% of everything cited, which is why most of our work still happens on yours.'
+      note: '[Reported by Mi3](https://www.mi-3.com.au/30-11-2026/chatgpt-trusts-government-gemini-reads-reddit-clickedon-maps-where-ai-assistants-get). Of the sites cited for the same question, 79% were used by only one of the four, and 2% by all four. Company websites made up about 72% of everything cited, which is why most of our work still happens on yours.'
     }],
     ['fixes', {
       tag: 'Job two, in practice', h: 'Four ways a good firm loses the recommendation', p: 'You can have all seven ticks above and every one of these problems.',
@@ -57,12 +57,12 @@ export default {
         ['The lists were written without you', 'Somebody has already compared the firms in your trade, and the same five names keep coming up.', 'On our Pro and Elite plans we write to those editors with reasons and proof. We don\'t pay for places.']]
     }],
     ['steps', {
-      dark: 1, tag: 'A correction', h: 'Australia isn\'t waiting months any more', p: 'This page used to say that new AI features get here months after the US. That is out of date, so here is the record.',
+      dark: 1, tag: 'Available here', h: 'Four AI features your Australian buyers already use', p: 'Each one is another place where your company can be named, or left out.',
       items: [
-        ['8 October 2025', 'Google\'s AI Mode', '[It opened here](https://blog.google/intl/en-au/products/explore-get-answers/ai-mode-in-australia/) almost seven weeks after New Zealand got it. That time the old rule held.'],
-        ['17 April 2026', 'Ads in ChatGPT', '[They started](https://www.adnews.com.au/news/chatgpt-ads-start-in-australia-today) about two months after the US test. People on paid plans [never see them](https://openai.com/index/testing-ads-in-chatgpt).'],
-        ['31 August 2026', 'AI figures in Search Console', 'Site owners everywhere got [a report on their own AI impressions](https://searchengineland.com/google-search-console-ai-performance-reports-and-search-generative-ai-control-rolling-out-globally-486269), and a switch that takes a site out of AI answers. We check yours isn\'t on by accident.'],
-        ['December 2026', 'An assistant that phones you', 'Google\'s Gemini agent [came here in its first group of countries](https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/). It can ring a business and ask for a quote.']]
+        ['Google Search', 'AI Mode', '[Live in Australia](https://blog.google/intl/en-au/products/explore-get-answers/ai-mode-in-australia/). It takes follow-up questions in the same window, so one good page can be quoted several times in a single conversation.'],
+        ['ChatGPT', 'Ads beside the answer', '[They run here](https://www.adnews.com.au/news/chatgpt-ads-start-in-australia-today), and people on paid plans [never see them](https://openai.com/index/testing-ads-in-chatgpt). With those buyers, the answer itself is the only place to be.'],
+        ['Search Console', 'Your own AI figures', 'Site owners get [a report on their AI impressions](https://searchengineland.com/google-search-console-ai-performance-reports-and-search-generative-ai-control-rolling-out-globally-486269), and a switch that takes a site out of AI answers. We check that yours isn\'t on by accident.'],
+        ['Gemini', 'An assistant that phones you', 'Google\'s Gemini agent [works in Australia](https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/). It can ring a business and ask for a quote, so your number and opening hours have to be right.']]
     }],
     ['prose', {
       tag: 'Sydney, Perth or anywhere', h: 'When your city changes the answer', p: 'And when a separate page for it is a waste of money.',
@@ -82,21 +82,21 @@ export default {
     ['fit', {
       tag: 'Honest answer', h: 'Should you hire us for this?',
       yes: ['Customers research before they ring you, and one of them is worth thousands', 'You pass most of the check above and still don\'t get named', 'You can publish prices with GST, or a range', 'You\'ll sign off a page within a few days, because nothing goes live without you'],
-      no: ['You failed most of the check. Fix that first. It costs little and you don\'t need us for it', 'You want a team who can visit your office', 'You need the phone to ring by Friday. Buy ads']
+      no: ['You want a one-off fix. This is monthly work', 'You want a team who can visit your office', 'You need the phone to ring by Friday. Buy ads']
     }]
   ],
   related: [
     ['Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies', 'Fourteen agencies in Australia, side by side', 'Includes local firms you can sit down with.'],
-    ['aeo-new-zealand', 'The same work across the Tasman', 'Another register, another set of sources, and a clash with customs.'],
+    ['aeo-new-zealand', 'How it works across the Tasman', 'Another register, another set of sources, and a clash with customs.'],
     ['healthcare-aeo', 'AEO for clinics and health companies', 'For anyone whose licence sits with AHPRA.'],
     ['google-ai-overviews-aeo', 'How pages get into Google\'s AI answers', 'What Google says it looks at, and what it says you can ignore.'],
     ['Blog-Page/aeo-pricing-models-19-ways-agencies-structure-costs', 'How AEO agencies set their prices', 'Useful when three quotes look nothing alike.'],
-    ['aeo-uk', 'AEO for UK companies', 'The rules there changed in June 2026.']],
+    ['aeo-uk', 'AEO for UK companies', 'Google\'s AI answers have their own rulebook there.']],
   faq: {h: 'Questions from Australian owners', p: 'Straight answers, including the awkward ones.', q: [
-    ['Will being on government registers get us recommended?', 'Not by itself. Registers carry the answer when someone checks up on you, and almost vanish when someone asks who to use. In the December 2026 study the share of government links fell from 51.5% to 4.7% between the two. You need the entry, and then you need something else.'],
+    ['Will being on government registers get us recommended?', 'Not by itself. Registers carry the answer when someone checks up on you, and almost vanish when someone asks who to use. In the same study the share of government links fell from 51.5% to 4.7% between the two. You need the entry, and then you need something else.'],
     ['You aren\'t in Australia. Is that a problem?', 'It is if you want meetings in person, and [our list of agencies](/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies) has local ones. We\'re a remote team with a US office. Nine to five there overlaps with Sydney by about two hours in January and not at all in July, and never with Perth. So we fix a call time with you before you start, and everything else runs through a shared portal and a weekly report.'],
     ['What do your AEO services cost for an Australian company?', 'The same as for anyone else: $1,999, $2,999 or $4,499 a month in US dollars, billed monthly, with no setup fee. Convert it at today\'s rate before you compare it with a local quote. [What is in each plan](/Pricing-page).'],
-    ['Which assistants should we start with?', '[ChatGPT](/chatgpt-seo-aeo), then Gemini. Roy Morgan found that 45% of Australians aged 14 and over used ChatGPT in an average four weeks in early 2026, and 21% used Gemini. They also read very different sites, so the pair tells you more than either alone. The smallest plan covers two.'],
+    ['Which assistants should we start with?', '[ChatGPT](/chatgpt-seo-aeo), then Gemini. Roy Morgan found that 45% of Australians aged 14 and over used ChatGPT in an average four weeks, and 21% used Gemini. They also read very different sites, so the pair tells you more than either alone. The smallest plan covers two.'],
     ['Can we just buy an ad in ChatGPT?', 'You can, and it may bring clicks. But an ad sits apart from the answer, and only adults on the Free and Go plans [see ads at all](https://openai.com/index/testing-ads-in-chatgpt). Somebody whose employer pays for ChatGPT will only meet you if the answer names you.'],
     ['Can we keep the agency we already have?', 'Yes. They keep your ads, your site or your socials. We need someone who can publish approved pages, and that can be them. It helps if both sides agree early on who edits which page.'],
     ['How soon would we be named?', 'First citations usually come 30 to 60 days after the first pages go up. Job one moves faster, since it is mostly fixing records you already control. Nobody can guarantee the recommendation, and you should be wary of anyone who offers to.']]},

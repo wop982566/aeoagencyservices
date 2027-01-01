@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 const CONTROLS = 'https://developers.google.com/search/docs/fundamentals/gen-ai-controls', INSIGHTS = 'https://developers.google.com/search/blog/2026/12/search-generative-ai-insights', TAGS = 'https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag', GUIDE = 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', EXT = 'https://developers.google.com/crawling/docs/google-extended';
 export default {
-  path: 'google-ai-overviews-aeo', group: 'assistants', shape: 'aio', name: 'Google AI', card: 'A switch, a report and clicks',
+  path: 'google-ai-overviews-aeo', group: 'assistants', shape: 'aio', name: 'Google AI', card: 'Get quoted above the results',
   title: 'Google AI Overviews & AI Mode Optimization Services',
   desc: 'We work to get your pages cited in Google AI Overviews and AI Mode, and you check it in your own Search Console: the switch, the AI report and the clicks.',
   h1: 'Google AI Overviews and AI Mode optimization you can check yourself',
@@ -13,10 +13,10 @@ export default {
       a: 'The page has to be in Google\'s index, allowed to show a snippet, and on a site that is switched on for AI features. Then it has to answer one of the smaller searches Google runs before it writes the summary. Our job is to meet those conditions, cover the follow-up questions your buyers ask, and read Google\'s own report to see what worked.',
       more: ['AI Mode is the longer, back-and-forth version of the same thing. It shares an index, a switch and a report with AI Overviews, so we run them as one project and test them separately.'],
       facts: [
-        ['The switch', 'In Search Console settings, on every site since 31 August 2026 ([Google](https://support.google.com/webmasters/answer/16908024))'],
-        ['Click numbers', `Reported since 1 December 2026 ([Google](${INSIGHTS}))`],
-        ['People using AI Mode', 'Over 1 billion a month ([Alphabet, Q2 2026](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/))'],
-        ['Oldest data you can see', '18 May 2026. There is nothing before it']]
+        ['The switch', 'In Search Console settings, on every site ([Google](https://support.google.com/webmasters/answer/16908024))'],
+        ['Click numbers', `In Search Console ([Google](${INSIGHTS}))`],
+        ['People using AI Mode', 'Over 1 billion a month ([Alphabet](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/))'],
+        ['What it costs to look', 'Nothing. It is in your own Search Console']]
     }],
     ['prose', {
       tag: 'What Google hands you', h: 'One switch, one report, and clicks at last', p: 'All of it lives in a free account you probably already have.',
@@ -29,9 +29,9 @@ export default {
     ['nums', {
       tag: 'What the studies found', h: 'Ranking well helps. It doesn\'t settle it', p: 'Three numbers worth knowing before you plan anything. Each comes from one company\'s study, so treat it as a direction.',
       items: [
-        ['38%', 'of pages cited in AI Overviews also ranked in the top 10 for that search, across 863,000 keywords. BrightEdge measured it differently and got about 17%.', ['Ahrefs, March 2026', 'https://ahrefs.com/blog/ai-overview-citations-top-10/']],
+        ['38%', 'of pages cited in AI Overviews also ranked in the top 10 for that search, across 863,000 keywords. BrightEdge measured it differently and got about 17%.', ['Ahrefs', 'https://ahrefs.com/blog/ai-overview-citations-top-10/']],
         ['13%', 'of cited addresses were the same in AI Overviews and AI Mode, although the answers read alike. Being in one doesn\'t put you in the other.', ['Ahrefs', 'https://ahrefs.com/blog/ai-overviews-vs-ai-mode']],
-        ['14%', 'of Google clicks to 52 websites came from AI features in autumn 2026. Links in them were clicked 1.46% of the time, normal results 1.79%.', ['Search Engine Land', 'https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744']]]
+        ['14%', 'of Google clicks to 52 websites came from AI features, in one study. Links in them were clicked 1.46% of the time, normal results 1.79%.', ['Search Engine Land', 'https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744']]]
     }],
     ['table', {
       tag: 'Six controls', h: 'What each setting does to your AI answers, and to everything else',
@@ -84,17 +84,17 @@ export default {
         ['Your main page is in the index', 'Paste its address into the inspection box at the top of Search Console.'],
         ['No page-wide snippet limits', 'No nosnippet and no small max-snippet number in the source of a page that sells. A value of -1 is fine.'],
         ['Your price, or a range, is written as text', 'Same for where you work and who you\'re too small or too big for.'],
-        ['You have opened the AI report since 1 December', 'Anyone who looked in the summer saw impressions only. Clicks came later.'],
+        ['You have opened the AI report', 'Anyone who looked in the summer saw impressions only. Clicks came later.'],
         ['Your redirects keep what follows the "?"', 'Visitors in the UK who click from an AI answer arrive with [googsrc=ai-uk](https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic) in the address. A careless redirect deletes it.']]
     }],
     ['steps', {
       tag: 'Working together', h: 'What happens in the first three months, and after',
       p: 'You approve every change before it goes live. Each month ends with the same Search Console view, so the before and after are easy to compare.',
       items: [
-        ['Week 1', 'Switch, tags, starting point', 'We confirm Google is allowed to use your pages, save your report back to 18 May, and agree on the questions that matter to sales.'],
+        ['Week 1', 'Switch, tags, starting point', 'We confirm Google is allowed to use your pages, save your AI report as the starting point, and agree on the questions that matter to sales.'],
         ['Weeks 2 to 4', 'Your strongest pages first', 'They are already in the index. Adding a price, a limit or a comparison to one of them is quicker than starting a new page.'],
         ['Month 2', 'New pages, and watching whether they last', 'Semrush published 81 pages as a test. AI Mode cited 36% of them within a day, and [by day 30 only 21 pages were left](https://www.semrush.com/blog/how-fast-do-ai-search-platforms-cite-new-content/). A quick win needs looking after.'],
-        ['Month 3', 'Places that aren\'t your website', 'YouTube is the site AI Overviews cite most ([Ahrefs, November 2026](https://ahrefs.com/blog/most-cited-domains-ai-overviews/)), and Search Console can now show how your own channel does there. We also work on the lists and reviews that [keep getting cited](/Blog-Page/ai-citations-and-mentions) in your sector.'],
+        ['Month 3', 'Places that aren\'t your website', 'YouTube is the site AI Overviews cite most ([Ahrefs](https://ahrefs.com/blog/most-cited-domains-ai-overviews/)), and Search Console can show how your own channel does there. We also work on the lists and reviews that [keep getting cited](/Blog-Page/ai-citations-and-mentions) in your sector.'],
         ['Ongoing', 'One small thing few sites do', 'A reader who adds you to their [favorites](https://developers.google.com/search/docs/appearance/favorites) is more likely to see you linked in AI answers, with a badge. Google has a button for it. We put it where your regulars will notice.']]
     }]
   ],
@@ -108,10 +108,10 @@ export default {
   faq: {h: 'Before you touch anything in Search Console', p: 'Questions we get once people find the switch.', q: [
     ['Should we turn the AI setting off to protect our traffic?', 'Rarely, if you want to be found. Switching off removes your links as well as your content, and the answer still gets written from other sites. A publisher that sells its articles may decide differently. Google says normal rankings aren\'t affected either way.'],
     ['We block AI training. Are we missing from AI Overviews?', 'No. The robots.txt name for that is Google-Extended, and it has no effect on Search features. It does affect the Gemini app, so the choice still matters. [That page explains the line to use](/gemini-aeo).'],
-    ['Is FAQ schema still worth adding in 2027?', 'Not for this. Google says its AI answers need no special schema, and FAQ rich results ended on 7 May 2026. Keep the questions and answers on the page if readers use them. Schema for price, stock and who you are still saves other systems from guessing.'],
-    ['What is a good impression share?', 'We haven\'t found a public benchmark worth quoting, so compare with yourself. If you sit in the 0 to 20% band for a topic you make money from, reaching the next band is a fair first goal. Being at 80% for a topic that never brings a customer is a hobby.'],
-    ['Why doesn\'t Google Analytics show these visits?', 'Its AI Assistant channel leaves out AI Overviews and AI Mode, and files those visits under Organic Search. A separate Search Generative AI report began rolling out in December 2026, kept apart from sessions and key events. We use Search Console for the numbers and Analytics for what people did next.'],
+    ['Is FAQ schema still worth adding?', 'Not for this. Google says its AI answers need no special schema, and it no longer shows FAQ rich results. Keep the questions and answers on the page if readers use them. Schema for price, stock and who you are still saves other systems from guessing.'],
+    ['What is a good impression share?', 'Your own trend is the best benchmark. If you sit in the 0 to 20% band for a topic you make money from, reaching the next band is a fair first goal. Being at 80% for a topic that never brings a customer is a hobby.'],
+    ['Why doesn\'t Google Analytics show these visits?', 'Its AI Assistant channel leaves out AI Overviews and AI Mode, and files those visits under Organic Search. There is also a separate Search Generative AI report, kept apart from sessions and key events. We use Search Console for the numbers and Analytics for what people did next.'],
     ['Can you guarantee a place in the answer?', 'No, and neither can Google. It says a page can meet every requirement and still not be shown. We can show you the work, the report and what changed between two dates.'],
-    ['Which plan covers Google\'s AI results?', 'You choose your assistants when you start, so tell us if Google comes first. [The plans page](/Pricing-page) shows how many questions, pages and assistants each level includes. If your site is switched off or blocked, fix that before you pay us anything.']]},
+    ['Which plan covers Google\'s AI results?', 'You choose your assistants when you start, so tell us if Google comes first. [The plans page](/Pricing-page) shows how many questions, pages and assistants each level includes. If your site is switched off or blocked, we fix that first.']]},
   c: {h: 'Open Search Console with us', p: 'Share your screen and we\'ll find the switch, the AI report and your impression share together. Then we\'ll ask Google two questions your buyers ask and see who gets the link.'}
 };

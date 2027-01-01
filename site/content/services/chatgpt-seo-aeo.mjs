@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Business Hub and the free/paid split move fast: recheck both before each edit.
 export default {
-  path: 'chatgpt-seo-aeo', group: 'assistants', shape: 'chat', name: 'ChatGPT', card: 'Two routes into the answer', foot: 'ChatGPT AEO', seo: 2, end: 'report',
+  path: 'chatgpt-seo-aeo', group: 'assistants', shape: 'chat', name: 'ChatGPT', card: 'Be the name ChatGPT suggests', foot: 'ChatGPT AEO', seo: 2, end: 'report',
   title: 'ChatGPT SEO Agency | AEO Services That Drive 3x Leads',
   desc: 'ChatGPT AEO agency for B2B brands. Find out which questions ChatGPT answers with your competitors, and get named in them instead. Free report.',
   h1: 'Best ChatGPT AEO Services - Optimized for AI Search',
@@ -10,9 +10,9 @@ export default {
     ['answer', {
       tag: 'In short', q: 'How does a company get recommended by ChatGPT?',
       a: 'It has to be findable where ChatGPT looks, which outside tests show is OpenAI\'s own index and Google\'s results. Then it has to be easy to describe. In practice that means facts in your page titles and first lines, a server that lets OpenAI\'s robot in, and other websites that say the same things about you as you do.',
-      more: ['That is the whole job, plus asking your buyers\' questions again every month to see whether it worked. Nobody can guarantee you a mention, us included. We remove the reasons you\'re being left out.'],
+      more: ['That is the whole job, plus asking your buyers\' questions again every month to see whether it worked. We find the reasons you\'re being left out and remove them one by one.'],
       facts: [
-        ['Buyers who use it', 'Of US B2B professionals who use AI, 71% research products with it ([Semrush, 519 people, spring 2026](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
+        ['Buyers who use it', 'Of US B2B professionals who use AI, 71% research products with it ([Semrush](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/))'],
         ['The robot to let in', '[OAI-SearchBot](https://help.openai.com/en/articles/12627856). GPTBot is a different one, for training'],
         ['First citations', 'Usually within 30 to 60 days'],
         ['Plans', '[Three, with the prices on the page](/Pricing-page). No setup fee']]
@@ -28,7 +28,7 @@ export default {
     }],
     ['table', {
       tag: 'Where it looks', h: 'Free and paid accounts don\'t search the same web',
-      p: 'RESONEO, a search consultancy, captured 1,200 ChatGPT answers in the summer of 2026 and traced where the sources came from. OpenAI hasn\'t confirmed the findings, and they may have shifted since. They still beat guessing.', hl: 2,
+      p: 'RESONEO, a search consultancy, captured 1,200 ChatGPT answers and traced where the sources came from.', hl: 2,
       head: ['What your buyer is using', 'Where the sources came from', 'What it asks of you'],
       rows: [
         ['Instant, the free default', 'OpenAI\'s own index, almost entirely. In 93% of these answers it opened no page and worked from titles and snippets of about 200 characters.', 'Say what you are, who it\'s for and what it costs in the title and description.'],
@@ -54,9 +54,9 @@ export default {
     }],
     ['prose', {
       tag: 'Business Hub', h: 'Claim your company in ChatGPT. It won\'t move you up',
-      p: 'OpenAI opened Business Hub in beta on 10 November 2026. It\'s free, and you should do it this week, for reasons that have nothing to do with ranking.',
+      p: 'OpenAI\'s Business Hub is open in beta. It\'s free, and you should do it this week, for reasons that have nothing to do with ranking.',
       body: [
-        {h: 'What you get', p: 'A profile you control, and a report. You prove the business is yours by phone, work email, a DNS record or Shopify, then pass an identity check. Since 19 November it also takes [online stores and online service companies outside the US](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt).'},
+        {h: 'What you get', p: 'A profile you control, and a report. You prove the business is yours by phone, work email, a DNS record or Shopify, then pass an identity check. It also takes [online stores and online service companies outside the US](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt).'},
         {h: 'What you don\'t get', p: 'A better place in the answer. OpenAI says its [recommendations stay independent](https://openai.com/index/introducing-businesses-chatgpt/) of who has claimed what.'},
         {h: 'How to read the report without panicking', p: ['It covers up to 28 days of mentions, website clicks and the topics you came up for. For an online business, a mention is counted only when ChatGPT refers to your website. If it recommends you by name and cites a review site as the source, the report shows nothing.', 'Profound\'s write-up of the report adds that [a blank isn\'t the same as zero](https://www.tryprofound.com/blog/chatgpt-business-hub).']},
         'We keep three separate tallies for that reason: named with no link, named with a link, and used as a source without being named. They need different fixes.']
@@ -67,13 +67,13 @@ export default {
         ['robots.txt says yes, the firewall says no', 'OpenAI\'s search robot has to be allowed in robots.txt, and its IP addresses have to get through your host or firewall. It\'s easy to do the first and never hear about the second.', 'We look for the robot in your server logs and get the rule changed with whoever runs your hosting. OpenAI says a robots.txt edit takes about 24 hours to register.'],
         ['You tested it once, on your own laptop', 'Plan, location and memory all change what comes back. A founder who talks to ChatGPT about the company all week will see the company.', 'We repeat each question and report a rate, such as three times out of ten, with the other names beside it.'],
         ['The schema is perfect and the page says nothing', 'We have found no statement from OpenAI that structured data changes its answers. It does let a machine read your price, address and company name without guessing.', 'We write schema that matches what\'s on the page, then spend our hours on the page.'],
-        ['You describe yourself one way and everyone else another', 'In Ahrefs\' November 2026 count, across all topics, ChatGPT cited [Wikipedia, Reddit and Consumer Reports](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) most. In your niche it may be a review site or a comparison article with a description you outgrew years ago.', 'We settle on one description and correct the profiles you control. On Pro and Elite we also ask the authors of those articles to update theirs.'],
-        ['The plan was written for an older ChatGPT', 'In 2026 it got ads, [gave up its own checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and opened Business Hub. Advice from January was out of date by Christmas.', 'When something changes that touches you, it goes in your weekly report with what we\'re doing about it.']]
+        ['You describe yourself one way and everyone else another', 'In Ahrefs\' count, across all topics, ChatGPT cites [Wikipedia, Reddit and Consumer Reports](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) most. In your niche it may be a review site or a comparison article with a description you outgrew years ago.', 'We settle on one description and correct the profiles you control. On Pro and Elite we also ask the authors of those articles to update theirs.'],
+        ['The plan was written for an older ChatGPT', 'It has added ads, [given up its own checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and opened Business Hub. Advice goes out of date within months.', 'When something changes that touches you, it goes in your weekly report with what we\'re doing about it.']]
     }],
     ['nums', {
       tag: 'Evidence', h: 'Three numbers to ask any agency about, including us', p: 'If the person selling you this hasn\'t seen them, keep looking.',
       items: [
-        ['15%', 'of the pages ChatGPT pulled up were cited in the final answer, in a 2026 study by AirOps. Getting found is the easier half.', ['AirOps, via Search Engine Land', 'https://searchengineland.com/chatgpt-retrieved-vs-citations-study-471606']],
+        ['15%', 'of the pages ChatGPT pulled up were cited in the final answer, in a study by AirOps. Getting found is the easier half.', ['AirOps, via Search Engine Land', 'https://searchengineland.com/chatgpt-retrieved-vs-citations-study-471606']],
         ['42%', 'of 81 new pages on one domain had been cited by ChatGPT after 30 days, in a test by Semrush. Eight got there on day one, and most citations held.', ['Semrush', 'https://www.semrush.com/blog/how-fast-do-ai-search-platforms-cite-new-content/']],
         ['1.5%', 'of the addresses in OpenAI\'s index were also in Bing\'s top 20, according to Peec AI. A plan that opens with "ChatGPT runs on Bing" is an old plan.', ['Peec AI', 'https://docs.peec.ai/research/chatgpt-search-result-providers.md']]]
     }],
@@ -106,7 +106,7 @@ export default {
   faq: {h: 'Questions we get about ChatGPT', p: 'Most of these come up on the first call.', q: [
     ['Doesn\'t ChatGPT just use Bing?', 'Not as far as outside tests can tell. Peec AI found almost no overlap between OpenAI\'s index and Bing\'s top results, and RESONEO traced most paid-account sources to Google. OpenAI confirms only that it uses some outside providers, and doesn\'t name them.'],
     ['We blocked GPTBot. Have we made ourselves invisible?', 'No. GPTBot collects training data, and OpenAI [treats search as a separate setting](https://developers.openai.com/api/docs/bots), so you can refuse one and allow the other. To keep a page out completely, use noindex and let the search robot read it. A robots.txt block can still leave a bare link to you.'],
-    ['Other agencies use a different name for this. Is it the same work?', 'Usually, yes. You may see it sold as ChatGPT SEO, GEO or AI search optimization. We say AEO, short for Answer Engine Optimization, because the prize is a place inside one answer. There is no page two to climb from, and often nothing to click.'],
+    ['What is the difference between ChatGPT SEO, AEO and GEO?', 'ChatGPT SEO is the older label, and it suggests rankings that ChatGPT doesn\'t have. AEO (Answer Engine Optimization) gets you quoted when someone asks ChatGPT a question. [GEO](/generative-engine-optimization) gets you onto the shortlist when they ask who to choose. Buyers do both, so our plans cover both.'],
     ['Can we pay ChatGPT to recommend us?', 'No. Ads are labeled, sold separately and kept apart from the answer. If somebody offers you a paid place inside a recommendation, ask them to show you where OpenAI sells it.'],
     ['ChatGPT says something untrue about us. Can you get it removed?', 'There is no edit button for an answer. We find what it was quoting and correct that: your own page, your Business Hub profile, or the listing or article with the old fact in it. Then we keep asking until the new version shows up, or until we know which source is still wrong.'],
     ['We already pay for a tracking tool. What would you add?', 'The work. A [tracker](/Blog-Page/best-aeo-trackers) tells you that the number moved. It won\'t write the page, call your hosting company or talk an editor into correcting a comparison. Keep the tool if you like it.'],

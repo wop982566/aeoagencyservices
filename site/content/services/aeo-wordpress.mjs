@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Recheck the host and Cloudflare notes before each edit, and keep anything about shops on the WooCommerce page.
 export default {
-  path: 'aeo-wordpress', group: 'platforms', shape: 'win', name: 'WordPress', card: 'Is your host blocking AI?', foot: 'AEO for WordPress',
+  path: 'aeo-wordpress', group: 'platforms', shape: 'win', name: 'WordPress', card: 'Let AI in, then get quoted', foot: 'AEO for WordPress',
   title: 'Leading AEO Firm for WordPress | Best WordPress AEO Services & Specialists',
   desc: 'WordPress AEO specialists. We fix what Yoast and Rank Math leave alone, so ChatGPT, Perplexity and Google AI can read, trust and cite your site.',
   h1: 'Best AEO Services for WordPress - Get Your Site Cited by AI Search',
@@ -39,9 +39,9 @@ export default {
       tag: 'Who else is on the door', h: 'WordPress doesn\'t turn AI robots away by itself. Something around it does',
       p: 'The robots.txt that WordPress writes for you [closes only the admin folder](https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/functions.php). Any other block comes from a plugin, the host or a firewall. One caution about the test: some firewalls reject anybody who only pretends to be a robot, so treat a 403 as a question for your host. The server log has the final say.',
       items: [
-        {t: 'WP Engine limits some bots for everyone', p: 'In spring 2026 Search Engine Land published the investigation of one site where GPTBot and ClaudeBot kept getting 429 errors. They came from the host. WP Engine confirmed that it has platform-wide limits which can\'t be lifted for a single bot. Cached pages still got through.', src: ['Search Engine Land', 'https://searchengineland.com/managed-wordpress-blocking-ai-bots-476510']},
+        {t: 'WP Engine limits some bots for everyone', p: 'Search Engine Land published the investigation of one site where GPTBot and ClaudeBot kept getting 429 errors. They came from the host. WP Engine confirmed that it has platform-wide limits which can\'t be lifted for a single bot. Cached pages still got through.', src: ['Search Engine Land', 'https://searchengineland.com/managed-wordpress-blocking-ai-bots-476510']},
         {t: 'Kinsta leaves the choice to you', p: 'Its bot protection is off until somebody turns it on. Choose "Block AI crawlers" and it stops all of them, including the verified ones you\'d want. Ask whether a colleague ticked that last year with good intentions.', src: ['Kinsta docs', 'https://kinsta.com/docs/wordpress-hosting/mykinsta-tools/wordpress-tools-bot-protection/']},
-        {t: 'Cloudflare split one switch into three', p: 'In July 2026 "Block AI bots" became separate settings for search, training and agents. Look at yours in the dashboard. We wouldn\'t rely on the default, because Cloudflare\'s own pages describe it differently.', src: ['Cloudflare changelog', 'https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/']},
+        {t: 'Cloudflare split one switch into three', p: '"Block AI bots" is now a set of separate switches for search, training and agents. Look at yours in the dashboard. We wouldn\'t rely on the default, because Cloudflare\'s own pages describe it differently.', src: ['Cloudflare changelog', 'https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/']},
         {t: 'Your host isn\'t here? Send them this', p: '"Do you limit GPTBot, OAI-SearchBot or ClaudeBot on my plan, at any level I can\'t see?" Word it that way, or you\'ll get an answer about robots.txt. Pressable, for one, says it [doesn\'t block AI robots by default](https://pressable.com/knowledgebase/disallowing-gptbots-from-accessing-your-site-content/).'}]
     }],
     ['table', {
@@ -89,7 +89,7 @@ export default {
     }],
     ['band', {
       tag: 'Don\'t mix them up', h: 'The AI inside WordPress is a different subject',
-      p: ['WordPress 7.0, released in spring 2026, [added an AI client](https://make.wordpress.org/core/2026/03/24/introducing-the-ai-client-in-wordpress-7-0/), and a [separate plugin](https://wordpress.org/plugins/mcp-adapter/) lets AI tools work with whatever you mark as public. They can make the site easier to run. Neither one gets it cited.',
+      p: ['WordPress 7.0 [added an AI client](https://make.wordpress.org/core/2026/03/24/introducing-the-ai-client-in-wordpress-7-0/), and a [separate plugin](https://wordpress.org/plugins/mcp-adapter/) lets AI tools work with whatever you mark as public. They can make the site easier to run. Neither one gets it cited.',
         'The green light in your editor is similar. It tells you the post follows the plugin\'s rules. ChatGPT never sees the light. It sees the page, if the host lets it in.']
     }],
     ['steps', {
@@ -111,7 +111,7 @@ export default {
   faq: {h: 'Questions about plugins, hosts and old posts', p: 'The plugin question comes first because everybody asks it.', q: [
     ['My plugin says it does AEO now. Why would I need you?', 'For the parts that need judgment. A plugin can add a file, flag a missing field and, on some paid plans, tell you that AI doesn\'t mention you. It can\'t know that your firm wants fewer house sales and more trust work, or write the page that brings them in.'],
     ['Should we block GPTBot?', 'That\'s a decision about training, and it\'s yours. The one to leave alone is OAI-SearchBot, because [ChatGPT\'s search and shopping results depend on it](https://kinsta.com/blog/ai-crawlers-wordpress/). Check that one plugin or host setting isn\'t blocking both when you only meant the first.'],
-    ['The new Accordion block doesn\'t add FAQ schema. Should we?', 'Google stopped showing FAQ results on 7 May 2026, so there is nothing to gain there. If you want the markup for other machines, WordPress publishes [a small snippet for it](https://developer.wordpress.org/news/snippets/schema-org-microdata-for-accordion-block-faqs/). We\'d spend the time on better answers.'],
+    ['The new Accordion block doesn\'t add FAQ schema. Should we?', 'Google no longer shows FAQ results, so there is nothing to gain there. If you want the markup for other machines, WordPress publishes [a small snippet for it](https://developer.wordpress.org/news/snippets/schema-org-microdata-for-accordion-block-faqs/). Better answers do more.'],
     ['Will you install more plugins?', 'We try to leave you with fewer. Each one that prints schema is another chance for your site to contradict itself. If something does need adding, you\'ll hear what it is and why before it goes in.'],
     ['Can you do this inside our page builder, without a rebuild?', 'Yes. We edit the text and structure of the pages you have. If a particular widget hides its text from the page source, we replace that widget and leave the design alone. Tell us which builder and version you use when you book, so we can look at it first.'],
     ['We have hundreds of posts. Which plan do we need?', 'You need far fewer of them than you have. Core ($1,999 a month) improves 7 existing pages, Pro ($2,999) 15 and Elite ($4,499) 30, and each adds new pages every month. Nobody can guarantee a citation at any price, so start with the smallest plan that covers the pages you earn from.']]},

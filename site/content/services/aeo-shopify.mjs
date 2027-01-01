@@ -1,10 +1,10 @@
 // Facts checked 1 January 2027. AI checkout on Shopify changed twice in 2026: reread the changelog and the ChatGPT help page before each edit.
 export default {
-  path: 'aeo-shopify', group: 'platforms', shape: 'bag', name: 'Shopify', card: 'Connected isn\'t chosen', foot: 'AEO for Shopify',
+  path: 'aeo-shopify', group: 'platforms', shape: 'bag', name: 'Shopify', card: 'Get your products picked', foot: 'AEO for Shopify',
   title: 'Leading AEO Firm for Shopify | Best Shopify AEO Services & Specialists',
   desc: 'Shopify AEO specialists who get your products named when shoppers ask ChatGPT, Perplexity and Google AI what to buy. See what AI says about your store.',
   h1: 'Best AEO Services for Shopify - Get Your Store Cited by AI Search',
-  lede: 'If your store sells to Americans, ChatGPT may already be able to place orders in it. Shopify switched that on by default for eligible stores in November 2026. What it can\'t switch on is a reason to suggest your product over nine others. We\'re an [AEO agency](/), and that is the part we work on.',
+  lede: 'If your store sells to Americans, ChatGPT may already be able to place orders in it. Shopify switches that on by default for eligible stores. What it can\'t switch on is a reason to suggest your product over nine others. We\'re an [AEO agency](/), and that is the part we work on.',
   cta: 'Book my free Shopify visibility call', terms: ['Shopify', 'Shopify AEO', 'AEO services', 'AEO agency'],
   blocks: [
     ['answer', {
@@ -12,7 +12,7 @@ export default {
       a: 'Shopify already sends eligible products to AI shopping channels. AEO (Answer Engine Optimization) works on whether an assistant picks anything from it. That takes product pages that say who an item suits and who it doesn\'t, reviews a machine can read, the right details in the fields those channels receive, and other websites that bring you up when people ask what to buy.',
       more: ['Shopify makes the same distinction: being in its Catalog and being shown to a shopper are [separate things](https://help.shopify.com/en/manual/shopify-catalog/requirements). Nobody can promise you the second one. It can be worked on.'],
       facts: [
-        ['ChatGPT checkout', '[On by default since 23 November 2026](https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt) for eligible stores that let Shopify manage their channels'],
+        ['ChatGPT checkout', '[On by default](https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt) for eligible stores that let Shopify manage their channels'],
         ['Who is eligible', 'Stores that sell to US customers. Yours can be based anywhere'],
         ['Plan you need', 'Starter or higher'],
         ['What we charge', '[Three public prices](/Pricing-page), paid monthly']]
@@ -21,7 +21,7 @@ export default {
       tag: 'AI checkout', h: 'It may be on already. Should you leave it on?',
       p: 'Usually yes, after you\'ve looked at a few things.',
       body: [
-        {h: 'What actually changed', p: ['In March 2026 OpenAI [dropped its own Instant Checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and sent shoppers back to the merchants. A lot of articles stop there.', 'In November Shopify added a different route, called agentic checkout. ChatGPT can now complete some orders for the shopper, using your checkout, and they show up in your admin like any other order.']},
+        {h: 'What actually changed', p: ['OpenAI [dropped its own Instant Checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and sends shoppers back to the merchants. A lot of articles stop there.', 'Shopify has a different route, called agentic checkout. ChatGPT can now complete some orders for the shopper, using your checkout, and they show up in your admin like any other order.']},
         {h: 'Where to find it', p: 'In your admin, under Sales channels, then Agentic. You can turn checkout off there and [still be found in ChatGPT](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt).'},
         {h: 'Look at these first', p: 'If all four are fine, we\'d leave it on.'},
         {ul: ['Price and stock are right today, on every variant', 'Your terms, privacy and refund policies are filled in, because the channel requires all three', 'Your margin survives a return from someone who never saw your size guide', 'Nothing you sell needs a conversation first, like custom work or trade-only pricing']}]
@@ -34,9 +34,9 @@ export default {
         ['ChatGPT shopping', 'Stores with US customers, if the products qualify for Shopify Catalog.', 'Catalog wants a title, an image, a price above zero and a published product. B2B-only products aren\'t supported, so if you sell mostly to trade, [this page fits you better](/b2b-aeo).'],
         ['Microsoft Copilot', 'Stores with US customers.', 'Its checkout [can\'t handle](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/ai-channels-with-built-in-checkout) subscription-only items, bundles or customizable products.'],
         ['Google AI Mode and Gemini', 'Stores selling to the US, Canada or Australia.', 'It\'s still rolling out, so you may qualify and not have it yet.'],
-        ['AI agents in a browser', 'Since 28 September 2026 they can [finish a Shopify checkout](https://techcrunch.com/2026/09/28/shopify-opens-checkout-to-browser-based-ai-agents/).', 'The buyer has to approve the purchase.'],
+        ['AI agents in a browser', 'They can [finish a Shopify checkout](https://techcrunch.com/2026/09/28/shopify-opens-checkout-to-browser-based-ai-agents/).', 'The buyer has to approve the purchase.'],
         ['Ordinary written answers', 'Everyone, in every country.', 'No channel to switch on. Guides, reviews and clear product pages are how a store in Dubai or Auckland gets named.']],
-      note: 'Markets come from [Shopify\'s own overview](https://www.shopify.com/blog/how-agentic-commerce-works), read on 1 January 2027. Google\'s part is still rolling out, so check again in spring.'
+      note: 'Markets come from [Shopify\'s own overview](https://www.shopify.com/blog/how-agentic-commerce-works). Google\'s part is rolling out market by market.'
     }],
     ['flip', {
       tag: 'Product copy', h: 'Say who shouldn\'t buy it',
@@ -82,7 +82,7 @@ export default {
         ['Week 1', 'We go shopping', 'We ask the assistants for what you sell, with a budget and a deadline, and save each answer. You see which stores get suggested and what their pages say that yours don\'t.'],
         ['Weeks 2 to 4', 'We fix the data once', 'Eligibility, field mapping, markup, reviews, policies and the Knowledge Base. Dull work that most of the rest depends on.'],
         ['Month 2', 'We rewrite what sells', 'Best sellers first, then the collections they sit in, then a buying guide or two. You approve each page.'],
-        ['Every month after', 'We watch and adjust', 'The same shopping questions, asked again, beside your admin\'s orders by AI channel. The rules moved twice in 2026, so we reread them for you before your busy season.']]
+        ['Every month after', 'We watch and adjust', 'The same shopping questions, asked again, beside your admin\'s orders by AI channel. The rules keep moving, so we reread them for you before your busy season.']]
     }]
   ],
   related: [
@@ -94,7 +94,7 @@ export default {
   faq: {h: 'Questions from store owners', p: 'The setting, the money, and the things an app\'s sales page may have told you.', q: [
     ['We\'re based outside the US. Can ChatGPT sell our products?', 'If you ship to American customers, yes, wherever you are. If you don\'t, its shopping channel is closed to you for now. You can still be [named in ordinary ChatGPT answers](/chatgpt-seo-aeo), and for a store that only ships within Germany or the Gulf, that is where we\'d put the effort.'],
     ['Doesn\'t Shopify do all of this automatically?', 'It sends your data to the channels. It doesn\'t decide that yours is the best pick, and it can\'t know that your boots run narrow or that your candle sets off some people\'s allergies. Somebody has to write that down.'],
-    ['Do we need Shopify Plus?', 'No. Catalog asks for the Starter plan or higher, and we haven\'t found an AI channel that requires Plus. Plus stores tend to have more products and more apps, so on those we take one category at a time.'],
+    ['Do we need Shopify Plus?', 'No. Catalog asks for the Starter plan or higher. Plus stores tend to have more products and more apps, so on those we take one category at a time.'],
     ['Do tabs on the product page hide text from AI?', 'Dawn\'s don\'t. Its collapsible rows are ordinary HTML, so the text is there before anyone clicks. Tabs made by an app may load theirs later. Open View Source and search for a sentence from your second tab. If it\'s missing, that tab needs replacing.'],
     ['How will we know it\'s making money?', 'Your admin shows orders by AI channel. We add the questions we track for your products, so you can see whether an answer moved even in a month when orders didn\'t. Some people read a suggestion, leave, and type your name in later. Those sales won\'t be labeled, and we\'ll tell you that instead of guessing.'],
     ['Will this get in the way of our Google listings and ads?', 'No, they feed on the same facts. Google\'s merchant listings need [a real price above zero](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) in the page markup, and clearer product text helps the visitor who came from an ad too. We don\'t touch your ad account.'],

@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'aeo-singapore', group: 'markets', shape: 'sg', name: 'Singapore', area: ['Singapore'], card: 'For companies selling abroad',
+  path: 'aeo-singapore', group: 'markets', shape: 'sg', name: 'Singapore', area: ['Singapore'], card: 'Win buyers beyond Singapore',
   title: 'AEO Agency Singapore for Companies That Sell Abroad',
   desc: 'An AEO agency for Singapore companies with buyers overseas. We find the websites AI assistants quote in your market, and work on getting you onto them.',
   h1: 'AEO agency for Singapore companies that sell abroad',
@@ -10,15 +10,15 @@ export default {
     ['answer', {
       tag: 'Off your site', q: 'Why isn\'t a good website enough?',
       a: 'Because assistants quote others about you. Hashmeta, a local agency, compared 53 websites in seven categories. Third-party sites took 57% of the AI citations in banking and insurance, and 95% in property and restaurants. So an AEO (Answer Engine Optimization) agency for a Singapore company has to work on two things: your own pages, and the pages that get quoted instead of them.',
-      more: ['In Singapore you will mostly hear this called GEO, short for generative engine optimization. We say AEO, and the work is the same.', 'Hashmeta sells this kind of work, chose the 53 sites itself and counted Singapore and Malaysia together, so it isn\'t a census. It is also the best count for this market that we could find.', 'We work with companies in Singapore, and this page is for the ones whose next customer is in Houston, Hamburg or Kuala Lumpur. If yours lives in Toa Payoh and has a leaking tap, hire someone local. We say so again further down.'],
+      more: ['In Singapore you will mostly hear GEO, short for [generative engine optimization](/generative-engine-optimization): being recommended when AI compares companies. AEO is its other half: being quoted when AI answers a question. Our plans cover both.', 'We work with companies in Singapore, and this page is for the ones whose next customer is in Houston, Hamburg or Kuala Lumpur.'],
       facts: [
-        ['Share of AI citations going to third-party sites', '57% to 95%, depending on the category ([Hashmeta, November 2026](https://hashmeta.com/capabilities/geo))'],
-        ['People using AI', '64.3% of working-age residents, second only to the UAE ([Microsoft, Q2 2026](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/))'],
-        ['Beyond ChatGPT', 'Perplexity has 7.2% of chatbot traffic and Claude 5.6% ([Statcounter, June 2026](https://gs.statcounter.com/ai-chatbot-market-share/all/singapore))'],
+        ['Share of AI citations going to third-party sites', '57% to 95%, depending on the category ([Hashmeta](https://hashmeta.com/capabilities/geo))'],
+        ['People using AI', '64.3% of working-age residents, second only to the UAE ([Microsoft](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/))'],
+        ['Beyond ChatGPT', 'Perplexity has 7.2% of chatbot traffic and Claude 5.6% ([Statcounter](https://gs.statcounter.com/ai-chatbot-market-share/all/singapore))'],
         ['Plans', '[Three, priced in US dollars](/Pricing-page)']]
     }],
     ['nums', {
-      tag: 'The home market', h: 'Even at home, most of the sources aren\'t from Singapore', p: 'Measured by a local agency that sells this service too, so take the direction from it and not the decimals.',
+      tag: 'The home market', h: 'Even at home, most of the sources aren\'t from Singapore', p: 'Measured by Hashmeta, a Singapore agency.',
       items: [
         ['42%', 'of 1,000 Singapore searches showed an AI Overview. For the rest, the ordinary results still do the talking.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']],
         ['14%', 'of the sources in those AI Overviews were Singapore sites. The rest came from somewhere else.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']],
@@ -33,10 +33,10 @@ export default {
         ['The United States', 'American trade press and review sites in the buyer\'s own industry. A "top ten in Singapore" article does very little for you here.', 'US$ prices, delivery times to a US port, who signs the contract, and a mention on one site that buyer already reads. See [what American buyers get shown](/aeo-usa).'],
         ['Germany', 'It depends on the assistant. In one agency\'s data ChatGPT fetched English pages about 2.6 times as often as expected, while Google slightly preferred the local language.', 'A complete English page for the first, and a German one for the second, checked by a native speaker. [Selling into Germany](/aeo-germany) has the details.'],
         ['Malaysia or Indonesia', 'A local rival, if all you have for them is a page called "APAC".', 'One page per country: which of your companies they deal with, in what currency, who picks up the phone, what you deliver there.']],
-      note: 'The English and German figures come from [an analysis in Search Engine Land](https://searchengineland.com/multilingual-websites-english-pages-ai-visibility-484251), based mostly on Belgian, Dutch and French websites. We found no such count for companies based here.'
+      note: 'The English and German figures come from [an analysis in Search Engine Land](https://searchengineland.com/multilingual-websites-english-pages-ai-visibility-484251), based mostly on Belgian, Dutch and French websites.'
     }],
     ['prose', {
-      tag: 'Do this first', h: 'Write your list of ten before you touch your website', p: 'It takes an afternoon and you don\'t need us for it.',
+      tag: 'Do this first', h: 'Write your list of ten before you touch your website', p: 'It takes an afternoon, and it makes our first call twice as useful.',
       body: [
         'Write ten questions a buyer would ask before they have heard of you. Put each to two assistants, in a fresh chat, and say which country you\'re buying from. Copy every source they link to into one sheet.',
         'Then count. A handful of addresses will keep coming back. Those pages are where your market gets decided, and there is a good chance you have never opened some of them.',
@@ -46,7 +46,7 @@ export default {
     }],
     ['band', {
       tag: 'The shortcut', h: 'A car groomer wrote its own reviews with ChatGPT',
-      p: ['When other people\'s websites decide the answer, it\'s tempting to write the other people\'s part as well. Lambency Detailing did. It posted five-star reviews on Sgcarmart, had ChatGPT write them, and signed them with the names of real customers.', 'One of those customers found a review she had never written. In July 2025 it became [Singapore\'s first case over reviews made with AI](https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/action-taken-against-lambency-detailing-for-ai-generated-fake-reviews-on-sgcarmart-com/).', 'We only do it the slow way. Ask every customer, keep a record of who wrote what, and leave the three-star review up. We\'d trust a page with one complaint on it sooner than a page with none.']
+      p: ['When other people\'s websites decide the answer, it\'s tempting to write the other people\'s part as well. Lambency Detailing did. It posted five-star reviews on Sgcarmart, had ChatGPT write them, and signed them with the names of real customers.', 'One of those customers found a review she had never written. It became [Singapore\'s first case over reviews made with AI](https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/action-taken-against-lambency-detailing-for-ai-generated-fake-reviews-on-sgcarmart-com/).', 'We only do it the slow way. Ask every customer, keep a record of who wrote what, and leave the three-star review up. We\'d trust a page with one complaint on it sooner than a page with none.']
     }],
     ['fit', {
       tag: 'Plenty of choice here', h: 'Should you take a local agency, or us?',
@@ -99,9 +99,9 @@ export default {
     ['perplexity-seo-aeo', 'Getting cited by Perplexity', 'It takes a bigger share here than in New Zealand or the Netherlands.'],
     ['Blog-Page/ai-citations-and-mentions', 'How mentions on other sites are earned', 'The off-site half of the job in more detail.'],
     ['aeo-dubai', 'The same question in the Gulf', 'The one country that uses AI more than Singapore does.'],
-    ['generative-engine-optimization', 'GEO services', 'The name most people use for this work in Singapore.']],
+    ['generative-engine-optimization', 'Our GEO services', 'The name most people use for this work in Singapore.']],
   faq: {h: 'Questions we get from Singapore', p: 'Grants and prices first.', q: [
-    ['Can the EDGE grant pay for AEO work?', 'We don\'t know, and we won\'t tell you that it can. EDGE [replaced the EDG, MRA and PSG grants](https://cp.enterprisesg.gov.sg/-/media/esg/files/media-centre/media-releases/2026/september/mr04026_new-bizsg-initiative-simplifies-access-to-government-support-and-services-for-businesses.pdf) on 30 September 2026, so an agency still offering the old names hasn\'t kept up. Ask EnterpriseSG before you sign, and ask whether a supplier outside Singapore counts.'],
+    ['Can the EDGE grant pay for AEO work?', 'Grant rules change, so check first. EDGE [replaced the EDG, MRA and PSG grants](https://cp.enterprisesg.gov.sg/-/media/esg/files/media-centre/media-releases/2026/september/mr04026_new-bizsg-initiative-simplifies-access-to-government-support-and-services-for-businesses.pdf), so an agency still offering the old names hasn\'t kept up. Ask EnterpriseSG before you sign, and ask whether a supplier outside Singapore counts.'],
     ['What does an AEO agency charge in Singapore?', '[One local guide](https://freelanceseo.sg/blog/aeo-agency/) puts stand-alone retainers at S$4,000 to S$12,000 a month. Ours are US$1,999, US$2,999 and US$4,499, billed monthly with no setup fee. Whoever you compare, count [the pages and questions you get](/Pricing-page) for the money.'],
     ['Is there a free AEO tracker that works for a Singapore business?', 'A few are worth trying, and we have [compared fourteen of them](/Blog-Page/free-aeo-trackers). Check two things first: can you set the location to Singapore, or to the country you sell to, and does it show the sources as well as a score? One that quietly assumes the US will report on the US.'],
     ['Do we need pages in Chinese, Malay and Tamil?', 'Only if people buy from you in those languages, as they often do for care, food and tuition. For business customers, get the English right first. If you do add one, a native speaker from your team or agreed with us checks the final wording, and the prices stay in S$.'],

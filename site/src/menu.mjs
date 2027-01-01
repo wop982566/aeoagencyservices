@@ -16,7 +16,8 @@ export const RESOURCES = [
     ['Contact-Page', 'Contact', 'Ask us anything', 'env']]]];
 const LINKS = [['why-choose-us', 'Why Choose Us'], ['Pricing-page', 'Pricing'], ['About-page', 'About']];
 // pictures the panel can turn into; fetched the first time the menu opens
-export const MENU_SHAPES = ['bird', ...new Set(SERVICE_PAGES.map(c => c.shape))];
+// the menu's art, and the art beside search results
+export const MENU_SHAPES = [...new Set(['bird', ...SERVICE_PAGES.map(c => c.shape), ...POSTS.map(p => p[5]), 'lens', 'price', 'env', 'shield', 'book', 'bot', 'qm', 'grid'])];
 
 /* small square icons made from the same artwork: one rectangle per run of squares, in three tones. All of them sit in /icons.svg */
 const draw = s => {

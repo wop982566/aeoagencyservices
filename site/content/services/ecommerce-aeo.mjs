@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
-  path: 'ecommerce-aeo', group: 'industries', shape: 'cart', name: 'Ecommerce', card: 'How AI picks what to buy', audience: 'Online stores', foot: 'AEO for ecommerce',
+  path: 'ecommerce-aeo', group: 'industries', shape: 'cart', name: 'Ecommerce', card: 'Be the product AI suggests', audience: 'Online stores', foot: 'AEO for ecommerce',
   title: 'Ecommerce AEO Agency | Win the Product Pick and the Sale',
   desc: 'Ecommerce AEO agency for online stores and D2C brands. How ChatGPT and Google AI choose a product, then a shop to buy it from, and what we change in both.',
   h1: 'Ecommerce AEO agency: get your product picked and your store chosen',
@@ -12,8 +12,8 @@ export default {
       a: 'First it matches the shopper\'s question to products, using the facts, reviews and buying guides it can read. Then it picks from the shops that sell the winner. OpenAI says ChatGPT orders those by things like availability, price, quality and whether the shop makes the item. Ecommerce AEO has to work on each choice separately.',
       more: ['Settings, apps and feeds depend on your platform, so they have pages of their own. This one is about being chosen once the assistant can already see you.'],
       facts: [
-        ['Paying inside ChatGPT', 'Dropped in March 2026. It now [sends people to the shop](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/)'],
-        ['Visits from AI to US retail sites', 'Up 71% in a year and converting 90% better than other visits ([Adobe, September 2026](https://www.retailtouchpoints.com/news/adobe-ai-traffic-driving-higher-revenue-per-visit-for-retailers-this-holiday-season/621887/)). Still a small slice'],
+        ['Paying inside ChatGPT', 'Dropped by OpenAI. It now [sends people to the shop](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/)'],
+        ['Visits from AI to US retail sites', 'Up 71% in a year and converting 90% better than other visits ([Adobe](https://www.retailtouchpoints.com/news/adobe-ai-traffic-driving-higher-revenue-per-visit-for-retailers-this-holiday-season/621887/)). Still a small slice'],
         ['Store setup', '[Shopify](/aeo-shopify), [WooCommerce](/aeo-woocommerce), [BigCommerce](/aeo-bigcommerce), [Magento](/aeo-magento), [PrestaShop](/aeo-prestashop)'],
         ['First citations', 'Usually 30 to 60 days in']]
     }],
@@ -46,17 +46,17 @@ export default {
         [' ', ''],
         ['+', '2.1 kg. 55 x 38 x 20 cm, wheels included.'],
         ['+', 'Holds three days of clothes and a 14-inch laptop.'],
-        ['+', 'Dropped 40 times from 1.5 m in March 2026.'],
+        ['+', 'Dropped 40 times from 1.5 m, with the test date.'],
         ['+', 'Two wheels cracked, so we changed the wheel.'],
         ['+', 'Too big to go under the seat.'],
         ['+', 'For that, get our 18-liter backpack.']]
     }],
     ['nums', {
       tag: 'Where answers come from', h: 'In ChatGPT, Amazon went from top source to almost nothing in a year',
-      p: 'Amazon [blocked OpenAI\'s crawlers](https://www.modernretail.co/technology/amazon-quietly-blocks-more-of-openais-chatgpt-web-crawlers-from-accessing-its-site/) in November 2025. A plan written before that is out of date, and some of the other figures don\'t agree with each other.',
+      p: 'Amazon [blocks OpenAI\'s crawlers](https://www.modernretail.co/technology/amazon-quietly-blocks-more-of-openais-chatgpt-web-crawlers-from-accessing-its-site/). Your listing there can\'t do the job for you in ChatGPT.',
       items: [
-        ['2.6%', 'Amazon\'s share of ChatGPT shopping citations in Cyber Monday week 2026. A year earlier it was 61.7%. On Google AI Mode it still ranks second.', ['BrightEdge, in MediaPost', 'https://www.mediapost.com/publications/article/420172/']],
-        ['36%', 'How often ChatGPT cited retailers in the 2025 holiday season. For Google\'s AI it was about 4%, so what works for one may do little for the other.', ['BrightEdge, in Search Engine Land', 'https://searchengineland.com/google-ai-vs-chatgpt-citations-retailers-465898']],
+        ['2.6%', 'Amazon\'s share of ChatGPT shopping citations in Cyber Monday week. On Google AI Mode it still ranks second.', ['BrightEdge, in MediaPost', 'https://www.mediapost.com/publications/article/420172/']],
+        ['36%', 'How often ChatGPT cited retailers in the holiday season. For Google\'s AI it was about 4%, so what works for one may do little for the other.', ['BrightEdge, in Search Engine Land', 'https://searchengineland.com/google-ai-vs-chatgpt-citations-retailers-465898']],
         ['0', 'Times one merchant saw ChatGPT cite Reddit, in 207,297 citations from shopping questions. A separate study by Novi put [Reddit in first place](https://www.gcimagazine.com/retail/digital-e-commerce/news/22968759/the-top-sites-chatgpt-is-using-for-beauty-recommendations) for skin care and fragrance.', ['A merchant\'s post in the Shopify community', 'https://community.shopify.com/t/i-counted-207-297-ai-citations-from-shopping-prompts-chatgpt-cited-reddit-zero-times/662209']]]
     }],
     ['prose', {
@@ -108,7 +108,7 @@ export default {
     ['We are not on Shopify or Etsy. How do our products get in?', 'For Google, through Merchant Center. [Google says](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) those feeds help products show in its AI answers. For ChatGPT, you apply as a merchant and send a feed once you\'re approved, so it isn\'t instant. Assistants that search the web can read your pages in the meantime.'],
     ['A retailer shows up above us for our own product. Can you change that?', 'Often the reason is plain to see: missing sizes, a lower price there, far more reviews, or a page that never says you\'re the maker. We take those in order. We can\'t promise you a position, because nobody can guarantee what an assistant will say.'],
     ['Does this work for beauty, fashion or food?', 'The method carries over. The sources don\'t, as the two Reddit figures above show. So we spend the first month asking your own category\'s questions and reading which sites the answers came from. Ingredient and health claims need your own legal review before they go live.'],
-    ['Is there enough AI traffic to justify the cost?', 'For a small store, often not yet. Plans run from $1,999 to $4,499 a month, and AI is still a small part of most shops\' visits. Those visits do buy: on Black Friday 2026 they [converted 68% better](https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/) than the rest. It makes sense when margins or repeat orders are strong. Judge it on orders and revenue, because visits will look tiny. [See what each plan includes](/Pricing-page).'],
-    ['What should we ask an ecommerce AEO agency before hiring one?', 'Ask whether people can pay inside ChatGPT. That ended in March 2026, and some agency pages still read as if it\'s live. Then ask which of your products they\'d start with, and why. Ask us the same. We\'d want to see your margins, your stock and your reviews before we answered the second one.']]},
+    ['Is there enough AI traffic to justify the cost?', 'When your margins or repeat orders are strong, yes. Plans run from $1,999 to $4,499 a month, and AI is still a small part of most shops\' visits. Those visits do buy: on Black Friday they [converted 68% better](https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/) than the rest. Judge it on orders and revenue, because visits will look tiny. [See what each plan includes](/Pricing-page).'],
+    ['What should we ask an ecommerce AEO agency before hiring one?', 'Ask whether people can pay inside ChatGPT. That has ended, and some agency pages still read as if it\'s live. Then ask which of your products they\'d start with, and why. Ask us the same. We\'d want to see your margins, your stock and your reviews before we answered the second one.']]},
   c: {h: 'See which products AI suggests instead of yours', p: 'Enter your store address. We\'ll find 10 questions your shoppers ask AI and check who ChatGPT names. It takes about a minute, with no call.'}
 };

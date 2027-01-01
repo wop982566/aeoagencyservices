@@ -1,6 +1,6 @@
 // Facts checked 1 January 2027. Each one shows its source on the page. No golden visa rule is stated here on purpose: sources disagree.
 export default {
-  path: 'real-estate-aeo', group: 'industries', shape: 'house', name: 'Real estate', audience: 'Real estate brokerages, developers and property managers', card: 'Brokers, builders, managers', foot: 'Real estate AEO',
+  path: 'real-estate-aeo', group: 'industries', shape: 'house', name: 'Real estate', audience: 'Real estate brokerages, developers and property managers', card: 'Named when people move', foot: 'Real estate AEO',
   title: 'Real Estate AEO for Brokerages, Developers and Managers',
   desc: 'Zillow and Bayut now run inside ChatGPT. Real estate AEO for brokerages, developers and property managers who want to win the questions portals can\'t answer.',
   h1: 'Real estate AEO for brokerages, developers and property managers',
@@ -21,9 +21,9 @@ export default {
       tag: 'Before you spend anything', h: 'AI is where people check you, and rarely where they find you',
       p: 'Anyone selling you AI leads in property should be asked about the first number.',
       items: [
-        ['1%', 'of recent US buyers found their agent by searching with AI, in the National Association of Realtors\' 2026 survey. It covers purchases from July 2025 to June 2026.', ['Real Estate News, November 2026', 'https://www.realestatenews.com/2026/11/11/share-of-buyers-sellers-using-agents-hits-record-high']],
-        ['20%', 'of homeowners and would-be buyers had used AI tools for homebuying research, in a 2026 Bank of America survey.', ['NAR', 'https://www.nar.realtor/news/real-estate-news/technology/ai-becomes-early-step-in-homebuying-journey']],
-        ['91.5%', 'of top agents never appeared when Local Falcon, which sells local search tools, ran 37,500 "best agent" searches in 100 US cities.', ['Local Falcon, 2026', 'https://www.localfalcon.com/research/the-realtor-ai-visibility-index']]]
+        ['1%', 'of recent US buyers found their agent by searching with AI, in the National Association of Realtors\' survey.', ['Real Estate News', 'https://www.realestatenews.com/2026/11/11/share-of-buyers-sellers-using-agents-hits-record-high']],
+        ['20%', 'of homeowners and would-be buyers had used AI tools for homebuying research, in a Bank of America survey.', ['NAR', 'https://www.nar.realtor/news/real-estate-news/technology/ai-becomes-early-step-in-homebuying-journey']],
+        ['91.5%', 'of top agents never appeared when Local Falcon, which sells local search tools, ran 37,500 "best agent" searches in 100 US cities.', ['Local Falcon', 'https://www.localfalcon.com/research/the-realtor-ai-visibility-index']]]
     }],
     ['table', {
       tag: 'Who answers what', h: 'What the portals took, and what they left', p: 'Five questions, in the order a buyer or an owner tends to ask them.', hl: 2,
@@ -33,7 +33,7 @@ export default {
         ['What does it cost to own a unit in this building each year?', 'Forums, old articles, a guess', 'Publish the service charge or HOA fee per square foot, the year it applies to and where you got it.'],
         ['Has this developer delivered on time before?', 'News and buyers\' threads', 'List every finished project with the promised date beside the real one, including the late ones.'],
         ['Who can manage my apartment while I live abroad?', 'Google profiles, reviews, directories', 'State the fee, what it covers, who answers at night and how the owner gets statements.'],
-        ['Who is the best agent in this city?', 'Google Business Profiles supplied [36.6% of sources](https://www.localfalcon.com/research/the-realtor-ai-visibility-index), Zillow 15.9%, FastExpert 6.3%. In metros over a million people, Luxury Presence found [RealTrends in 52% of answers](https://www.luxurypresence.com/files/state-of-real-estate-ai-search-2027.pdf)', 'Fill in those profiles for every agent. Don\'t publish a "best agents" list with yourself on top. In a 2026 test of business searches, Google\'s AI [cited such lists and left out the author 69% of the time](https://searchengineland.com/google-ai-overviews-cite-self-serving-listicles-recommend-competitors-480573).']]
+        ['Who is the best agent in this city?', 'Google Business Profiles supplied [36.6% of sources](https://www.localfalcon.com/research/the-realtor-ai-visibility-index), Zillow 15.9%, FastExpert 6.3%. In metros over a million people, Luxury Presence found [RealTrends in 52% of answers](https://www.luxurypresence.com/files/state-of-real-estate-ai-search-2027.pdf)', 'Fill in those profiles for every agent. Be careful with "best agents" lists of your own. In a test of business searches, Google\'s AI [cited such lists and left out the author 69% of the time](https://searchengineland.com/google-ai-overviews-cite-self-serving-listicles-recommend-competitors-480573).']]
     }],
     ['prose', {
       tag: 'Three businesses', h: 'A brokerage, a developer and a manager need different pages', p: 'Most advice online is written for one agent with one website. These are the jobs we\'d start with for a company.',
@@ -50,12 +50,12 @@ export default {
         ['A safe, family-friendly neighborhood', 'Two playgrounds and a library within half a mile. City crime map linked', 'It hints at who should live there. The facts let a reader judge'],
         ['Close to the best schools in town', 'Zoned for the elementary school on Grove Street, 0.4 miles away. State report card linked', '"Best" is your opinion. Name the school and link the data'],
         ['A tight community of like-minded neighbors', '48 units, six sold last year, association rules and fees linked', 'Like-minded how? That\'s a question you don\'t want from a regulator'],
-        ['Prices here only go up', 'Median sale on this street: $412,000 in 2023, $431,000 in 2026, from county records', 'A promise about the future. A dated figure can be checked']],
-      note: 'In 2026 HUD gave notice that it had [withdrawn its 2024 guidance](https://public-inspection.federalregister.gov/2026-06624.pdf) on housing ads on digital platforms. The Act itself still applies. Your broker of record or your counsel has the final word. Places and figures on the cards are invented.'
+        ['Prices here only go up', 'Median sale on this street: $431,000, up from $412,000 three years ago, from county records', 'A promise about the future. A dated figure can be checked']],
+      note: 'HUD has [withdrawn its guidance](https://public-inspection.federalregister.gov/2026-06624.pdf) on housing ads on digital platforms. The Act itself still applies. Your broker of record or your counsel has the final word. Places and figures on the cards are invented.'
     }],
     ['score', {
       tag: 'Dubai', h: 'Six checks before a Dubai listing page stays live',
-      p: 'In 2026 the Dubai Land Department recorded [390 ad violations, sent 1,228 warnings and suspended 106 offices](https://gulfbusiness.com/en/2026/real-estate-2/dubai-real-estate-crackdown-106-offices-suspended-1228-warnings-issued/). Brokers who leave an inappropriate ad up can face [AED 50,000 and three months off](https://gulfnews.com/business/property/dubai-brokers-face-dh50000-fine-three-month-suspension-over-inappropriate-ads-1.500798563). Tick what is true of your site today.',
+      p: 'In a single year the Dubai Land Department recorded [390 ad violations, sent 1,228 warnings and suspended 106 offices](https://gulfbusiness.com/en/2026/real-estate-2/dubai-real-estate-crackdown-106-offices-suspended-1228-warnings-issued/). Brokers who leave an inappropriate ad up can face [AED 50,000 and three months off](https://gulfnews.com/business/property/dubai-brokers-face-dh50000-fine-three-month-suspension-over-inappropriate-ads-1.500798563). Tick what is true of your site today.',
       end: 'All six. Now check your pages on the portals the same way.',
       items: [
         ['Every ad shows its Trakheesi permit and QR code', 'Each property ad [needs its own permit](https://www.zawya.com/en/press-release/government-news/dld-madmoun-re-ads-service-enhances-trust-and-transparency-in-the-real-estate-sector-590085). You supply the number. We hold the page until you do.'],

@@ -42,3 +42,4 @@
 @media(min-width:701px){.nm1:has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.nm1:has(>div:nth-child(4):last-child) b{font-size:clamp(36px,4vw,60px)}}
 @media(min-width:701px) and (max-width:1000px){.nm1:has(>div:nth-child(4):last-child){grid-template-columns:1fr 1fr}.nm1:has(>div:nth-child(4):last-child)>div:nth-child(3){border-left:0}.nm1:has(>div:nth-child(4):last-child)>div:nth-child(n+3){border-top:1px solid var(--line)}}
 .g3 p{overflow-wrap:anywhere}
+.fit1 a,.fx1 a,.st1 a,.aq1 p a,.pr1 p a,.fine a{padding-block:2px}

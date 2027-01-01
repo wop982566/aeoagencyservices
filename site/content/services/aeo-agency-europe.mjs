@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 // This page is indexed: keep path, title and h1 as they are. British spelling.
 export default {
-  path: 'aeo-agency-europe', group: 'markets', shape: 'eu', name: 'Europe', area: ['Europe'], card: 'Several languages, one company',
+  path: 'aeo-agency-europe', group: 'markets', shape: 'eu', name: 'Europe', area: ['Europe'], card: 'One company, every language',
   title: 'Best AEO Agency Europe | Leading Answer Engine Optimization Services',
   desc: 'AEO agency Europe-wide companies use to keep every language in step, so ChatGPT, Google AI and Perplexity find one company with one set of facts.',
   h1: 'Best AEO Agency Europe: Top Answer Engine Optimization Services Europe',
@@ -11,11 +11,11 @@ export default {
     ['answer', {
       tag: 'In short', q: 'What does a European AEO agency do that a local one doesn\'t?',
       a: 'It makes several languages behave like one company. Any AEO (Answer Engine Optimisation) agency should get you named when a buyer asks ChatGPT or Google\'s AI for a supplier. Across Europe the extra work is in the joins: every language complete in itself, every subsidiary tied to the group, and results counted market by market.',
-      more: ['If you sell in one country, you\'re on the wrong page. Ours on [Germany](/aeo-germany), [the Netherlands](/aeo-netherlands), [Sweden](/aeo-sweden) and [the UK](/aeo-uk) deal with local law and local sources. This one is for companies with two languages or more.'],
+      more: ['Selling in one country? We have a page for most of them. Ours on [Germany](/aeo-germany), [the Netherlands](/aeo-netherlands), [Sweden](/aeo-sweden) and [the UK](/aeo-uk) deal with local law and local sources. This one is for companies with two languages or more.'],
       facts: [
         ['Languages', 'The ones you sell in. A native speaker writes or checks the wording in each'],
-        ['France', 'Google\'s AI answers only started there [on 22 July 2026](https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/recherche-ia-apercus-mode/)'],
-        ['Who uses AI', '32.7% of people in the EU used generative AI in a three-month period in 2025. Aged 16 to 24, it was 64% ([EU data portal](https://data.europa.eu/en/publications/datastories/artificial-intelligence-europe-how-ai-entering-everyday-life))'],
+        ['France', 'Google\'s AI answers [are live there](https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/recherche-ia-apercus-mode/), later than in most of Europe'],
+        ['Who uses AI', '32.7% of people in the EU used generative AI within a three-month period. Aged 16 to 24, it was 64% ([EU data portal](https://data.europa.eu/en/publications/datastories/artificial-intelligence-europe-how-ai-entering-everyday-life))'],
         ['Plans', 'Priced per month, not per country. [See what is included](/Pricing-page)']]
     }],
     ['score', {
@@ -27,7 +27,7 @@ export default {
         ['Every page says which countries it serves', 'Otherwise an English page with prices in pounds ends up answering a buyer in Spain.'],
         ['There is one group page with every subsidiary on it', 'Legal name, country, register number and what each one sells. Without it, five subsidiaries look like five strangers.'],
         ['Each company\'s register entry can be found', 'The [e-Justice portal](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en) searches registers across the EU, Iceland, Liechtenstein and Norway for free, and shows a European identifier (EUID) for each company. Put it on the group page and in your schema.'],
-        ['No country site is switched off in Search Console', 'Since 31 August 2026 any site owner can [take a whole site out of Google\'s AI answers](https://blog.google/products-and-platforms/products/search/new-controls-website-owners/) with one switch. With six sites and six teams, someone may have tried it.'],
+        ['No country site is switched off in Search Console', 'Any site owner can [take a whole site out of Google\'s AI answers](https://blog.google/products-and-platforms/products/search/new-controls-website-owners/) with one switch. With six sites and six teams, someone may have tried it.'],
         ['Your report has a line for each language', 'If you only get a European average, ask for the rows behind it.']]
     }],
     ['chat', {
@@ -62,7 +62,7 @@ export default {
       p: 'So the question "is English enough?" has a different answer depending on where your buyers ask.', hl: 2,
       head: ['Where', 'What the studies found', 'What it means for a group site'],
       rows: [
-        ['ChatGPT', 'In [Peec AI\'s February 2026 data](https://peec.ai/blog/chatgpt-searches-in-english-even-when-you-don-t), 88.2% of sessions in Polish, 82.2% in Italian and 66.7% in Spanish included an English search. [Much lower](https://peec.ai/blog/ai-overviews-is-the-most-undertracked-ai-search-500-000-prompts-show-why) by the end of the year.', 'Keep a complete English version, even if nobody in Britain or Ireland buys from you.'],
+        ['ChatGPT', 'In [Peec AI\'s data](https://peec.ai/blog/chatgpt-searches-in-english-even-when-you-don-t), 88.2% of sessions in Polish, 82.2% in Italian and 66.7% in Spanish included an English search. [Later counts are lower](https://peec.ai/blog/ai-overviews-is-the-most-undertracked-ai-search-500-000-prompts-show-why).', 'Keep a complete English version, even if nobody in Britain or Ireland buys from you.'],
         ['Microsoft Copilot', 'Sites with an English folder got 892 citations per 10,000 impressions. Sites without one got 585 ([Search Engine Land](https://searchengineland.com/multilingual-websites-english-pages-ai-visibility-484251), agency data).', 'The same English pages pay twice if you sell to companies that run on Microsoft.'],
         ['Google\'s AI answers', 'They lean slightly towards the language of the question, in the same agency data.', 'English won\'t stand in for a missing language here. Each market needs its own full pages.'],
         ['Local domains', 'In France, .fr sites took 16% of citations for French questions and 1.4% for English ones ([Weglot](https://www.weglot.com/blog/ai-search-citations-language-country), which sells translation).', 'Sources from inside a country count when people ask in its language. Get mentioned on some.'],
@@ -70,22 +70,22 @@ export default {
       note: 'One warning from Peec\'s own examples. Asked in Polish for the best auction sites, ChatGPT left out or buried Allegro, the market leader in Poland, and put eBay forward. Being the biggest at home doesn\'t protect you.'
     }],
     ['prose', {
-      tag: 'France, summer 2026', h: '"Our French site got no AI traffic until last summer. What changed?"',
+      tag: 'France', h: '"Our French site got no AI traffic until last summer. What changed?"',
       p: 'Google did. If your European plan is older than that, it has a hole in it.',
       body: [
-        'Google switched on AI Overviews and AI Mode in France on 22 July 2026. Germany had AI Overviews [from March 2025](https://blog.google/intl/de-de/produkte/suchen-entdecken/uebersicht-mit-ki-start/). For well over a year, a group with sites in both countries was comparing a market that had the feature with one that didn\'t, perhaps in the same spreadsheet.',
+        'Google\'s AI Overviews and AI Mode are live in France. Germany had them [well before that](https://blog.google/intl/de-de/produkte/suchen-entdecken/uebersicht-mit-ki-start/). For well over a year, a group with sites in both countries was comparing a market that had the feature with one that didn\'t, perhaps in the same spreadsheet.',
         {ul: [
-          'French figures from before 22 July 2026 say nothing about how good your French pages are. There was nothing for them to appear in.',
+          'Older French figures say little about how good your French pages are, because there was no AI answer to appear in.',
           'If France lost budget because "AI doesn\'t bring anything there", that decision needs a second look.',
-          'Comparing France fairly with your other markets only became possible from August 2026 on.']},
+          'To compare France fairly with your other markets, use recent months only.']},
         {h: 'Why this matters outside France', p: 'Features reach European countries on different days, and one average for "Europe" hides that. It also hides the market where nobody names you at all. We report each language and each assistant on its own line, with the date a feature opened next to it.'}]
     }],
     ['field', {
       tag: 'Brussels', h: 'Four EU decisions to know about, and what they don\'t do for you',
       items: [
-        {t: 'ChatGPT is now regulated as a search engine', p: 'It was named a very large online search engine under the Digital Services Act on 31 August 2026, with four months to comply, so the extra duties are starting now. Expect more openness about how the service works. It gives no company a right to be named.', src: ['Pinsent Masons', 'https://www.pinsentmasons.com/out-law/news/chatgpt-designated-large-online-search-engine-eu']},
-        {t: 'Google was fined €890 million', p: 'Of that, €460 million was for favouring its own shopping, hotel, transport and sports results. The decision came on 23 July 2026 and Google is testing changes to those results in Europe. If you sell in one of those categories, look at your own results page again this quarter.', src: ['European Commission', 'https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en']},
-        {t: 'The case about publishers\' content is still open', p: 'The Commission has been examining how Google uses publishers\' content in AI answers since 9 December 2025. We found no decision by 1 January 2027. If you publish for a living, don\'t plan around either outcome yet.', src: ['Press Gazette', 'https://pressgazette.co.uk/news/european-commission-google-ai-investigation/']},
+        {t: 'ChatGPT is now regulated as a search engine', p: 'It counts as a very large online search engine under the Digital Services Act, which brings extra duties. Expect more openness about how the service works. It gives no company a right to be named.', src: ['Pinsent Masons', 'https://www.pinsentmasons.com/out-law/news/chatgpt-designated-large-online-search-engine-eu']},
+        {t: 'Google was fined €890 million', p: 'Of that, €460 million was for favouring its own shopping, hotel, transport and sports results. Google is testing changes to those results in Europe. If you sell in one of those categories, look at your own results page again this quarter.', src: ['European Commission', 'https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en']},
+        {t: 'The case about publishers\' content is still open', p: 'The Commission is examining how Google uses publishers\' content in AI answers. If you publish for a living, don\'t plan around either outcome yet.', src: ['Press Gazette', 'https://pressgazette.co.uk/news/european-commission-google-ai-investigation/']},
         {t: 'One rule on reviews, 27 levels of enthusiasm', p: 'Fake reviews and hidden paid rankings are banned across the EU by the same directive. Each country enforces it in its own way. If an "independent" list wants a fee to include you, ask whether it says so on the page.', src: ['Directive 2019/2161', 'https://eur-lex.europa.eu/eli/dir/2019/2161/oj']}]
     }],
     ['asks', {
@@ -113,8 +113,8 @@ export default {
     ['google-ai-overviews-aeo', 'Getting into Google\'s AI Overviews', 'The assistant that cares most about local language.'],
     ['Blog-Page/ai-citations-and-mentions', 'How companies earn AI citations', 'The groundwork that is the same in every country.']],
   faq: {h: 'Questions from companies with more than one language', p: 'The awkward ones are in here too.', q: [
-    ['What are the best AEO agencies in Europe?', 'Nobody keeps an official ranking, and many of the lists are written by agencies that put themselves near the top. That includes [our own comparison of agencies across Europe](/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu), so read it with that in mind. Ask each one on your shortlist to show you saved AI answers in two of your languages. That sorts them quickly.'],
-    ['One AEO agency for Europe, or one in each country?', 'One in each country if the countries run themselves and sell different things. One across all of them if you want the same method, one set of facts and figures you can compare. If you only sell in one place, a good local firm is usually the better choice, and we\'d tell you so.'],
+    ['What are the best AEO agencies in Europe?', 'Nobody keeps an official ranking, and many of the lists are written by agencies that put themselves near the top. That includes [our own comparison of agencies across Europe](/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu). Ask each one on your shortlist to show you saved AI answers in two of your languages. That sorts them quickly.'],
+    ['One AEO agency for Europe, or one in each country?', 'One in each country if the countries run themselves and sell different things. One across all of them if you want the same method, one set of facts and figures you can compare. If you only sell in one place, a single-country plan does the job, and it costs the same as any other.'],
     ['We sell in Germany, France and Spain. Do we start in all three?', 'No. Begin with two, including the one where you have customers and stories to publish. The third goes faster, because topics, company facts and page layouts are already settled. Starting in three with the same budget gives each of them a third of what it needs.'],
     ['Do we need a separate website for every country?', 'No. Folders on one domain are fine as long as each language is complete. Separate country domains make sense when you already have them, or when the businesses really are separate. Moving from one setup to the other is rarely the first thing to fix.'],
     ['Which languages do you work in?', 'The ones you sell in. For each, a native speaker writes or checks the final wording. It can be a colleague in your local office, which often works best because they know how customers talk, or somebody we agree on together before the work starts.'],
