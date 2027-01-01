@@ -9,7 +9,9 @@ const SH=JSON.parse(fs.readFileSync(here+'../content/shapes.json'));
 const ENG=fs.readFileSync(here+'engines.svg','utf8');
 export const SCHEMA=JSON.parse(fs.readFileSync(here+'../content/schema.json'));
 // the site-wide schema also describes the homepage and two articles: keep their titles and dates in step with the real pages
-export const freshSchema=home=>{for(const n of SCHEMA['@graph']||[]){if(n['@type']=='Article'){const s=(n.url||'').split('/').pop(),p=POSTS.find(x=>x[0]==s);if(p)Object.assign(n,{headline:p[1],datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+'T12:00:00+00:00'})}
+export const freshSchema=home=>{for(const n of SCHEMA['@graph']||[]){if(n['@type']=='Article'){const s=(n.url||'').split('/').pop(),p=POSTS.find(x=>x[0]==s);if(p)Object.assign(n,{headline:p[1],image:`${SITE}/img/c-${s}.jpg`,datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+'T12:00:00+00:00'})}
+ // the plain brand name, so Google can show it above our results
+ if(n['@type']=='WebSite'&&!n.alternateName.includes('Web of Picasso'))n.alternateName=['Web of Picasso',...n.alternateName];
  if(n['@type']=='WebPage')n.dateModified=home+'T12:00:00+00:00';if(n['@type']=='HowTo')for(const k of['name','description'])if(n[k])n[k]=n[k].replace(/\b202[56]\b/g,home.slice(0,4))}};
 const SITE='https://aeoagencyservices.com';
 const esc=s=>String(s).replace(/&(?!\w+;|#\d+;)/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -132,7 +134,10 @@ const nf=()=>hero(NF,{b:`<div class="row">${btn('Go to the homepage','/','g')}${
 const legal=(h,html)=>{const toc=[];html=html.replace(/<h3>(.*?)<\/h3>/g,(_,x)=>{const i=slug(x);toc.push([i,x]);return`<h2 id="${i}" style="font-size:25px">${x}</h2>`});return`<article class="s nt"><div class="w"><header class="ab" style="border-bottom:1px solid var(--line);padding-bottom:clamp(30px,4vw,54px)"><nav class="cr" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>${h}</span></nav><h1>${h}</h1></header><div class="ag"><details class="toc" open><summary>On this page</summary><b>On this page</b><ol>${toc.map(([i,x])=>`<li><a href="#${i}">${x}</a></li>`).join('')}</ol></details><script>if(innerWidth<901)document.currentScript.previousElementSibling.open=false</script><div class="pw">${html}</div></div></div></article>`};
 
 /* ---------- document ---------- */
+// which share card a page uses; blog posts use their cover
+const SHARE={'chatgpt-seo-aeo':'chatgpt','aeo-shopify':'shopify','aeo-wordpress':'wordpress','cbd-aeo':'cbd','aeo-australia':'australia','aeo-agency-europe':'europe','why-choose-us':'why','About-page':'about','Pricing-page':'pricing','free-ai-visibility-report':'report','Blog-Page':'blog','Contact-Page':'contact','book-a-call':'call','ai-agents':'agents'};
 export function page({path,title,desc,body,robots='max-image-preview:large',og='share',extra,preview,css:cs=0,dates,updated}){
+ if(og=='share'&&SHARE[path])og='share-'+SHARE[path];const card=`${SITE}/img/${og}.jpg`,cardAlt=esc(title.replace(/ - Web Of Picasso$/,'')+', on a dark green card with the Web of Picasso logo');
  const url=SITE+(path?'/'+path:'/');const shapes=[...new Set([...body.matchAll(/data-(?:px|build)="([^"]+)"/g)].flatMap(m=>m[1].split(',')).concat('word',/^(free-ai|Contact|Privacy|Terms|404|ai-agents)/.test(path)?[]:'lens'))];
  const nav=[['','Home'],['why-choose-us','Why Choose Us'],['Blog-Page','Blog'],['About-page','About']].map(([h,t])=>`<a href="/${h}"${h==path||(h=='Blog-Page'&&path.startsWith('Blog-Page'))?' aria-current="page"':''}>${t}</a>`).join('');
  const book=path=='book-a-call';
@@ -151,14 +156,18 @@ export function page({path,title,desc,body,robots='max-image-preview:large',og='
 <link rel="canonical" href="${url}">
 <script>${UG}</script>
 <meta name="robots" content="${robots}">
-<meta property="og:type" content="${path.startsWith('Blog-Page/')?'article':'website'}">${dates?`<meta property="article:published_time" content="${dates[0]}T09:00:00+00:00"><meta property="article:modified_time" content="${dates[1]}T12:00:00+00:00"><meta property="og:updated_time" content="${dates[1]}T12:00:00+00:00"><meta property="article:author" content="${SITE}/About-page">`:''}<meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/img/${og}.${og.startsWith('share')?'jpg':'webp'}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}/img/${og}.${og.startsWith('share')?'jpg':'webp'}">
+<meta property="og:type" content="${path.startsWith('Blog-Page/')?'article':'website'}">${dates?`<meta property="article:published_time" content="${dates[0]}T09:00:00+00:00"><meta property="article:modified_time" content="${dates[1]}T12:00:00+00:00"><meta property="og:updated_time" content="${dates[1]}T12:00:00+00:00"><meta property="article:author" content="${SITE}/About-page">`:''}<meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Web of Picasso"><meta property="og:locale" content="en_US"><meta property="og:image" content="${card}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${cardAlt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${card}"><meta name="twitter:image:alt" content="${cardAlt}"><meta name="twitter:site" content="@webofpicasso">
 <link rel="alternate" type="text/markdown" href="/${mdPath(path)}" title="This page as Markdown">
 <link rel="describedby" type="text/plain" href="/llms.txt" title="Guide for AI agents">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Web of Picasso: new and updated articles">
 <meta name="theme-color" content="#06130d">
-<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/img/site.webmanifest">
 <link rel="preload" href="/f/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(SCHEMA).replace(/</g,'\\u003c')}</script>${extra?`\n<script type="application/ld+json">${JSON.stringify(extra).replace(/</g,'\\u003c')}</script>`:''}
@@ -185,11 +194,11 @@ export const PAGES=ctx=>{UPD=ctx.updated||{};const P=[];const add=(path,c,body,o
  add('aeo-uk',PLACE['aeo-uk'],X.uk(place(PLACE['aeo-uk'])),{og:'share-uk',css:1});add('chatgpt-seo-aeo',X.P.GPT,X.chatgpt(),{css:1,og:'share'});add('aeo-shopify',X.P.SHOP,X.shopify(),{css:1});add('aeo-wordpress',X.P.WP,X.wordpress(),{css:1});add('cbd-aeo',X.P.CBD,X.cbd(),{css:1});add('aeo-australia',X.P.AU,X.australia(),{css:1});add('aeo-agency-europe',X.P.EU,X.europe(),{css:1});
  add('why-choose-us',WHY,X.why(),{css:1});add('About-page',ABOUT,X.about(),{css:1});add('Pricing-page',PRICING,X.pricing(),{robots:'noindex',css:1});add('free-ai-visibility-report',X.P.REPORT,X.report(),{css:2});
  add('Blog-Page',{title:'AEO Blog | Answer Engine Optimization Tips | Web of Picasso',desc:'Guides, comparisons and pricing advice on Answer Engine Optimization and AI search, from the team at Web of Picasso.'},blogIx());
- add('Contact-Page',CONTACT,contact());add('book-a-call',BOOK,book(),{css:3});add('404-page',NF,nf());
+ add('Contact-Page',CONTACT,contact());add('book-a-call',BOOK,book(),{css:3});add('404-page',NF,nf(),{robots:'noindex'});
  add('ai-agents',AG,agents());
  add('Privacy-policy',{title:'Privacy Policy | Web of Picasso AEO Agency Protection',desc:'How Web of Picasso collects, uses and protects your information.'},legal('Privacy Policy',ctx.legal.privacy));
  add('Terms-&-conditions',{title:'Terms & Conditions | Web of Picasso AEO Agency Legal Terms',desc:'The terms and conditions for using the Web of Picasso website and AEO services.'},legal('Terms &amp; Conditions',ctx.legal.terms));
- for(const[s,h]of Object.entries(ctx.posts)){const p=POSTS.find(x=>x[0]==s),u=`${SITE}/Blog-Page/${s}`;add('Blog-Page/'+s,{title:p[1]+' - Web Of Picasso',desc:p[2]},post(p,h),{og:'c-'+s,dates:[p[3],when(s,p[3])],extra:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','@id':u+'#article',headline:p[1],description:p[2],image:`${SITE}/img/c-${s}.webp`,datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+(when(s,p[3])>p[3]?'T12:00:00+00:00':'T09:00:00+00:00'),inLanguage:'en',articleSection:p[6],wordCount:words(h.replace(/<!--[\s\S]*?-->/g,'')),isAccessibleForFree:true,author:{'@type':'Person',name:'Tanuj Sarva',url:SITE+'/About-page'},publisher:{'@id':SITE+'/#organization'},mainEntityOfPage:u},{'@type':'BreadcrumbList',itemListElement:[['Home',SITE+'/'],['Blog',SITE+'/Blog-Page'],[p[1],u]].map(([n,i],k)=>({'@type':'ListItem',position:k+1,name:n,item:i}))}]}})}
+ for(const[s,h]of Object.entries(ctx.posts)){const p=POSTS.find(x=>x[0]==s),u=`${SITE}/Blog-Page/${s}`;add('Blog-Page/'+s,{title:p[1]+' - Web Of Picasso',desc:p[2]},post(p,h),{og:'c-'+s,dates:[p[3],when(s,p[3])],extra:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting','@id':u+'#article',headline:p[1],description:p[2],image:{'@type':'ImageObject',url:`${SITE}/img/c-${s}.jpg`,width:1200,height:630},datePublished:p[3]+'T09:00:00+00:00',dateModified:when(s,p[3])+(when(s,p[3])>p[3]?'T12:00:00+00:00':'T09:00:00+00:00'),inLanguage:'en',articleSection:p[6],wordCount:words(h.replace(/<!--[\s\S]*?-->/g,'')),isAccessibleForFree:true,author:{'@type':'Person',name:'Tanuj Sarva',url:SITE+'/About-page'},publisher:{'@id':SITE+'/#organization'},mainEntityOfPage:u},{'@type':'BreadcrumbList',itemListElement:[['Home',SITE+'/'],['Blog',SITE+'/Blog-Page'],[p[1],u]].map(([n,i],k)=>({'@type':'ListItem',position:k+1,name:n,item:i}))}]}})}
  return P};
 
 export const INDEX=()=>[['','Home','Answer Engine Optimization services'],['perplexity-seo-aeo','Perplexity SEO and AEO','Service'],['chatgpt-seo-aeo','ChatGPT SEO and AEO','Service'],['aeo-shopify','AEO for Shopify','Service'],['aeo-wordpress','AEO for WordPress','Service'],['aeo-uk','AEO UK','Location'],['aeo-australia','AEO Australia','Location'],['aeo-agency-europe','AEO Europe','Location'],['cbd-aeo','AEO for CBD brands','Service'],['Pricing-page','Plans and pricing','Core, Pro and Elite'],['why-choose-us','Why choose us','Company'],['About-page','About and team','Company'],['Contact-Page','Contact','Phone, email, form'],['book-a-call','Book a free call','30 minutes'],['free-ai-visibility-report','Free AI visibility report','See who AI names in your market'],['ai-agents','For AI agents','Guide and prompts'],...POSTS.map(p=>['Blog-Page/'+p[0],p[1],p[6]])];

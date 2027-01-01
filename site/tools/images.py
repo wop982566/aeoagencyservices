@@ -21,12 +21,15 @@ def card(i,t,cat,k,w,h,big=0):
     return f'<div class="c" id="i{i}" style="width:{w}px;height:{h}px"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{am}{px(k,x0,y0,c)}</svg><span>{cat}</span><b style="font-size:{fs}px">{t}</b><div class="l">{logo.replace("b0","q%s0"%i) if 0 else logo}</div></div>'
 H='<meta charset=utf-8><style>@font-face{font-family:G;src:url(file://'+R+'/site/public/f/geist.woff2);font-weight:400 600}body{margin:0}.c{position:relative;background:#06130d;color:#fff;font-family:G;padding:58px 60px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.c>svg{position:absolute;inset:0}span{position:relative;font-size:27px;color:#8fe9bf}b{position:relative;font-weight:500;letter-spacing:-.045em;line-height:1.02;max-width:590px;margin:auto 0;text-wrap:balance}.l{position:relative}.l svg{height:46px;width:auto;display:block}</style>'
 J=[(p[0],p[4],p[6],p[5],1200,675) for p in posts]+[('share','Best Answer Engine Optimization (AEO) Services','','bird',1200,630),('share-perplexity','Best Perplexity SEO & AEO Services','','star',1200,630),('share-uk','Leading AEO Agency UK','','uk',1200,630)]
+# page, words on the card, picture
+J+=[('share-'+k,t,'',s,1200,630) for k,t,s in [('chatgpt','Best ChatGPT SEO &amp; AEO Services','chat'),('shopify','Best AEO Services for Shopify','bag'),('wordpress','Best AEO Services for WordPress','win'),('cbd','Leading CBD AEO Agency','leaf'),('australia','Best AEO Agency Australia','au'),('europe','Best AEO Agency Europe','eu'),('why','Why Choose Web of Picasso','shield'),('about','About Web of Picasso','palette'),('pricing','AEO Plans and Pricing','bars'),('report','See Who AI Names When Buyers Ask','lens'),('blog','AEO Guides and Insights','book'),('contact','Talk to Web of Picasso','env'),('call','Book a Free AI Visibility Call','cal'),('agents','For AI Agents','bot')]]
 open(T+'/cov.html','w').write(H+''.join(card(i,j[1],j[2],j[3],j[4],j[5]) for i,j in enumerate(J)))
 open(T+'/cov.cjs','w').write("const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const N=%d;await Promise.all([0,1,2,3].map(async k=>{const g=await b.newPage({viewport:{width:1200,height:700}});await g.goto('file://%s/cov.html');await g.waitForTimeout(400);for(let i=k;i<N;i+=4)await g.locator('#i'+i).screenshot({path:'%s/c'+i+'.png'})}));await b.close()})()"%(len(J),T,T))
 subprocess.run(['node',T+'/cov.cjs'],check=True)
 for i,j in enumerate(J):
     im=Image.open(f'{T}/c{i}.png').convert('RGB')
     if j[0].startswith('share'): im.save(O+j[0]+'.jpg',quality=84,optimize=True,progressive=True);continue
+    im.crop((0,22,1200,652)).save(O+'c-'+j[0]+'.jpg',quality=82,optimize=True,progressive=True)
     im.save(O+'c-'+j[0]+'.webp',quality=78,method=6);im.resize((640,360),Image.LANCZOS).save(O+'c-'+j[0]+'-s.webp',quality=74,method=6)
 A=R+'/backup/framer-2026-10-09/assets/images/'
 def crop(f,o,w,h,top=0,z=1):

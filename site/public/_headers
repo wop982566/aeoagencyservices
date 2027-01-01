@@ -2,9 +2,15 @@
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/img/site.webmanifest
+  Content-Type: application/manifest+json
 /app.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 /*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000

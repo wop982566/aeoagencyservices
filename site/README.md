@@ -10,7 +10,7 @@ Static site generator. No dependencies: needs Node 20+ only.
 - Copy rules: keep H1s, target keywords, URLs and internal links. Lead with the buyer's situation, then the outcome. Buttons say what the visitor gets. Every number or claim must come from the original pages or client quotes. No dashes, no year references except real dates.
 - `content/schema.json`: the JSON-LD from the old site, unchanged except the logo address
 - `src/`: styles, templates, `app.js` (live elements), `post.js` (article reading tools)
-- `tools/images.py`: blog covers and share images. `tools/check.py`: compares each page with the original
+- `tools/images.py`: blog covers (WebP for the page, JPEG for sharing) and one share card per page. `tools/icons.mjs`: favicon and phone icons, made from `public/img/mark.svg`. `tools/check.py`: compares each page with the original
 
 Google Tag Manager loads only on aeoagencyservices.com, after the page is ready.
 
