@@ -47,8 +47,13 @@ ok('another site cannot call it', (await post(env, {step: 'read', site: 'oakfold
 ok('no key gives a clear answer', (await post(E({}), {step: 'read', site: 'oakfold.com'})).error === 'not_set_up');
 ok('send without an email service says so', (await post(env, {step: 'send', token: r.token, proofs: [a.proof], email: 'dana@oakfold.com'}, deps)).sent === false);
 ok('send refuses a bad email', (await post(env, {step: 'send', token: r.token, email: 'nope'}, deps)).error === 'bad_email');
-let sent; await post(E({OPENAI_API_KEY: 'test', RESEND_API_KEY: 'x'}), {step: 'send', token: r.token, proofs: [a.proof], email: 'dana@oakfold.com'}, {...deps, fetch: async (u, o) => { sent = JSON.parse(o.body); return new Response('{}') }});
+let sent, team; await post(E({OPENAI_API_KEY: 'test', RESEND_API_KEY: 'x'}), {step: 'send', token: r.token, proofs: [a.proof], email: 'dana@oakfold.com'}, {...deps, fetch: async (u, o) => { const b = JSON.parse(o.body); if (/^New lead/.test(b.subject)) team = b; else sent = b; return new Response('{}') }});
 ok('send builds the email', sent?.to[0] === 'dana@oakfold.com' && /named in 1 of 1/.test(sent.subject) && /Kestrel/.test(sent.html));
+ok('sends from the right address', sent?.from === 'Web of Picasso <info@webofpicasso.net>' && sent.reply_to === 'info@webofpicasso.net', sent?.from);
+const lost = {i: 0, q: 'Which stock tool is best?', named: false, companies: [{name: 'Kestrel'}, {name: 'Tidemark'}]}, T = {site: 'oakfold.com', brand: 'Oakfold', sells: 's', engine: 'ChatGPT', prompts: [], checks: []};
+ok('closing names the missed question, the rivals and Tanuj', /Which stock tool is best\?&quot; will probably hear about Kestrel and Tidemark/.test(mail(T, [lost])) && /Pick a time with Tanuj/.test(mail(T, [lost])), mail(T, [lost]).slice(-1500));
+ok('closing changes when they are always named', /came up every time/.test(mail(T, [{...lost, named: true}])) && !/will probably hear/.test(mail(T, [{...lost, named: true}])));
+ok('team gets the lead', team?.to[0] === 'info@webofpicasso.net' && team.reply_to === 'dana@oakfold.com' && /named in 1 of 1/.test(team.subject) && /Kestrel/.test(team.html), JSON.stringify(team));
 ok('email escapes page text', !/<img/.test(mail({site: 'x.com', brand: '<img src=x>', sells: 's', engine: 'e', prompts: [], checks: []}, [])));
 
 // Claude side, against a local stand-in for the API

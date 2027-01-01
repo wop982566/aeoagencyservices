@@ -7,7 +7,7 @@ import {createHmac, createHash, timingSafeEqual} from 'node:crypto';
 import {lookup as dnsLookup} from 'node:dns/promises';
 import {ai} from './ai.mjs';
 
-const SITE = 'https://aeoagencyservices.com';
+const SITE = 'https://aeoagencyservices.com', FROM = 'Web of Picasso <info@webofpicasso.net>';
 const UA = `Mozilla/5.0 (compatible; WebOfPicassoReport/1.0; +${SITE}/free-ai-visibility-report)`;
 const BOTS = [['OAI-SearchBot', 'ChatGPT search'], ['GPTBot', 'OpenAI'], ['PerplexityBot', 'Perplexity'], ['ClaudeBot', 'Claude'], ['Google-Extended', 'Gemini']];
 const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json', 'cache-control': 'no-store'}});
@@ -70,12 +70,12 @@ function study(home, robots, llms) {
   const types = [...new Set([...h.matchAll(/"@type"\s*:\s*(?:"([^"]+)"|\[\s*"([^"]+)")/g)].map(m => m[1] || m[2]))];
   const out = BOTS.filter(([b]) => blocked(robots, b)).map(b => b[1]), words = text.split(' ').length, asks = h2.filter(x => /\?$/.test(x)).length;
   const checks = [
-    [!out.length, 'AI assistants are allowed in', out.length ? `Your robots.txt blocks ${out.join(', ')}. They can't cite a page they can't open.` : 'Your robots.txt lets ChatGPT, Perplexity, Claude and Gemini read your pages.'],
-    [words > 120, 'Text is there without JavaScript', words > 120 ? `About ${words.toLocaleString('en-US')} words are readable straight from your homepage code.` : 'Almost no text shows up until scripts run, and most AI crawlers don\'t run them.'],
-    [types.length > 0, 'Structured data is present', types.length ? `Found: ${types.slice(0, 5).join(', ')}.` : 'No schema markup on your homepage, so assistants have to guess who you are and what you sell.'],
+    [!out.length, 'Access for AI assistants', out.length ? `Your robots.txt blocks ${out.join(', ')}. They can't cite a page they can't open.` : 'Your robots.txt lets ChatGPT, Perplexity, Claude and Gemini read your pages.'],
+    [words > 120, 'Text without JavaScript', words > 120 ? `About ${words.toLocaleString('en-US')} words are readable straight from your homepage code.` : 'Almost no text shows up until scripts run, and most AI crawlers don\'t run them.'],
+    [types.length > 0, 'Structured data', types.length ? `Found: ${types.slice(0, 5).join(', ')}.` : 'No schema markup on your homepage, so assistants have to guess who you are and what you sell.'],
     [h1.length === 1, 'One clear main heading', h1.length === 1 ? `"${h1[0].slice(0, 90)}"` : h1.length ? `Your homepage has ${h1.length} main headings. One is easier to understand.` : 'Your homepage has no main heading.'],
     [desc.length > 49, 'A usable description', desc.length > 49 ? 'Your meta description says enough to be useful.' : 'Your meta description is missing or very short.'],
-    [asks > 1, 'Questions answered on the page', asks > 1 ? `${asks} of your headings are questions, the way buyers ask them.` : 'Hardly any headings are written as the questions buyers ask.'],
+    [asks > 1, 'Questions buyers ask', asks > 1 ? `${asks} of your headings are questions, the way buyers ask them.` : 'Hardly any headings are written as the questions buyers ask.'],
     [llms, 'A guide for AI agents', llms ? 'You have an llms.txt file.' : 'No llms.txt file yet. It is optional, and quick to add.']
   ].map(([ok, t, d]) => ({ok, t, d}));
   return {title, desc, h1, h2, text, checks};
@@ -137,15 +137,32 @@ async function ask(b, env, d) {
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// the last words of the email: about one real answer from this report, and one person to talk to
+const list = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
+function closing(t, A, P) {
+  const miss = A.find(a => !a.named && a.companies.length) || A.find(a => !a.named), names = miss ? list(miss.companies.slice(0, 3).map(c => c.name)) : '';
+  const words = miss ? [
+    `The next person to ask "${miss.q}" will probably hear ${names ? 'about ' + names : 'about someone else'}.`,
+    `It doesn't have to stay that way. Tanuj Sarva started Web of Picasso to get companies like ${t.brand} into answers like this one, and would be glad to go through yours with you.`,
+    `On the call, Tanuj will ask AI that question again while you watch, explain why ${names || 'those companies'} ${miss.companies.length === 1 ? 'comes' : 'come'} up, and tell you the first three things to change. It takes 30 minutes, it's free, and you keep the plan whether we work together or not.`
+  ] : A.length ? [
+    `${t.brand} came up every time we asked. That's rare, and it can slip quickly when a competitor starts working on it.`,
+    `Tanuj Sarva, who started Web of Picasso, can show you what is holding you up there and which of the 10 questions above are still open. It takes 30 minutes and it's free.`
+  ] : [
+    `Any one of those 10 questions could be someone with a budget, asking today.`,
+    `Tanuj Sarva, who started Web of Picasso, can ask them with you and show you who AI names. It takes 30 minutes, it's free, and you keep the notes.`
+  ];
+  return `<div style="margin:34px -28px 0;padding:28px;background:#06130d"><h2 style="margin:0 0 14px;font-size:24px;line-height:1.2;color:#fff;font-weight:600">${miss ? 'Want your name in that answer?' : 'Want to go through it together?'}</h2>${words.map(w => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#d5e2db">${esc(w)}</p>`).join('')}<p style="margin:22px 0 14px"><a href="${SITE}/book-a-call?site=${encodeURIComponent(t.site)}" style="display:inline-block;background:#14b871;color:#04140c;text-decoration:none;font-size:17px;font-weight:600;padding:15px 22px;border-radius:4px">Pick a time with Tanuj</a></p><p style="margin:0;font-size:15px;line-height:1.5;color:#a9bbb1">Not ready for a call? Reply to this email with your question. A person reads it.</p></div>`;
+}
 export function mail(t, A) {
   const got = A.filter(a => a.named).length, P = 'margin:0 0 14px;font-size:16px;line-height:1.55;color:#22332b', H = 'margin:30px 0 12px;font-size:20px;line-height:1.25;color:#07140e;font-weight:600';
-  return `<!doctype html><html><body style="margin:0;background:#eef4f0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 14px"><table role="presentation" width="100%" style="max-width:620px;background:#fff;border-radius:6px" cellpadding="0" cellspacing="0"><tr><td style="padding:30px 28px">
+  return `<!doctype html><html><body style="margin:0;background:#eef4f0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><div style="display:none;max-height:0;overflow:hidden">${A.length ? `Who AI recommends when your buyers ask, and 10 questions worth winning.` : `10 questions worth winning, and what to fix on your homepage.`}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 14px"><table role="presentation" width="100%" style="max-width:620px;background:#fff;border-radius:6px" cellpadding="0" cellspacing="0"><tr><td style="padding:30px 28px">
 <p style="margin:0 0 6px;font-size:14px;color:#55665d">AI visibility report for ${esc(t.site)}</p><h1 style="margin:0 0 14px;font-size:28px;line-height:1.15;color:#07140e;font-weight:600">${A.length ? `${esc(t.brand)} was named in ${got} of ${A.length} AI answers` : `10 questions your buyers ask AI`}</h1>
 <p style="${P}">We read your homepage, worked out that you sell ${esc(t.sells)}, and put ${A.length} of your buyers' questions to ${esc(t.engine)} with live web search.</p>
 ${A.length ? `<h2 style="${H}">Who it named</h2>` + A.map(a => `<div style="border-top:1px solid #d9e5de;padding:12px 0"><p style="margin:0 0 6px;font-size:16px;color:#07140e;font-weight:600">${esc(a.q)}</p><p style="margin:0;font-size:15px;line-height:1.5;color:#3d5046">${a.named ? `<b style="color:#0b7a4b">You were named${a.place ? `, number ${a.place}` : ''}.</b> ` : '<b>You were not named.</b> '}${a.companies.length ? 'It recommended ' + a.companies.map(c => esc(c.name)).join(', ') + '.' : ''}</p></div>`).join('') : ''}
 <h2 style="${H}">The 10 questions worth winning</h2><ol style="margin:0;padding-left:20px">${t.prompts.map(p => `<li style="margin:0 0 10px;font-size:16px;line-height:1.45;color:#22332b">${esc(p.q)}<br><span style="font-size:14px;color:#55665d">${esc(p.stage)}. ${esc(p.why)}.</span></li>`).join('')}</ol>
 <h2 style="${H}">What we saw on your homepage</h2>${t.checks.map(c => `<p style="${P}"><b style="color:${c.ok ? '#0b7a4b' : '#a4471b'}">${c.ok ? 'Good' : 'Fix'}:</b> ${esc(c.t)}. ${esc(c.d)}</p>`).join('')}
-<p style="margin:26px 0 8px"><a href="${SITE}/book-a-call?site=${encodeURIComponent(t.site)}" style="display:inline-block;background:#14b871;color:#04140c;text-decoration:none;font-size:16px;font-weight:600;padding:14px 20px;border-radius:4px">Go through it with us, free</a></p>
+${closing(t, A, P)}
 <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#55665d">AI answers change from day to day and person to person, so treat this as a snapshot. You got this email because someone asked for this report at ${SITE.slice(8)}. Web of Picasso, 1600 Capitol Avenue, Cheyenne, WY 82001, USA.</p></td></tr></table></td></tr></table></body></html>`;
 }
 async function send(b, env, d) {
@@ -154,7 +171,12 @@ async function send(b, env, d) {
   const A = (Array.isArray(b.proofs) ? b.proofs.slice(0, 6) : []).map(p => open(env, p)).filter(p => p.k === 'a' && p.site === t.site).sort((x, y) => x.i - y.i);
   if (!env('RESEND_API_KEY')) return {sent: false};
   const r = await d.fetch('https://api.resend.com/emails', {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json', authorization: `Bearer ${env('RESEND_API_KEY')}`},
-    body: JSON.stringify({from: env('REPORT_FROM') || 'Web of Picasso <report@aeoagencyservices.com>', to: [email], reply_to: env('REPORT_REPLY_TO') || 'info@webofpicasso.net', subject: A.length ? `${t.brand} was named in ${A.filter(a => a.named).length} of ${A.length} AI answers` : `The questions ${t.brand}'s buyers ask AI`, html: mail(t, A)})});
+    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [email], reply_to: env('REPORT_REPLY_TO') || 'info@webofpicasso.net', subject: A.length ? `${t.brand} was named in ${A.filter(a => a.named).length} of ${A.length} AI answers` : `The questions ${t.brand}'s buyers ask AI`, html: mail(t, A)})});
+  // tell the team, with the result, and make "reply" go to the lead
+  const got = A.filter(a => a.named).length, line = (k, v) => `<p style="margin:0 0 8px;font:16px/1.5 Arial,sans-serif"><b>${k}:</b> ${esc(v)}</p>`;
+  const team = d.fetch('https://api.resend.com/emails', {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json', authorization: `Bearer ${env('RESEND_API_KEY')}`},
+    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [env('REPORT_TO') || 'info@webofpicasso.net'], reply_to: email, subject: `New lead: ${t.site}${A.length ? `, named in ${got} of ${A.length} AI answers` : ''}`, html: line('Email', email) + line('Website', t.site) + line('Sells', t.sells) + line('Buyers', t.buyer) + A.map(a => line(a.q, (a.named ? 'Named. ' : 'Not named. ') + (a.companies.length ? 'AI recommended ' + a.companies.map(c => c.name).join(', ') : ''))).join('')})});
+  await team.catch(() => {});
   return {sent: r.ok};
 }
 

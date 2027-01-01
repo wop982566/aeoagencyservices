@@ -1,5 +1,5 @@
 // The plans. Cards, the comparison table, facts.json and llms.txt are all built from this file, so change prices here only.
-export const TERMS = 'Every plan is billed monthly with a three-month minimum and no setup fee. Nothing goes live until you approve it, and everything we publish on your site stays yours.';
+export const TERMS = 'Every plan is billed monthly with no setup fee. Nothing goes live until you approve it, and everything we publish on your site stays yours.';
 export const PLANS = [
   {n: 'Core', price: 1999, who: 'You want to prove AEO works on two AI platforms first.', sum: 'Your site made clear and quotable, with every AI answer tested and saved.', li: [
     '**7** pages optimized with schema, titles and internal links', '**2** new pages or articles published each month', '**10** buyer questions tested every month', 'Any **2** AI platforms: ChatGPT, Claude, Perplexity, Gemini or Grok',

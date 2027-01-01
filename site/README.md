@@ -27,7 +27,7 @@ Change them in `content/plans.mjs` only. The cards, the comparison table, `facts
   - `OPENAI_API_KEY`, optional `OPENAI_MODEL`. Or `ANTHROPIC_API_KEY`, optional `CLAUDE_MODEL`.
   - `REPORT_SECRET`: any long random text. Signs the requests so nobody can run their own prompts on our account.
   - `REPORT_CHECKS`: how many questions are put to the AI live (default 4, at most 6).
-  - `RESEND_API_KEY`, `REPORT_FROM`, `REPORT_REPLY_TO`: to email the report. Without them it opens on the page and no email is promised.
+  - `RESEND_API_KEY`: emails the report from `info@webofpicasso.net` and sends the team a "New lead" note (reply goes to the lead). Optional overrides: `REPORT_FROM`, `REPORT_REPLY_TO`, `REPORT_TO`. Without the key the report opens on the page and no email is promised.
 - Set a monthly spending limit with the AI provider as well.
 - Emails people leave go to the same form inbox as the contact page.
 - Without a server, the page offers to run the report by hand instead.
@@ -36,3 +36,13 @@ Change them in `content/plans.mjs` only. The cards, the comparison table, `facts
 ## Lead capture
 
 One exit offer, shown at most once in 14 days, never in the first 12 seconds, never on the report, contact or legal pages (`src/app.js`, copy in `OFFER` in `content/pages.mjs`). Events for Google Tag Manager: `report_click`, `report_start`, `report_ready`, `report_email`, `book_click`, `exit_offer_view`.
+
+## Booking
+
+Visitors book on `/book-a-call` without leaving the site (`src/book.js`, `src/book.css`). Open times and bookings use the public Cal.com API for event type 2566004, so Cal.com still sends the invites and holds the calendar. If you rename the questions in Cal.com, change the matching names in `book.js` (`Company---Website`, `Monthly-Marketing-Budget`) and the budget values in `src/templates.mjs`. Links can preset things: `?plan=Pro`, `?site=example.com`, `?date=2027-02-01`.
+
+## Dates and freshness
+
+Run `node build.mjs --stamp` before you commit a content change. It compares every page with its last fingerprint (`content/updates.json`) and moves the date only for pages with a real change: at least three lines and 3% of the page. Typos never move a date. One date then feeds everything: the line readers see, `dateModified` in the schema, `article:modified_time`, `lastmod` in the sitemap, `feed.xml`, `llms.txt`, the Markdown copies and the `Last-Modified` header. First publication dates in `content/posts.mjs` never change. When an update is about something else, edit the "New in this update" line (`ctxNote` in `src/templates.mjs`).
+
+After each live deploy, `functions/on-deploy.mjs` tells Bing and the other IndexNow search engines which pages changed. Google reads the sitemap.

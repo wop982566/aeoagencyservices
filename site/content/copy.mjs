@@ -1,12 +1,12 @@
 // Site copy. [text](path) makes a link. Testimonials and legal text are verbatim; everything else is rewritten.
-const CAL='https://cal.com/webofpicasso/free-aeo-consultation';
+const CAL='/book-a-call';
 export {CAL};
 export const QUOTES=[
  ['chris','Chris Johnson','Ecommerce Business Owner','Web of Picasso is the only AEO agency that actually delivers results. In 6 months, our brand went from zero AI mentions to being cited in 70% of relevant ChatGPT responses. Our lead quality improved dramatically.'],
  ['robert','Robert Smith','VP of Growth at FinTech Business',"Their AEO strategy completely transformed our digital presence. We're now the go-to source that Perplexity and Google AI cite for our industry. ROI was 400% in the first year."],
  ['david','David Chen','Founder of MedTech Startup',"Working with Web of Picasso's AEO consultants was game-changing. They don't just optimize for AI - they help you own entire categories of AI search queries through advanced semantic optimization."]];
 const STATS=[['150+',150,'Brands optimized for AI'],['1,000+',1000,'Citations generated'],['$3M+',3,'Client transactions driven']];
-export const REASSURE='30 minutes on Google Meet. Free, and the roadmap is yours to keep.';
+export const REASSURE='30 minutes, free, and the roadmap is yours to keep.';
 // Demo scenarios in the live cards use made-up companies.
 const ASK={
  home:[{e:0,q:'Best inventory software for a small warehouse?',a:'For a small team, *Oakfold* is the strongest fit. It syncs stock in real time, starts at a flat monthly price, and reviewers say setup takes an afternoon.',s:['Oakfold pricing page','Review site','Forum thread']},
@@ -139,8 +139,8 @@ export const PRICING={title:'Answer Engine Optimization Agency | AEO Services US
  q:{h:'What our customers say about us',p:'One reports 400% ROI in the first year. Another went from zero AI mentions to 70% of relevant ChatGPT answers.'},
  faq:{h:"Got questions? We've got answers!",p:'What people ask before they pick a plan.',q:[
   ['Which plan is right for my business?','Core is for proving that AEO works, on two AI platforms. We recommend Pro if your buyers compare you with competitors before they call, because it adds the work on other websites that AI reads. Elite covers all five platforms and tracks how often AI names your rivals.'],
-  ['How quickly will I see results from AEO services?','Most businesses see their first AI citations 30 to 60 days in. By day 120, clients typically have 3x more qualified leads from AI search traffic. That is also why there is a three-month minimum: the work needs time to show up in the answers.'],
-  ['Can I upgrade or downgrade my plan later?','Yes, both. Move up whenever you need more pages, questions or platforms. If your needs shrink, we will help you move down once the three-month minimum is over.'],
+  ['How quickly will I see results from AEO services?','Most businesses see their first AI citations 30 to 60 days in. By day 120, clients typically have 3x more qualified leads from AI search traffic.'],
+  ['Can I upgrade or downgrade my plan later?','Yes, both. Move up whenever you need more pages, questions or platforms. If your needs shrink, we will help you move down.'],
   ["What's included in the weekly performance reports?",'What we did, which buyer questions we tested, what each AI platform answered, and what comes next. You can also see tasks, results and every saved answer live in your client portal.'],
   ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer questions or 30 optimized pages, book a call and we will price it for you.']]},
  c:{h:'Not sure which plan fits?',p:"On a free call, we look at what AI says about you today and tell you which plan makes sense, even if it's the smallest one."}};

@@ -2,6 +2,10 @@
 // The companies in examples (Oakfold, Kestrel, Tidemark, Plainworks) are made up.
 
 /* ---------- homepage: what usually gets left out ---------- */
+// short versions for pages where people decide; `rows` picks lines from the full list below
+export const VS_SHORT = {
+  price: {tag: 'What the price covers', h: 'Included with us, often missing elsewhere', p: 'Five things worth asking about before you compare monthly fees.', rows: [0, 2, 3, 6, 7]},
+  book: {tag: 'While you are choosing', h: 'What to ask whoever you call', p: 'Put these to us on the call, and to anyone else you are talking to.', rows: [0, 1, 3, 5, 8]}};
 export const VS = {
   tag: 'Before you choose anyone', h: 'What most AEO offers leave out', p: 'Software tells you there is a problem. SEO agencies with AEO added on fix part of it. Run down the list and see what is missing.',
   cols: ['AI tracking software', 'SEO agency with AEO added', 'Web of Picasso'],
@@ -205,7 +209,7 @@ export const ABOUTX = {
   name: {h: 'Why Picasso?', p: 'He spent years learning to draw a thing exactly as it looks. Then he worked out how to show what it is, from every side at once. That is close to what an AI assistant needs from your brand: the whole picture, in a few clear strokes.'},
   ttt: {tag: 'How we work', h: 'Triple T', p: 'Three rules we have kept since the start. Tap one to see what it means on an ordinary week.', t: [['Transparency', 'You see what we see.', ['Prices on the website', 'A report every week, good news or not', 'We tell you when AI can\'t be promised']], ['Teamwork', 'You always know who to call.', ['One AEO manager for your account', 'Writers who talk to your experts', 'Work planned with your developer, not around them']], ['Transformation', 'Something has to change, or why pay?', ['Pages rewritten, not just audited', 'Schema live on your site, not in a slide', 'Results counted in leads']]]},
   where: {h: 'Where to find us', rows: [['Office', '1600 Capitol Avenue, Cheyenne, WY 82001, USA'], ['Hours', 'Monday to Friday, 9:00 AM to 5:00 PM'], ['Clients', 'North America, Europe, Asia, Australia'], ['Email', '[info@webofpicasso.net](mailto:info@webofpicasso.net)']]}};
-export const PRICEX = {tag: 'What you are paying for', h3: 'Your first three months', v: [['Week 1', 'We ask your buyers\' questions, save every answer, and fix your brand facts'], ['Month 1', 'First pages optimized and first new pages live, once you approve them'], ['Every week', 'A report, and live progress in your client portal'], ['Every month', 'The same questions again, so you can see what moved'], ['Month 3', 'The minimum is over. Stay, change plan or stop']]};
+export const PRICEX = {tag: 'What you are paying for', h3: 'Your first three months', v: [['Week 1', 'We ask your buyers\' questions, save every answer, and fix your brand facts'], ['Month 1', 'First pages optimized and first new pages live, once you approve them'], ['Every week', 'A report, and live progress in your client portal'], ['Every month', 'The same questions again, so you can see what moved'], ['Month 3', 'We look at what moved together and decide what comes next']]};
 
 /* ---------- the free report ---------- */
 export const REPORT = {

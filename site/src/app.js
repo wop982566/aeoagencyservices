@@ -47,17 +47,18 @@ class Px{
   if(this.sg&&!st)for(const q of this.sg){if(t<q.d)continue;q.x-=q.v*dt;const ex=this.ox+this.s.w*c*.55;if(q.x<ex){if(q.y>this.oy&&q.y<this.oy+this.s.h*c)this.rip.push([q.x,q.y,t]);Object.assign(q,this.spawn(.3+Math.random()*2.4))}
    for(let i=0;i<7;i++){const gx=Math.round((q.x+i*10.5)/10.5)*10.5+4;if(gx<W)B[Math.max(0,6-i)].push(gx,q.y,7-i*.6)}}
   this.rip=this.rip.filter(q=>t-q[2]<1.3);
-  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*1.9),hinge=this.s.w*.53;
+  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*5.2),hinge=this.s.w*.53;
   for(const p of this.p){let l=p.tl,hx=p.hx,hy=p.hy;
    if(st){p.x=hx;p.y=hy;p.a=p.on}else if(t>p.s||p.a>0){
-    /* soft spring (barely overshoots), a slow breath in the wings, and room made for the cursor */
-    if(p.w){const u=(hinge-p.gx)/hinge;hy+=fl*u*u*c*.8}if(bd)hy+=Math.sin(t*1.3)*c*.12;
+    /* soft spring (barely overshoots) and room made for the cursor */
     const dx=p.x-m.x,dy=p.y-m.y,d2=dx*dx+dy*dy;let fx=0,fy=0;if(d2<9025){const d=Math.sqrt(d2)||1,k=(95-d)/95*2900;fx=dx/d*k;fy=dy/d*k}
     if(p.on){if(t>p.s){p.vx+=((hx-p.x)*81-p.vx*13.5+fx)*dt;p.vy+=((hy-p.y)*81-p.vy*13.5+fy)*dt;p.a+=(1-p.a)*Math.min(1,dt*5)}}else p.a-=p.a*Math.min(1,dt*3);
     p.x+=p.vx*dt;p.y+=p.vy*dt;
     const g=p.gx+p.gy*.6-sw;let ad=d2<5600?1:0;if(g<0&&g>-7)ad=Math.max(ad,bd?1+(g>-3):+(g>-4));
     for(const q of this.rip){const d=Math.hypot(p.x-q[0],p.y-q[1])-(t-q[2])*330;if(d<0&&d>-34)ad=Math.max(ad,bd?2:1)}l=bd?l+ad:Math.min(Math.max(l,6),l+ad)}
-   if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+(c-z)/2,p.y+(c-z)/2,z)}
+   /* wing beat and a light bob, added when drawing so the beat keeps its full reach */
+   let wx=0,wy=0;if(!st&&bd){if(p.w){const u=(hinge-p.gx)/hinge;wy=fl*u*u*c*4.6-u*c*.9;wx=Math.abs(fl)*u*c*.9}wy+=Math.sin(t*2.6)*c*.35}
+   if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+wx+(c-z)/2,p.y+wy+(c-z)/2,z)}
   for(let i=0;i<8;i++){const b=B[i];if(!b.length)continue;x.fillStyle=pal[i];x.beginPath();for(let j=0;j<b.length;j+=3)x.rect(b[j],b[j+1],b[j+2],b[j+2]);x.fill()}
   const C=this.s.c;if(C&&this.did&&t>3)C.forEach((q,i)=>{const X=this.ox+q[0]*c,Y=this.oy+q[1]*c,k=(t*.7+i*.37)%1;x.strokeStyle=`rgba(201,247,225,${1-k})`;x.lineWidth=2;const R=c*(.8+k*3.4);x.strokeRect(X-R/2,Y-R/2,R,R);x.fillStyle='#fff';x.fillRect(X-c*.5,Y-c*.5,c,c)})}
 }
@@ -92,12 +93,6 @@ function start(){
 }
 /* ---------- small helpers that should work straight away ---------- */
 const bs=$('#find');if(bs)bs.addEventListener('input',()=>{const q=bs.value.trim().toLowerCase();let n=0;$$('.pc').forEach(c=>{const v=c.textContent.toLowerCase().includes(q);c.hidden=!v;c.style.display=v?'':'none';n+=v});$('#found').textContent=q?n+(n==1?' article':' articles'):''});
-/* carry the visitor's website through to the booking page */
-const site=new URLSearchParams(location.search).get('site')||'';const cal=$('#cal');
-if(cal){const base=cal.dataset.url,G=$('.cg7',cal),T=$('.mo b',cal),[pv,nx]=$$('.mo button',cal),now=new Date;let y=now.getFullYear(),m=now.getMonth();const z=n=>String(n).padStart(2,'0');
- const dr=()=>{T.textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});$$('a,i',G).forEach(e=>e.remove());const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(let i=0;i<f;i++)G.append(D.createElement('i'));for(let d=1;d<=n;d++){const t=new Date(y,m,d),w=t.getDay(),ok=t>now&&w&&w<6,e=D.createElement(ok?'a':'i');e.textContent=d;if(ok){e.href=`${base}?month=${y}-${z(m+1)}&date=${y}-${z(m+1)}-${z(d)}${site?'&notes='+encodeURIComponent('Website: '+site):''}`;e.setAttribute('aria-label',t.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', see times')}G.append(e)}pv.disabled=y==now.getFullYear()&&m==now.getMonth();nx.disabled=(y-now.getFullYear())*12+m-now.getMonth()>=2};
- try{$('#tz').textContent='Times show in your time zone, '+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ').split('/').pop()+'.'}catch(e){}pv.onclick=()=>{m--;if(m<0){m=11;y--}dr()};nx.onclick=()=>{m++;if(m>11){m=0;y++}dr()};if(new Date(y,m+1,0).getDate()-now.getDate()<4){m++;if(m>11){m=0;y++}}dr();if(site){const e=$('#site');e.textContent=`We'll look at ${site} together on the call.`;e.hidden=false}}
-
 /* "ask it yourself": the links carry the visitor's own category as they type */
 const pf=$('.pf');if(pf){const i=$('input',pf),u=()=>{const q=pf.dataset.q.replace('{x}',i.value.trim()||i.placeholder);$('q',pf).textContent=q;$$('.aks a',pf).forEach(a=>a.href=a.dataset.u+encodeURIComponent(q))};i.addEventListener('input',u);i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('.aks a',pf).click()}});u()}
 /* review copy only: its viewer may block other websites, so say so instead of doing nothing */
@@ -134,7 +129,7 @@ const ai=$('.ai');if(ai){D.addEventListener('click',e=>{if(ai.open&&!ai.contains
 const mc=D.modelContext||navigator.modelContext;if(mc&&mc.registerTool){const b=$('script[src$="app.js"]').getAttribute('src').replace('app.js',''),J=f=>fetch(b+f).then(r=>r.json()),T=x=>({content:[{type:'text',text:typeof x=='string'?x:JSON.stringify(x)}]}),R={readOnlyHint:true};
  [{name:'search_site',description:'Search the pages and articles on this site. Returns titles and addresses.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Words to look for, for example pricing or schema'}},required:['query']},annotations:R,execute:async({query})=>{const w=String(query).toLowerCase().split(/\s+/);return T((await J('search.json')).filter(x=>w.every(k=>(x[1]+' '+x[2]).toLowerCase().includes(k))).slice(0,10).map(x=>({title:x[1],section:x[2],url:new URL(x[0][0]=='/'?x[0]:b+x[0],location).href})))}},
   {name:'get_facts',description:'Get Web of Picasso services, plans, prices, timelines and contact details.',inputSchema:{type:'object',properties:{}},annotations:R,execute:async()=>T(await J('facts.json'))},
-  {name:'get_booking_link',description:'Get a link to book a free 30-minute call, opened on a date. The person picks the time and confirms.',inputSchema:{type:'object',properties:{website:{type:'string',description:"The company's website"},date:{type:'string',description:'Preferred day as YYYY-MM-DD'}}},annotations:R,execute:async({website,date})=>{const u=new URL('https://cal.com/webofpicasso/free-aeo-consultation');if(/^\d{4}-\d\d-\d\d$/.test(date||'')){u.searchParams.set('month',date.slice(0,7));u.searchParams.set('date',date)}if(website)u.searchParams.set('notes','Website: '+website);return T(u.href)}}
+  {name:'get_booking_link',description:'Get a link to book a free 30-minute call, opened on a date. The person picks the time and confirms.',inputSchema:{type:'object',properties:{website:{type:'string',description:"The company's website"},date:{type:'string',description:'Preferred day as YYYY-MM-DD'}}},annotations:R,execute:async({website,date})=>{const u=new URL('https://aeoagencyservices.com/book-a-call');if(/^\d{4}-\d\d-\d\d$/.test(date||''))u.searchParams.set('date',date);if(website)u.searchParams.set('site',website);return T(u.href)}}
  ].forEach(t=>{try{const p=mc.registerTool(t);p&&p.catch&&p.catch(()=>{})}catch(e){}})}
 /* next open call, read live from the public booking calendar once the card is close. If it can't be read, the plain text stays. */
 const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')){let d=0;const o=new IntersectionObserver(E=>{if(d||!E.some(e=>e.isIntersecting))return;d=1;o.disconnect();
