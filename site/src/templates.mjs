@@ -1,3 +1,4 @@
+import {header,MENU_SHAPES} from './menu.mjs';
 import fs from 'node:fs';
 import {CAL,HOW,SPOTS,QUOTES,REASSURE,PROMPTS,SERVICE,PLACE,WHY,ABOUT,PRICING,CONTACT,BOOK,NF} from '../content/copy.mjs';
 import {POSTS} from '../content/posts.mjs';
@@ -6,6 +7,7 @@ import {promptFor,ASKS,mdPath,FACTS} from './agents.mjs';
 import {sections,REPORT_URL} from './sections.mjs';
 const here=new URL('.',import.meta.url).pathname;
 const SH=JSON.parse(fs.readFileSync(here+'../content/shapes.json'));
+export const MENU=()=>Object.fromEntries(MENU_SHAPES.map(k=>[k,SH[k]]));
 const ENG=fs.readFileSync(here+'engines.svg','utf8');
 export const SCHEMA=JSON.parse(fs.readFileSync(here+'../content/schema.json'));
 // the site-wide schema also describes the homepage and two articles: keep their titles and dates in step with the real pages
@@ -139,10 +141,9 @@ const SHARE={'chatgpt-seo-aeo':'chatgpt','aeo-shopify':'shopify','aeo-wordpress'
 export function page({path,title,desc,body,robots='max-image-preview:large',og='share',extra,preview,css:cs=0,dates,updated}){
  if(og=='share'&&SHARE[path])og='share-'+SHARE[path];const card=`${SITE}/img/${og}.jpg`,cardAlt=esc(title.replace(/ - Web Of Picasso$/,'')+', on a dark green card with the Web of Picasso logo');
  const url=SITE+(path?'/'+path:'/');const shapes=[...new Set([...body.matchAll(/data-(?:px|build)="([^"]+)"/g)].flatMap(m=>m[1].split(',')).concat('word',/^(free-ai|Contact|Privacy|Terms|404|ai-agents)/.test(path)?[]:'lens'))];
- const nav=[['','Home'],['why-choose-us','Why Choose Us'],['Blog-Page','Blog'],['About-page','About']].map(([h,t])=>`<a href="/${h}"${h==path||(h=='Blog-Page'&&path.startsWith('Blog-Page'))?' aria-current="page"':''}>${t}</a>`).join('');
  const book=path=='book-a-call';
  const col=(t,L)=>`<div><b>${t}</b><ul>${L.map(([h,x])=>`<li><a href="/${h}">${x}</a></li>`).join('')}</ul></div>`;
- const css=fs.readFileSync(here+'style.css','utf8')+(cs?fs.readFileSync(here+(cs==2?'report.css':cs==3?'book.css':'pages.css'),'utf8'):'')+(cs==2?fs.readFileSync(here+'pages.css','utf8').match(/\.tl\{[\s\S]*?\n/)[0]:'');
+ const css=fs.readFileSync(here+'style.css','utf8')+fs.readFileSync(here+'menu.css','utf8')+(cs?fs.readFileSync(here+(cs==2?'report.css':cs==3?'book.css':'pages.css'),'utf8'):'')+(cs==2?fs.readFileSync(here+'pages.css','utf8').match(/\.tl\{[\s\S]*?\n/)[0]:'');
  // which version of the exit offer suits this page; none where it would get in the way
  const xk=/^(free-ai|Contact|Privacy|Terms|404|ai-agents)/.test(path)?'':path=='Pricing-page'?'price':book?'book':path.startsWith('Blog-Page/')?'blog':'x',xo=X.P.OFFER.exit[xk];
  const eng=1?`<svg style="position:absolute;width:0;height:0" aria-hidden="true">${ENG.replace(/<symbol id="(\w+)"[\s\S]*?<\/symbol>/g,(m,k)=>/^(oa|cl|px|gg)$/.test(k)||body.includes(`"#${k}"`)||(k=='cp'&&body.includes('data-live="ps"'))?m:'')}</svg>`:'';
@@ -177,7 +178,7 @@ addEventListener('load',()=>setTimeout(()=>{if(!/(^|\\.)aeoagencyservices\\.com$
 </head>
 <body${xo?` data-xh="${esc(xo[0])}" data-xp="${esc(xo[1])}"`:''}>
 <a class="skip" href="#main">Skip to content</a>${eng}
-<header class="hd"><div class="w"><a class="logo" href="/" aria-label="Web of Picasso, home"><img src="/img/logo.svg" alt="Web of Picasso" width="196" height="32"></a><nav aria-label="Main">${nav}</nav><button class="sb" type="button" aria-label="Search the site" aria-keyshortcuts="/">${ic('find','')}</button>${btn('Book a free call','/book-a-call','na')}<details class="mn"><summary aria-label="Menu">${ic('menu','')}</summary><div>${nav}${btn(BOOKT,'/book-a-call','g')}</div></details></div><i class="pr" aria-hidden="true"></i></header>
+${header({path,SH,ic,CAL,esc})}
 <main id="main">${body}</main>
 <footer class="ff"><div class="w"><div class="fc"><div><img src="/img/logo-light.svg" alt="Web of Picasso" width="220" height="36" loading="lazy"><p>We get brands named when people ask AI. Our <a href="/">Answer Engine Optimization (AEO) services</a> cover the content, schema and tracking behind it, so more of the right buyers find you.</p></div>${col('Company',[['','Home'],['why-choose-us','Why Choose Us'],['About-page','About Us']])}${col('Quick links',[['Blog-Page','Blog'],['Contact-Page','Contact'],['Privacy-policy','Privacy Policy'],['Terms-&amp;-conditions','Terms &amp; Conditions'],['Pricing-page','Pricing'],['free-ai-visibility-report','Free AI visibility report'],['ai-agents','For AI agents']])}${col('AI platforms',[['perplexity-seo-aeo','Perplexity AEO'],['chatgpt-seo-aeo','ChatGPT AEO']])}${col('CMS platforms',[['aeo-shopify','AEO for Shopify'],['aeo-wordpress','AEO for WordPress']])}${col('Locations',[['aeo-uk','AEO UK'],['aeo-australia','AEO Australia'],['aeo-agency-europe','AEO Europe']])}</div><div class="fw">${px('word',{fit:'fill',amb:0})}</div><p class="fa">AI agents: read <a href="/llms.txt">llms.txt</a>, <a href="/facts.json">facts.json</a> or <a href="/${mdPath(path)}">this page as Markdown</a>.</p><div class="fb"><span>&copy; ${new Date().getUTCFullYear()} <a href="https://www.webofpicasso.net/">Web Of Picasso</a>. All rights reserved.</span><span><a href="https://www.facebook.com/webofpicasso/">Facebook</a><a href="https://www.instagram.com/webofpicasso/">Instagram</a><button type="button" id="mo">Pause animations</button></span></div></div></footer>
 <details class="ai"><summary>${ic('spark','')}Ask your AI about us</summary><div><p><b>Hand this page to your assistant</b></p><p class="qt">${esc(promptFor(path))}</p><div class="aks">${ASKS(promptFor(path)).map(([i,n,u])=>`<a href="${esc(u)}" target="_blank" rel="nofollow noopener">${ei(i)}${n}</a>`).join('')}<button type="button" data-copy="${esc(promptFor(path))}">Copy prompt</button></div><p class="fine"><a href="/ai-agents">Our guide for AI agents</a></p></div></details>

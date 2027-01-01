@@ -11,5 +11,5 @@
 .bkd{display:grid;gap:16px;justify-items:start;animation:up .3s both}.bkd h3{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.05em;line-height:1.02;outline:0}.bkd .bkw{font-size:24px}.bkd p{max-width:520px}.bkd .row{margin-top:8px}.okm{width:74px;height:62px;background:linear-gradient(var(--g) 0 0) 0 31px/16px 16px,linear-gradient(var(--g) 0 0) 17px 46px/16px 16px,linear-gradient(var(--g) 0 0) 34px 31px/16px 16px,linear-gradient(var(--g) 0 0) 46px 15px/16px 16px,linear-gradient(var(--g) 0 0) 58px 0/16px 16px;background-repeat:no-repeat}
 @media(max-width:1100px){.bk{grid-template-columns:minmax(0,1fr)}.bks{border-radius:5px 5px 0 0}.bkm{min-height:0}}
 @media(max-width:700px){.cal1{grid-template-columns:minmax(0,1fr)}.bkm{padding:16px 12px 20px}.bkf .h2c{grid-template-columns:1fr}.tml{grid-template-columns:repeat(3,1fr);max-height:none;overflow:visible;padding:0}.tml button{font-size:16px;letter-spacing:-.01em}.bk .cg7{gap:3px}.chp span{padding:0 13px}}
-@media(max-width:340px){.bk .cg7 span{font-size:12px;letter-spacing:-.03em}.bkm{padding-inline:8px}.tml{grid-template-columns:1fr 1fr}}
+@media(max-width:340px){.bk .cg7 span{font-size:13px;letter-spacing:-.05em}.bkm{padding-inline:8px}.tml{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.bk .cg7 .w,.bkf,.bkd{animation:none}}

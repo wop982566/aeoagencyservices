@@ -21,6 +21,7 @@ class Px{
  }
  cells(n){const s=S[n],r=[];for(let i=0;i<s.d.length;i++){const q=s.d[i];if(q=='.')continue;const w=q>='a',l=w?q.charCodeAt(0)-97:+q;r.push([i%s.w,i/s.w|0,l,w])}return r}
  place(s){const W=this.W,H=this.H,o=this.o;let c,x,y;
+  if(o.fit=='box'){c=Math.min((W-56)/s.w,(H-128)/s.h);return[c,(W-s.w*c)/2,(H-84-s.h*c)/2+6]}
   if(o.fit=='pop'){c=(H-34)/s.h;return[c,(W-s.w*c)/2,17]}if(o.fit=='fill'){c=W/s.w;return[c,0,(H-s.h*c)/2]}
   if(o.fit=='mid'){if(innerWidth<=900){c=150/s.h;return[c,W*.07,26]}c=Math.min(Math.min(.24*innerWidth,310)*.86/s.w,H*.66/s.h);const f=this.c.parentElement.querySelector('form').offsetLeft;return[c,f-Math.min(.24*innerWidth,310)/2-s.w*c/2,(H-s.h*c)/2]}
   if(innerWidth<=900){const a=o.bot?300:H;c=Math.min(W*.8/s.w,(a-50)/s.h);x=(W-s.w*c)/2;y=H-a+(a-s.h*c)/2-6}
@@ -35,9 +36,11 @@ class Px{
    else if(p.hx!=null&&!first&&this.morph){p.s=now+Math.random()*.55}
    p.hx=hx;p.hy=hy;p.tl=q[2];p.w=q[3];p.gx=q[0];p.gy=q[1];p.on=1;p.r=p.r||Math.random()});
   for(let i=L.length;i<P.length;i++){P[i].on=0}this.morph=0}
- field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900;this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
+ /* turn into another picture, quickly */
+ to(n){if(n==this.names[this.k])return;this.names=[n];this.k=0;this.did=1;this.morph=1;this.aim();for(const p of this.p)if(p.s>this.t)p.s=this.t+(p.s-this.t)*.4;if(still.matches||off)this.draw(1)}
+ field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900;this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(this.o.fit=='box')d=y<H-92?.17:0;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
   this.sg=Array.from({length:n?4:10},()=>this.spawn(Math.random()*3))}
- spawn(d){const{H,W}=this,n=innerWidth<=900,y0=n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-20))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
+ spawn(d){const{H,W}=this,n=innerWidth<=900,y0=n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-(this.o.fit=='box'?110:20)))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
  run(){if(this.go||still.matches||off)return;this.go=1;let last=performance.now();const f=n=>{if(!this.v||D.hidden||off){this.go=0;return}const dt=Math.min((n-last)/1000,.05);last=n;this.t+=dt;
    if(this.names.length>1&&!this.did&&this.t>1.9){this.did=1;this.k=1;this.morph=1;this.aim()}
    this.draw(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -47,7 +50,7 @@ class Px{
   if(this.sg&&!st)for(const q of this.sg){if(t<q.d)continue;q.x-=q.v*dt;const ex=this.ox+this.s.w*c*.55;if(q.x<ex){if(q.y>this.oy&&q.y<this.oy+this.s.h*c)this.rip.push([q.x,q.y,t]);Object.assign(q,this.spawn(.3+Math.random()*2.4))}
    for(let i=0;i<7;i++){const gx=Math.round((q.x+i*10.5)/10.5)*10.5+4;if(gx<W)B[Math.max(0,6-i)].push(gx,q.y,7-i*.6)}}
   this.rip=this.rip.filter(q=>t-q[2]<1.3);
-  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*5.2),hinge=this.s.w*.53;
+  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*3.4),hinge=this.s.w*.53;
   for(const p of this.p){let l=p.tl,hx=p.hx,hy=p.hy;
    if(st){p.x=hx;p.y=hy;p.a=p.on}else if(t>p.s||p.a>0){
     /* soft spring (barely overshoots) and room made for the cursor */
@@ -57,7 +60,7 @@ class Px{
     const g=p.gx+p.gy*.6-sw;let ad=d2<5600?1:0;if(g<0&&g>-7)ad=Math.max(ad,bd?1+(g>-3):+(g>-4));
     for(const q of this.rip){const d=Math.hypot(p.x-q[0],p.y-q[1])-(t-q[2])*330;if(d<0&&d>-34)ad=Math.max(ad,bd?2:1)}l=bd?l+ad:Math.min(Math.max(l,6),l+ad)}
    /* wing beat and a light bob, added when drawing so the beat keeps its full reach */
-   let wx=0,wy=0;if(!st&&bd){if(p.w){const u=(hinge-p.gx)/hinge;wy=fl*u*u*c*4.6-u*c*.9;wx=Math.abs(fl)*u*c*.9}wy+=Math.sin(t*2.6)*c*.35}
+   let wx=0,wy=0;if(!st&&bd){if(p.w){const u=(hinge-p.gx)/hinge;wy=fl*u*u*c*4.6-u*c*.9;wx=Math.abs(fl)*u*c*.9}wy+=Math.sin(t*1.7)*c*.35}
    if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+wx+(c-z)/2,p.y+wy+(c-z)/2,z)}
   for(let i=0;i<8;i++){const b=B[i];if(!b.length)continue;x.fillStyle=pal[i];x.beginPath();for(let j=0;j<b.length;j+=3)x.rect(b[j],b[j+1],b[j+2],b[j+2]);x.fill()}
   const C=this.s.c;if(C&&this.did&&t>3)C.forEach((q,i)=>{const X=this.ox+q[0]*c,Y=this.oy+q[1]*c,k=(t*.7+i*.37)%1;x.strokeStyle=`rgba(201,247,225,${1-k})`;x.lineWidth=2;const R=c*(.8+k*3.4);x.strokeRect(X-R/2,Y-R/2,R,R);x.fillStyle='#fff';x.fillRect(X-c*.5,Y-c*.5,c,c)})}
@@ -103,7 +106,7 @@ const wire=f=>{const i=$('[name=site]',f);if(!i)return;if(!i.value)i.value=known
 $$('form').forEach(wire);
 /* one polite offer when someone is about to leave: once in 14 days, never early, never over another window or a half-written message */
 const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();try{ok=Date.now()-(+localStorage.xo||0)>12096e5&&!JSON.parse(localStorage.wopr||'{}').email}catch(e){ok=1}
- const show=()=>{if(!ok||Date.now()-t0<12000||$('dialog[open]')||/INPUT|TEXTAREA/.test(D.activeElement.tagName)&&D.activeElement.value)return;ok=0;try{localStorage.xo=Date.now()}catch(e){}
+ const show=()=>{if(!ok||Date.now()-t0<12000||$('dialog[open],.op,.sh')||/INPUT|TEXTAREA/.test(D.activeElement.tagName)&&D.activeElement.value)return;ok=0;try{localStorage.xo=Date.now()}catch(e){}
   const d=D.createElement('dialog'),pre=$('.ai .fine a').getAttribute('href').replace(/ai-agents(\.html)?$/,'free-ai-visibility-report$1');d.className='xo';d.setAttribute('aria-labelledby','xh');
   d.innerHTML=`<canvas data-px="lens" data-fit="pop" data-amb="0" aria-hidden="true"></canvas><div><p id="xh"></p><p></p><form class="inl go" data-from="exit" action="${pre}"><label for="xs">Your website</label><input id="xs" name="site" type="text" inputmode="url" autocomplete="url" required placeholder="yourcompany.com"><button class="b g">Find my buyer prompts</button></form><button type="button" class="xn">No thanks</button></div><button type="button" class="xx" aria-label="Close">&times;</button>`;
   const P=$$('p',d);P[0].textContent=B.dataset.xh;P[1].textContent=B.dataset.xp;D.body.append(d);wire($('form',d));$$('.xn,.xx',d).forEach(b=>b.onclick=()=>d.close());d.addEventListener('click',e=>{if(e.target==d)d.close()});d.addEventListener('close',()=>d.remove());if(innerWidth>760){d.showModal();new Px($('canvas',d))}else{d.show();D.activeElement.blur()}track('exit_offer_view')};
@@ -115,6 +118,22 @@ const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{cons
 $$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
 /* blog cover glides into the article header */
 $$('.pc h3 a').forEach(a=>a.addEventListener('click',()=>{const i=a.closest('.pc').querySelector('.cv img');i.style.viewTransitionName='cover'}));
+/* header menu: opens on hover with a mouse, on tap or Enter otherwise; on small screens it is a full-screen sheet */
+const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide=matchMedia('(min-width:1041px)'),M=$$('.mi',nv),ms=$('.ms',nv),mc=$('canvas',ms);R.classList.add('js');let cur=null,tm,at=0,art,want;
+ const art0=()=>{if(art)return;art=1;const q=$('script[src$="app.js"]').getAttribute('src').replace('app.js','menu.json');fetch(q).then(r=>r.json()).then(j=>{Object.assign(S,j);mc.dataset.px=mc.dataset.menu;art=new Px(mc);fields.push(art);if(want)art.to(want)}).catch(()=>{art=0})};
+ const set=li=>{clearTimeout(tm);if(li==cur)return;hd.classList.toggle('hsw',!!(li&&cur));cur=li;at=performance.now();M.forEach(m=>{m.classList.toggle('on',m==li);m.firstElementChild.setAttribute('aria-expanded',m==li)});hd.classList.toggle('op',!!li&&wide.matches);if(li&&wide.matches)art0()};
+ const sheet=o=>{hd.classList.toggle('sh',o);R.classList.toggle('nolock',o);bu.setAttribute('aria-expanded',o);bu.setAttribute('aria-label',o?'Close menu':'Open menu');$$('main,footer,.ai,.mb').forEach(e=>e.inert=o);if(!o)set(null)};
+ M.forEach(m=>{const b=m.firstElementChild;
+  m.addEventListener('pointerenter',e=>{if(e.pointerType!='mouse'||!wide.matches)return;clearTimeout(tm);if(m!=cur)tm=setTimeout(()=>set(m),cur?120:70)});
+  m.addEventListener('pointerleave',e=>{if(e.pointerType!='mouse'||!wide.matches)return;clearTimeout(tm);tm=setTimeout(()=>set(null),240)});
+  b.addEventListener('click',()=>{if(cur!=m)set(m);else if(!wide.matches||performance.now()-at>500)set(null)});
+  b.addEventListener('keydown',e=>{if(e.key=='ArrowDown'){e.preventDefault();set(m);$('.mg a',m).focus()}})});
+ const pick=e=>{const a=e.target.closest('.ms~*,[data-p]');if(!a||!a.dataset.p||!wide.matches||!$('#m1').contains(a))return;want=a.dataset.p;$('b',ms).textContent=$('b',a).textContent;$('span',ms).textContent=$('span',a).textContent;if(art&&art.to)art.to(want)};
+ nv.addEventListener('pointerover',pick);nv.addEventListener('focusin',pick);
+ nv.addEventListener('focusout',e=>{if(cur&&wide.matches&&e.relatedTarget&&!cur.contains(e.relatedTarget))set(null)});
+ D.addEventListener('pointerdown',e=>{if(cur&&wide.matches&&(e.target==hd||!hd.contains(e.target)))set(null)});
+ D.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(cur){const b=cur.firstElementChild;set(null);b.focus()}else if(hd.classList.contains('sh')){sheet(false);bu.focus()}});
+ bu.addEventListener('click',()=>sheet(!hd.classList.contains('sh')));wide.addEventListener('change',()=>sheet(false));addEventListener('pageshow',e=>e.persisted&&sheet(false))}
 /* site search: opens with the button or the / key, index loads on first use */
 const sb=$('.sb');let sd,ix;const look=async()=>{if(!sd){sd=D.createElement('dialog');sd.className='sd';sd.setAttribute('aria-label','Search the site');sd.innerHTML='<form method="dialog"><input type="search" placeholder="Search pages and articles" aria-label="Search pages and articles"><button class="x" aria-label="Close search">Close</button></form><ul></ul>';D.body.append(sd);const q=$('input',sd),l=$('ul',sd);
   const dr=()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const m=(ix||[]).filter(x=>w.every(k=>(x[1]+' '+x[2]).toLowerCase().includes(k))).slice(0,7);l.textContent='';m.forEach(x=>{const i=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');a.href=base+x[0];a.append(x[1]);s.textContent=x[2];a.append(s);i.append(a);l.append(i)});if(!m.length&&ix){const i=D.createElement('li');i.className='no';i.textContent='Nothing matches. Try a shorter word, like pricing or schema.';l.append(i)}};

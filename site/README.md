@@ -46,3 +46,7 @@ Visitors book on `/book-a-call` without leaving the site (`src/book.js`, `src/bo
 Run `node build.mjs --stamp` before you commit a content change. It compares every page with its last fingerprint (`content/updates.json`) and moves the date only for pages with a real change: at least three lines and 3% of the page. Typos never move a date. One date then feeds everything: the line readers see, `dateModified` in the schema, `article:modified_time`, `lastmod` in the sitemap, `feed.xml`, `llms.txt`, the Markdown copies and the `Last-Modified` header. First publication dates in `content/posts.mjs` never change. When an update is about something else, edit the "New in this update" line (`ctxNote` in `src/templates.mjs`).
 
 After each live deploy, `functions/on-deploy.mjs` tells Bing and the other IndexNow search engines which pages changed. Google reads the sitemap.
+
+## Header menu
+
+Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are in `src/menu.css` and behavior is under "header menu" in `src/app.js`. One set of links makes both the wide mega menu and the full-screen menu on phones and tablets (1040px and below). Each item names a picture from `content/shapes.json`: it becomes the small icon and the large pixel art. `menu.json` holds those pictures and loads only when someone first opens the menu. "Newest guides" picks the two most recent articles by itself.
