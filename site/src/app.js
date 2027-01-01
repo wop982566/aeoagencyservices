@@ -15,6 +15,7 @@ class Px{
   new ResizeObserver(()=>this.size()).observe(c);
   const h=c.parentElement;
   if(matchMedia('(hover:hover)').matches){h.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();this.m={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});h.addEventListener('pointerleave',()=>this.m={x:-999,y:-999})}
+  if(!matchMedia('(hover:hover)').matches){const go=e=>{const r=c.getBoundingClientRect();this.m={x:e.clientX-r.left,y:e.clientY-r.top}},no=()=>this.m={x:-999,y:-999};h.addEventListener('pointerdown',go,{passive:true});h.addEventListener('pointermove',go,{passive:true});for(const k of['pointerup','pointercancel'])h.addEventListener(k,()=>setTimeout(no,260))}
   h.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();this.rip.push([e.clientX-r.left,e.clientY-r.top,this.t])},{passive:true});
   new IntersectionObserver(([e])=>{this.v=e.isIntersecting;this.v&&this.run()},{rootMargin:'80px'}).observe(c);
   D.addEventListener('visibilitychange',()=>!D.hidden&&this.run());
@@ -24,9 +25,11 @@ class Px{
   if(o.fit=='box'){c=Math.min((W-56)/s.w,(H-128)/s.h);return[c,(W-s.w*c)/2,(H-84-s.h*c)/2+6]}
   if(o.fit=='pop'){c=(H-34)/s.h;return[c,(W-s.w*c)/2,17]}if(o.fit=='fill'){c=W/s.w;return[c,0,(H-s.h*c)/2]}
   if(o.fit=='mid'){if(innerWidth<=900){c=150/s.h;return[c,W*.07,26]}c=Math.min(Math.min(.24*innerWidth,310)*.86/s.w,H*.66/s.h);const f=this.c.parentElement.querySelector('form').offsetLeft;return[c,f-Math.min(.24*innerWidth,310)/2-s.w*c/2,(H-s.h*c)/2]}
-  if(innerWidth<=900){const a=o.bot?300:H;c=Math.min(W*.8/s.w,(a-50)/s.h);x=(W-s.w*c)/2;y=H-a+(a-s.h*c)/2-6}
+  if(innerWidth<=900){const a=this.top();if(a){c=Math.min(W*.62/s.w,(a-22)/s.h);return[c,this.c.nextElementSibling.offsetLeft+parseFloat(getComputedStyle(this.c.nextElementSibling).paddingLeft),16]}c=Math.min(W*.8/s.w,(H-50)/s.h);x=(W-s.w*c)/2;y=(H-s.h*c)/2-6}
   else{const z=W*.415;c=Math.min(z/s.w,(H-96)/s.h,12.5);x=W-z-W*.03+(z-s.w*c)/2;y=(H-s.h*c)/2}
   return[c,x,y]}
+ /* room above the headline on small screens */
+ top(){return this.o.bot&&innerWidth<=900?this.c.nextElementSibling.offsetTop:0}
  size(){const r=this.c.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);this.W=r.width;this.H=r.height;this.c.width=r.width*d;this.c.height=r.height*d;this.x.setTransform(d,0,0,d,0,0);
   this.aim(!this.p.length);if(this.o.amb!='0')this.field();if(still.matches||off)this.draw(1)}
  aim(first){const s=S[this.names[this.k]],[c,ox,oy]=this.place(s),L=this.cells(this.names[this.k]);this.s=s;this.cs=c;this.ox=ox;this.oy=oy;
@@ -38,9 +41,9 @@ class Px{
   for(let i=L.length;i<P.length;i++){P[i].on=0}this.morph=0}
  /* turn into another picture, quickly */
  to(n){if(n==this.names[this.k])return;this.names=[n];this.k=0;this.did=1;this.morph=1;this.aim();for(const p of this.p)if(p.s>this.t)p.s=this.t+(p.s-this.t)*.4;if(still.matches||off)this.draw(1)}
- field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900;this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(this.o.fit=='box')d=y<H-92?.17:0;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
-  this.sg=Array.from({length:n?4:10},()=>this.spawn(Math.random()*3))}
- spawn(d){const{H,W}=this,n=innerWidth<=900,y0=n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-(this.o.fit=='box'?110:20)))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
+ field(){const{W,H}=this,c=10.5,A=[],n=innerWidth<=900,tp=this.top();this.f=A;for(let y=4;y<H;y+=c)for(let x=4;x<W;x+=c){let d=n?Math.max(0,(y-H+300)/300)*.5:Math.max(0,(x/W-.5)*2)**1.2*.6;if(tp)d=y<tp-4?.16+.5*(x/W)**1.5:0;if(this.o.fit=='box')d=y<H-92?.17:0;if(this.o.amb=='r'){const q=this.c.parentElement.querySelector('h2');d=innerWidth<=900?(y<185?.3:0):x>q.offsetLeft+q.offsetWidth+30?.3:0}if(Math.random()<d*.5)A.push([x,y,Math.random()*6.28,.3+Math.random()*1.1,Math.random()])}
+  this.sg=Array.from({length:tp?6:n?4:10},()=>this.spawn(Math.random()*3))}
+ spawn(d){const{W}=this,n=innerWidth<=900,tp=this.top(),H=tp||this.H,y0=tp?12:n?H-290:20;return{x:W+20,y:Math.round((y0+Math.random()*(H-y0-(this.o.fit=='box'?110:20)))/10.5)*10.5+4,v:120+Math.random()*150,d:this.t+d}}
  run(){if(this.go||still.matches||off)return;this.go=1;let last=performance.now();const f=n=>{if(!this.v||D.hidden||off){this.go=0;return}const dt=Math.min((n-last)/1000,.05);last=n;this.t+=dt;
    if(this.names.length>1&&!this.did&&this.t>1.9){this.did=1;this.k=1;this.morph=1;this.aim()}
    this.draw(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
