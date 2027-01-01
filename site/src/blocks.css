@@ -38,3 +38,7 @@
 .cd1 figcaption,.aqq,.lgp,.sc1 label,.bd1 h2,.tb1 td,.tb1 th,.an1 dd,.fx1 h3{overflow-wrap:anywhere}[lang=de],[lang=nl],[lang=sv]{hyphens:auto}
 @media(max-width:340px){.bd1 h2{font-size:31px}.sc1 label{grid-template-columns:26px minmax(0,1fr);gap:12px}.ix1 li a{padding:12px}.ix1 li b{font-size:16.5px}}
 .nm1 p,.st2 p,main li>p{overflow-wrap:anywhere}
+@media(min-width:1001px){.st1:has(li:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
+@media(min-width:701px){.nm1:has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.nm1:has(>div:nth-child(4):last-child) b{font-size:clamp(36px,4vw,60px)}}
+@media(min-width:701px) and (max-width:1000px){.nm1:has(>div:nth-child(4):last-child){grid-template-columns:1fr 1fr}.nm1:has(>div:nth-child(4):last-child)>div:nth-child(3){border-left:0}.nm1:has(>div:nth-child(4):last-child)>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.g3 p{overflow-wrap:anywhere}

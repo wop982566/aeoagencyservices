@@ -44,8 +44,8 @@ export const EDITORIAL = {
     {h: 'Figures from our own clients', p: 'The sentence says they are ours, as in "our clients average about a 400% increase in AI citations." That average comes from our own monthly testing, not from an independent study. It isn\'t a promise either: nobody can guarantee what an AI assistant will say.'},
     {h: 'Made-up examples', p: 'Oakfold, Kestrel, Tidemark and Plainworks don\'t exist. We invented them so we can show you an AI answer without putting words in a real company\'s mouth.'}]},
   sell: {tag: 'Worth knowing', h: 'We sell what we write about', p: [
-    'Web of Picasso is an AEO agency. In our guides that compare agencies, we list ourselves first.',
-    'That is our choice, not the result of an independent test. Read our entry the way you would read any company describing itself, then put [the same questions](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) to us and to everyone else on the list.']},
+    'Web of Picasso is an AEO agency, and our guides to agencies put us first. We know our own work best, so that is also the longest entry.',
+    'Use the guides as a starting point. Then ask [the same questions](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) of everyone on your shortlist, us included, and compare the answers.']},
   after: {tag: 'Tools, dates, mistakes', h: 'Before and after we publish', items: [
     ['spark', 'AI tools help, a person is responsible', 'We use AI tools for research and for drafting. A tool can\'t be responsible for a page, so a person is: Tanuj, whichever tool was used along the way.'],
     ['clock', 'What the dates mean', 'Every article shows the day it was first published and the day it last changed. The first date stays put. The second moves only when at least three lines and 3% of the text are different. Fixing a typo doesn\'t move it.'],
