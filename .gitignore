@@ -2,3 +2,6 @@ site/dist/
 site/preview/
 node_modules/
 __pycache__/
+
+# working copies used by helper agents
+.claude/worktrees/
