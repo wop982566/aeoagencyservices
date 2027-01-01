@@ -21,7 +21,7 @@ class Px{
  }
  cells(n){const s=S[n],r=[];for(let i=0;i<s.d.length;i++){const q=s.d[i];if(q=='.')continue;const w=q>='a',l=w?q.charCodeAt(0)-97:+q;r.push([i%s.w,i/s.w|0,l,w])}return r}
  place(s){const W=this.W,H=this.H,o=this.o;let c,x,y;
-  if(o.fit=='fill'){c=W/s.w;return[c,0,(H-s.h*c)/2]}
+  if(o.fit=='pop'){c=(H-34)/s.h;return[c,(W-s.w*c)/2,17]}if(o.fit=='fill'){c=W/s.w;return[c,0,(H-s.h*c)/2]}
   if(o.fit=='mid'){if(innerWidth<=900){c=150/s.h;return[c,W*.07,26]}c=Math.min(Math.min(.24*innerWidth,310)*.86/s.w,H*.66/s.h);const f=this.c.parentElement.querySelector('form').offsetLeft;return[c,f-Math.min(.24*innerWidth,310)/2-s.w*c/2,(H-s.h*c)/2]}
   if(innerWidth<=900){const a=o.bot?300:H;c=Math.min(W*.8/s.w,(a-50)/s.h);x=(W-s.w*c)/2;y=H-a+(a-s.h*c)/2-6}
   else{const z=W*.415;c=Math.min(z/s.w,(H-96)/s.h,12.5);x=W-z-W*.03+(z-s.w*c)/2;y=(H-s.h*c)/2}
@@ -31,7 +31,7 @@ class Px{
  aim(first){const s=S[this.names[this.k]],[c,ox,oy]=this.place(s),L=this.cells(this.names[this.k]);this.s=s;this.cs=c;this.ox=ox;this.oy=oy;
   const P=this.p,now=this.t;
   L.forEach((q,i)=>{const hx=ox+q[0]*c,hy=oy+q[1]*c;let p=P[i];if(p&&p.hx!=null&&!this.morph){p.x+=hx-p.hx;p.y+=hy-p.hy}
-   if(!p){const a=Math.random()*6.28,d=80+Math.random()*260;p=P[i]={x:hx+Math.cos(a)*d+(first?120:0),y:hy+Math.sin(a)*d,a:0};p.s=now+(first?q[0]/s.w*.55+Math.random()*.45:Math.random()*.4)}
+   if(!p){const a=Math.random()*6.28,d=80+Math.random()*260;p=P[i]={x:hx+Math.cos(a)*d+(first?120:0),y:hy+Math.sin(a)*d,vx:0,vy:0,a:0};p.s=now+(first?q[0]/s.w*.55+Math.random()*.45:Math.random()*.4)}
    else if(p.hx!=null&&!first&&this.morph){p.s=now+Math.random()*.55}
    p.hx=hx;p.hy=hy;p.tl=q[2];p.w=q[3];p.gx=q[0];p.gy=q[1];p.on=1;p.r=p.r||Math.random()});
   for(let i=L.length;i<P.length;i++){P[i].on=0}this.morph=0}
@@ -47,12 +47,15 @@ class Px{
   if(this.sg&&!st)for(const q of this.sg){if(t<q.d)continue;q.x-=q.v*dt;const ex=this.ox+this.s.w*c*.55;if(q.x<ex){if(q.y>this.oy&&q.y<this.oy+this.s.h*c)this.rip.push([q.x,q.y,t]);Object.assign(q,this.spawn(.3+Math.random()*2.4))}
    for(let i=0;i<7;i++){const gx=Math.round((q.x+i*10.5)/10.5)*10.5+4;if(gx<W)B[Math.max(0,6-i)].push(gx,q.y,7-i*.6)}}
   this.rip=this.rip.filter(q=>t-q[2]<1.3);
-  const sw=(t*.55%3.2)*this.s.w,ez=1-Math.exp(-dt*6.5);
-  for(const p of this.p){let l=p.tl;const hx=p.hx,hy=p.hy;
+  const sw=(t*.55%3.2)*this.s.w,fl=Math.sin(t*1.9),hinge=this.s.w*.53;
+  for(const p of this.p){let l=p.tl,hx=p.hx,hy=p.hy;
    if(st){p.x=hx;p.y=hy;p.a=p.on}else if(t>p.s||p.a>0){
-    /* ease straight to the spot, no overshoot, then lock */
-    if(p.on){if(t>p.s){p.x+=(hx-p.x)*ez;p.y+=(hy-p.y)*ez;if(Math.abs(hx-p.x)+Math.abs(hy-p.y)<.4){p.x=hx;p.y=hy}p.a+=(1-p.a)*Math.min(1,dt*5)}}else p.a-=p.a*Math.min(1,dt*3);
-    const g=p.gx+p.gy*.6-sw;let ad=Math.hypot(p.x-m.x,p.y-m.y)<70?1:0;if(g<0&&g>-7)ad=Math.max(ad,bd?1+(g>-3):+(g>-4));
+    /* soft spring (barely overshoots), a slow breath in the wings, and room made for the cursor */
+    if(p.w){const u=(hinge-p.gx)/hinge;hy+=fl*u*u*c*.8}if(bd)hy+=Math.sin(t*1.3)*c*.12;
+    const dx=p.x-m.x,dy=p.y-m.y,d2=dx*dx+dy*dy;let fx=0,fy=0;if(d2<9025){const d=Math.sqrt(d2)||1,k=(95-d)/95*2900;fx=dx/d*k;fy=dy/d*k}
+    if(p.on){if(t>p.s){p.vx+=((hx-p.x)*81-p.vx*13.5+fx)*dt;p.vy+=((hy-p.y)*81-p.vy*13.5+fy)*dt;p.a+=(1-p.a)*Math.min(1,dt*5)}}else p.a-=p.a*Math.min(1,dt*3);
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    const g=p.gx+p.gy*.6-sw;let ad=d2<5600?1:0;if(g<0&&g>-7)ad=Math.max(ad,bd?1+(g>-3):+(g>-4));
     for(const q of this.rip){const d=Math.hypot(p.x-q[0],p.y-q[1])-(t-q[2])*330;if(d<0&&d>-34)ad=Math.max(ad,bd?2:1)}l=bd?l+ad:Math.min(Math.max(l,6),l+ad)}
    if(p.a<.04)continue;l=Math.max(0,Math.min(7,Math.round(l*Math.min(1,p.a*1.15))));const z=c*.84*(.5+.5*p.a)*(.86+l*.02);B[l].push(p.x+(c-z)/2,p.y+(c-z)/2,z)}
   for(let i=0;i<8;i++){const b=B[i];if(!b.length)continue;x.fillStyle=pal[i];x.beginPath();for(let j=0;j<b.length;j+=3)x.rect(b[j],b[j+1],b[j+2],b[j+2]);x.fill()}
@@ -95,10 +98,24 @@ if(cal){const base=cal.dataset.url,G=$('.cg7',cal),T=$('.mo b',cal),[pv,nx]=$$('
  const dr=()=>{T.textContent=new Date(y,m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});$$('a,i',G).forEach(e=>e.remove());const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(let i=0;i<f;i++)G.append(D.createElement('i'));for(let d=1;d<=n;d++){const t=new Date(y,m,d),w=t.getDay(),ok=t>now&&w&&w<6,e=D.createElement(ok?'a':'i');e.textContent=d;if(ok){e.href=`${base}?month=${y}-${z(m+1)}&date=${y}-${z(m+1)}-${z(d)}${site?'&notes='+encodeURIComponent('Website: '+site):''}`;e.setAttribute('aria-label',t.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', see times')}G.append(e)}pv.disabled=y==now.getFullYear()&&m==now.getMonth();nx.disabled=(y-now.getFullYear())*12+m-now.getMonth()>=2};
  try{$('#tz').textContent='Times show in your time zone, '+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ').split('/').pop()+'.'}catch(e){}pv.onclick=()=>{m--;if(m<0){m=11;y--}dr()};nx.onclick=()=>{m++;if(m>11){m=0;y++}dr()};if(new Date(y,m+1,0).getDate()-now.getDate()<4){m++;if(m>11){m=0;y++}}dr();if(site){const e=$('#site');e.textContent=`We'll look at ${site} together on the call.`;e.hidden=false}}
 
-/* "ask it yourself": opens the visitor's own assistant with a full question */
-const pf=$('.pf');if(pf)pf.addEventListener('submit',e=>{const b=e.submitter,v=$('input',pf).value.trim();if(!v)return;e.preventDefault();const u=(b&&b.dataset.u||$('button',pf).dataset.u)+encodeURIComponent(pf.dataset.q.replace('{x}',v)),a=D.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';D.body.append(a);a.click();a.remove()});
+/* "ask it yourself": the links carry the visitor's own category as they type */
+const pf=$('.pf');if(pf){const i=$('input',pf),u=()=>{const q=pf.dataset.q.replace('{x}',i.value.trim()||i.placeholder);$('q',pf).textContent=q;$$('.aks a',pf).forEach(a=>a.href=a.dataset.u+encodeURIComponent(q))};i.addEventListener('input',u);i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('.aks a',pf).click()}});u()}
+/* review copy only: its viewer may block other websites, so say so instead of doing nothing */
+if(D.documentElement.hasAttribute('data-preview'))D.addEventListener('click',e=>{const l=e.target.closest('a[href^="http"]');if(!l)return;e.preventDefault();const w=window.open(l.href,'_blank');if(w){w.opener=null;return}let t=$('.pvt');if(!t){t=D.createElement('p');t.className='pvt';t.setAttribute('role','status');D.body.append(t)}t.textContent=`This review copy can't open ${new URL(l.href).hostname}. On your live site, this link opens it.`;clearTimeout(t.h);t.h=setTimeout(()=>t.remove(),5000)});
+/* website forms: remember the address so nobody types it twice, and open the page directly (works inside previews too) */
+const track=(event,o)=>(window.dataLayer=window.dataLayer||[]).push({event,...o});let known='';try{known=localStorage.site||''}catch(e){}
+const wire=f=>{const i=$('[name=site]',f);if(!i)return;if(!i.value)i.value=known;if(!f.matches('.go')&&!/book/.test(f.getAttribute('action')))return;const go=e=>{e.preventDefault();if(i.value.trim()||i.required){if(!i.value.trim()){i.reportValidity();return}try{localStorage.site=i.value.trim()}catch(e){}}track(f.matches('.go')?'report_click':'book_click',{from:f.dataset.from||'page'});location.href=f.getAttribute('action')+(i.value.trim()?'?site='+encodeURIComponent(i.value.trim()):'')};f.addEventListener('submit',go);$('button',f).addEventListener('click',go)};
+$$('form').forEach(wire);
+/* one polite offer when someone is about to leave: once in 14 days, never early, never over another window or a half-written message */
+const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();try{ok=Date.now()-(+localStorage.xo||0)>12096e5&&!JSON.parse(localStorage.wopr||'{}').email}catch(e){ok=1}
+ const show=()=>{if(!ok||Date.now()-t0<12000||$('dialog[open]')||/INPUT|TEXTAREA/.test(D.activeElement.tagName)&&D.activeElement.value)return;ok=0;try{localStorage.xo=Date.now()}catch(e){}
+  const d=D.createElement('dialog'),pre=$('.ai .fine a').getAttribute('href').replace(/ai-agents(\.html)?$/,'free-ai-visibility-report$1');d.className='xo';d.setAttribute('aria-labelledby','xh');
+  d.innerHTML=`<canvas data-px="lens" data-fit="pop" data-amb="0" aria-hidden="true"></canvas><div><p id="xh"></p><p></p><form class="inl go" data-from="exit" action="${pre}"><label for="xs">Your website</label><input id="xs" name="site" type="text" inputmode="url" autocomplete="url" required placeholder="yourcompany.com"><button class="b g">Find my buyer prompts</button></form><button type="button" class="xn">No thanks</button></div><button type="button" class="xx" aria-label="Close">&times;</button>`;
+  const P=$$('p',d);P[0].textContent=B.dataset.xh;P[1].textContent=B.dataset.xp;D.body.append(d);wire($('form',d));$$('.xn,.xx',d).forEach(b=>b.onclick=()=>d.close());d.addEventListener('click',e=>{if(e.target==d)d.close()});d.addEventListener('close',()=>d.remove());if(innerWidth>760){d.showModal();new Px($('canvas',d))}else{d.show();D.activeElement.blur()}track('exit_offer_view')};
+ if(matchMedia('(hover:hover)').matches)D.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=4)show()});
+ else addEventListener('scroll',()=>{const n=performance.now();peak=Math.max(peak,scrollY);if(n-lt>120){if(ly-scrollY>160&&peak>innerHeight*2.2)show();ly=scrollY;lt=n}},{passive:true})}
 /* plan finder */
-const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=20?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} questions.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} question${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
+const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=25?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} questions.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} question${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
 /* remember what someone typed in the contact form if they leave and come back */
 $$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
 /* blog cover glides into the article header */

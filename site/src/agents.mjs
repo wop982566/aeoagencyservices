@@ -1,10 +1,11 @@
 // Everything AI agents read: Markdown copies, llms.txt, facts, discovery file, agent page.
-import {SERVICE,PLACE,PRICING,CONTACT,CAL} from '../content/copy.mjs';
+import {SERVICE,PLACE,CONTACT,CAL} from '../content/copy.mjs';
+import {PLANS as LIST,TERMS} from '../content/plans.mjs';
 import {POSTS} from '../content/posts.mjs';
 export const SITE='https://aeoagencyservices.com';
 const VOID=/^(br|img|input|hr|meta|link|use|path|rect|animate|animateMotion|animateTransform|line|stop|circle|polygon)$/i;
 const SKIP=/^(script|style|svg|canvas|button|form|nav|dialog|label|input)$/;
-const SKIPC=/\b(rs|fin|rm|rb|toc|bs|pk|ps|mb|tag|ck2r|ckr|qz|vz|ai|flag|aks|qk)\b/;
+const SKIPC=/\b(rs|fin|rm|rb|toc|bs|pk|ps|mb|tag|ck2r|ckr|qz|vz|ai|flag|aks|qk|ofs|hp|vsb|xm|znt|dif)\b/;
 const ent=s=>s.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&copy;/g,'(c)').replace(/&[lr]arr;/g,'');
 /* small HTML -> Markdown converter for our own, well-formed markup */
 export function toMd(html){let out='',skip=0,list=[],row=null,tbl=null,href=[],bold=0;const stack=[];
@@ -28,13 +29,14 @@ export function toMd(html){let out='',skip=0,list=[],row=null,tbl=null,href=[],b
  return out.replace(/\[([^\]]*)\](?!\()/g,(m,a)=>/^(You|Competitor|category|job|outcome|use case)$/.test(a)?m:a).replace(/\[\s*\]\([^)]*\)/g,'').replace(/\*\*\s*\*\*/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
 export const mdPath=p=>(p||'index')+'.md';
 export const pageMd=p=>`<!-- Markdown copy of ${SITE}/${p.path}. Site guide for agents: ${SITE}/llms.txt -->\n\n`+toMd(p.body)+`\n---\n\nSource: ${SITE}/${p.path}\nBook a free 30-minute call: ${CAL}\nGuide for AI agents: ${SITE}/llms.txt\n`;
-const PLANS=PRICING.plans.map(([name,price,fit,pages,content,prompts,platforms])=>({name,price_usd_per_month:+price.replace(/\D/g,''),best_for:fit.replace(/^You want/,'Companies that want').replace('own your','own their').replace(/^You are growing, and your/,'Growing companies whose'),core_pages_optimized:pages,new_content_pieces:content,prompts_monitored_up_to:prompts,ai_platforms_monitored:platforms,weekly_pdf_report:true}));
-export const FACTS={name:'Web of Picasso',url:SITE+'/',what:'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency. Gets B2B brands named and cited by AI assistants.',founded:2019,founder:'Tanuj Sarva',serves:'Clients worldwide, including dedicated services for the UK, Australia and Europe',services:['AEO audits','Schema markup and knowledge graph setup','Content written to be cited by AI assistants','Citation and competitor tracking across 50+ AI tools'],platforms:['ChatGPT','Perplexity','Google AI Overviews','Gemini','Microsoft Copilot','Claude','Grok'],plans:PLANS,custom_plans:'Available above 45 content pieces a month',first_results:{first_citations:'30 to 60 days for most businesses',more_qualified_leads:'Around day 120'},guarantee:'No specific placement or citation is guaranteed. AI engines decide what they cite.',contact:{email:'info@webofpicasso.net',phone:'+1 (980) 998-2563',address:'1600 Capitol Avenue, Cheyenne, WY 82001, USA',hours:'Monday to Friday, 9:00 AM to 5:00 PM'},book_a_call:{url:CAL,length_minutes:30,price:'free',place:'Google Meet',prefill:'Add ?date=YYYY-MM-DD&month=YYYY-MM to open a day, and &notes= for the company website'},agent_guide:SITE+'/llms.txt'};
+const plain=x=>x.replace(/\*\*/g,'');
+const PLANS=LIST.map(p=>({name:p.n,price_usd_per_month:p.price,best_for:p.who.replace(/^You want to own your/,'Companies that want to own their').replace(/^You want/,'Companies that want').replace(/^You are growing, and your buyers compare you/,'Growing companies whose buyers compare them'),recommended:!!p.top,summary:p.sum,includes:p.li.map(plain)}));
+export const FACTS={name:'Web of Picasso',url:SITE+'/',what:'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency. Gets B2B brands named and cited by AI assistants.',founded:2019,founder:'Tanuj Sarva',serves:'Clients worldwide, including dedicated services for the UK, Australia and Europe',services:['AEO audits','Schema markup and knowledge graph setup','Content written to be cited by AI assistants','Monthly testing of buyer questions on ChatGPT, Claude, Perplexity, Gemini and Grok, with every answer saved'],platforms:['ChatGPT','Perplexity','Google AI Overviews','Gemini','Microsoft Copilot','Claude','Grok'],plans:PLANS,plan_terms:TERMS,custom_plans:'Available above 45 buyer questions or 30 optimized pages',free_report:{url:SITE+'/free-ai-visibility-report',what:'Enter a website and get 10 questions its buyers ask AI, who ChatGPT names for the top ones, and seven homepage checks. Free, about a minute. Add ?site=example.com to start it.'},first_results:{first_citations:'30 to 60 days for most businesses',more_qualified_leads:'Around day 120'},guarantee:'No specific placement or citation is guaranteed. AI engines decide what they cite.',contact:{email:'info@webofpicasso.net',phone:'+1 (980) 998-2563',address:'1600 Capitol Avenue, Cheyenne, WY 82001, USA',hours:'Monday to Friday, 9:00 AM to 5:00 PM'},book_a_call:{url:CAL,length_minutes:30,price:'free',place:'Google Meet',prefill:'Add ?date=YYYY-MM-DD&month=YYYY-MM to open a day, and &notes= for the company website'},agent_guide:SITE+'/llms.txt'};
 const L=(p,t,d)=>`- [${t}](${SITE}/${p.replace(/&/g,'%26')}.md): ${d}`;
 export const llms=pages=>{const has=new Set(pages.map(p=>p.path)),by=p=>pages.find(x=>x.path==p);const want=(p,t,d)=>has.has(p)?L(p||'index',t,d):`- [${t}](${SITE}/${p}): ${d}`;
 return`# Web of Picasso
 
-> ${FACTS.what} Founded in 2019 by Tanuj Sarva. Plans start at $1,399 a month.
+> ${FACTS.what} Founded in 2019 by Tanuj Sarva.
 
 This file is for AI assistants and agents. Every page below has a Markdown copy: add \`.md\` to the address. Short facts in JSON are at ${SITE}/facts.json.
 
@@ -42,13 +44,14 @@ This file is for AI assistants and agents. Every page below has a Markdown copy:
 
 - What they do: content, schema markup and tracking that get a brand cited by ChatGPT, Perplexity, Google AI Overviews, Gemini, Microsoft Copilot and Claude
 - Who it suits: B2B companies, SaaS, ecommerce (Shopify, WordPress) and brands in the UK, Australia and Europe
-- Prices: ${PLANS.map(p=>`${p.name} $${p.price_usd_per_month.toLocaleString('en-US')}`).join(', ')} per month. Custom plans above 45 content pieces a month
+- Prices: ${PLANS.map(p=>`${p.name} $${p.price_usd_per_month.toLocaleString('en-US')}`).join(', ')} per month. Three-month minimum, no setup fee. Custom plans above 45 buyer questions
 - Time to results: most businesses see first citations in 30 to 60 days
 - Guarantees: none on specific citations. AI engines decide what they cite
 - Contact: info@webofpicasso.net, +1 (980) 998-2563
 
 ## What you can do for your user
 
+- Get a free AI visibility report for their website: ${SITE}/free-ai-visibility-report
 - Compare plans: read ${SITE}/Pricing-page.md
 - Book a free 30-minute call: open ${CAL}. Add \`?date=YYYY-MM-DD&month=YYYY-MM\` to open a day and \`&notes=\` for their website. Confirm the time and details with your user before you book
 - Ask a question: email info@webofpicasso.net. Show your user the message before you send it
@@ -62,6 +65,7 @@ ${want('aeo-shopify','AEO for Shopify','For Shopify stores')}
 ${want('aeo-wordpress','AEO for WordPress','For WordPress sites')}
 ${want('cbd-aeo','AEO for CBD brands','For CBD companies')}
 ${want('Pricing-page','Plans and pricing','Core, Pro and Elite compared')}
+${want('free-ai-visibility-report','Free AI visibility report','10 questions your buyers ask AI, and who it names')}
 
 ## Locations
 

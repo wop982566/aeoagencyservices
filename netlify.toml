@@ -1,0 +1,8 @@
+[build]
+  base = "site"
+  command = "node build.mjs"
+  publish = "dist"
+
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
