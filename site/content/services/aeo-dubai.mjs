@@ -53,7 +53,7 @@ export default {
         ['100% safe, no side effects', 'Most patients have mild swelling for two or three days. Here is when to call us', 'Both phrases are on the same list'],
         ['Hottest off-plan deal in town', 'Two-bedroom apartments in JVC from AED 1.4M, handover Q3 2028, permit number shown', 'Dubai property ads need a Trakheesi permit from the Land Department'],
         ['Guaranteed 12% returns', 'Similar units in the building rented for AED 95,000 to 110,000 last year', 'A promise nobody can keep. A rent range with a date can be checked']],
-      note: 'Rules: [DHA circular CIR-2026-00000144](https://www.dha.gov.ae/en/circulars/details/CIR-2026-00000144) and the [Dubai Land Department permit service](https://dubailand.gov.ae/en/eservices/request-a-real-estate-permit). The example companies are made up. Your own compliance team has the final word.'
+      note: 'Rules: [DHA circular CIR-2026-00000144](https://services.dha.gov.ae/sheryan/wps/portal/home/circular-details?circularRefNo=CIR-2026-00000144&isPublicCircular=1&fromHome=true) and the [Dubai Land Department permit service](https://dubailand.gov.ae/en/eservices/request-a-real-estate-permit). The example companies are made up. Your own compliance team has the final word.'
     }],
     ['field', {
       tag: 'Worth knowing', h: 'What changed here in the past year', p: 'Four developments that affect what we would do first for a UAE company.',

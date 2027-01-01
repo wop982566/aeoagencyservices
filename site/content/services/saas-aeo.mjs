@@ -19,7 +19,7 @@ export default {
     }],
     ['chat', {
       id: 'saprice', tag: 'The wrong-price problem', h: 'Three answers to "what does it cost?"',
-      p: 'In September 2026 [Toolradar asked three AI models](https://toolradar.com/blog/ai-pricing-knowledge-gap-2026) for the starting price of 70 tools. They were right in 43 of 210 answers. The usual mistake was an old plan.',
+      p: 'In September 2026 [Toolradar asked three AI models](https://toolradar.com/reports/ai-pricing-knowledge-gap-2026) for the starting price of 70 tools. They were right in 43 of 210 answers. The usual mistake was an old plan.',
       tabs: [
         ['<b>Old plan</b> A price you dropped', 'en', 'How much does Oakfold cost for 25 users?', '*Oakfold* starts at $9 per user a month on its Starter plan, so about $225 a month for 25 people.', 'Starter was retired two years ago. The figure comes from an old review', 'ChatGPT'],
         ['<b>No price</b> Your rival\'s instead', 'en', 'How much does Oakfold cost for 25 users?', 'I couldn\'t find a public price for Oakfold. *Kestrel* lists $14 per user, so 25 people would pay about $350 a month.', 'Oakfold has prices. They load with a script the assistant never ran', 'Perplexity'],

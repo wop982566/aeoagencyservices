@@ -10,7 +10,7 @@ export default {
     ['answer', {
       tag: 'The short version', q: 'How does an Australian business end up in an AI answer?',
       a: 'By getting through two separate questions. "Can I trust them?" is answered largely from government sites, so your ABN, business name and licences have to line up. "Who should I use?" is answered from company websites, reviews and comparison articles. Passing the first wins you nothing on the second. AEO (Answer Engine Optimisation) has to cover both.',
-      more: ['The split was measured in December 2026, when AISearch Global put 390 questions about 39 Australian industries to six AI tools. It sells AI search services and published the study itself, so read the figures as a strong hint. They do match common sense: nobody asks the tax office to recommend a plumber.', 'The rest of this page follows that order. Test yourself on the first job, then see where the second one is won.'],
+      more: ['The split was measured in December 2026, when AISearch Global put 390 questions about 39 Australian industries to six AI tools. It sells AI search services and published the study itself, so read the figures as a strong hint. They do match common sense: nobody asks the tax office to recommend a plumber.', 'Some Australian agencies sell this as GEO or AI search optimisation. It is the same work. This page follows the order above: test yourself on the first job, then see where the second one is won.'],
       facts: [
         ['Trust questions: links to government sites', '51.5%'],
         ['"Who should I use": links to government sites', '4.7% ([AISearch Global, 31,970 answers](https://www.academia.edu/184447528))'],

@@ -34,3 +34,4 @@
 .an1 dd a,.tb1 td a,.tb1 th a,.sc1 a,.hd2 p a,.fxd a,.rl1 a{padding-block:2px}
 .cd1 figcaption,.aqq,.lgp,.sc1 label,.bd1 h2,.tb1 td,.tb1 th,.an1 dd,.fx1 h3{overflow-wrap:anywhere}[lang=de],[lang=nl],[lang=sv]{hyphens:auto}
 @media(max-width:340px){.bd1 h2{font-size:31px}.sc1 label{grid-template-columns:26px minmax(0,1fr);gap:12px}.ix1 li a{padding:12px}.ix1 li b{font-size:16.5px}}
+.nm1 p,.st2 p,main li>p{overflow-wrap:anywhere}

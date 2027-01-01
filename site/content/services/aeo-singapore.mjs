@@ -10,7 +10,7 @@ export default {
     ['answer', {
       tag: 'Off your site', q: 'Why isn\'t a good website enough?',
       a: 'Because assistants quote others about you. Hashmeta, a local agency, compared 53 websites in seven categories. Third-party sites took 57% of the AI citations in banking and insurance, and 95% in property and restaurants. So an AEO (Answer Engine Optimization) agency for a Singapore company has to work on two things: your own pages, and the pages that get quoted instead of them.',
-      more: ['Hashmeta sells this kind of work, chose the 53 sites itself and counted Singapore and Malaysia together, so it isn\'t a census. It is also the best count for this market that we could find.', 'We work with companies in Singapore, and this page is for the ones whose next customer is in Houston, Hamburg or Kuala Lumpur. If yours lives in Toa Payoh and has a leaking tap, hire someone local. We say so again further down.'],
+      more: ['In Singapore you will mostly hear this called GEO, short for generative engine optimization. We say AEO, and the work is the same.', 'Hashmeta sells this kind of work, chose the 53 sites itself and counted Singapore and Malaysia together, so it isn\'t a census. It is also the best count for this market that we could find.', 'We work with companies in Singapore, and this page is for the ones whose next customer is in Houston, Hamburg or Kuala Lumpur. If yours lives in Toa Payoh and has a leaking tap, hire someone local. We say so again further down.'],
       facts: [
         ['Share of AI citations going to third-party sites', '57% to 95%, depending on the category ([Hashmeta, November 2026](https://hashmeta.com/capabilities/geo))'],
         ['People using AI', '64.3% of working-age residents, second only to the UAE ([Microsoft, Q2 2026](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/))'],
@@ -18,11 +18,11 @@ export default {
         ['Plans', '[Three, priced in US dollars](/Pricing-page)']]
     }],
     ['nums', {
-      tag: 'The home market', h: 'Even at home, most of the sources aren\'t from Singapore', p: 'Measured by two agencies here. Both sell the service, so take the direction from them and not the decimals.',
+      tag: 'The home market', h: 'Even at home, most of the sources aren\'t from Singapore', p: 'Measured by a local agency that sells this service too, so take the direction from it and not the decimals.',
       items: [
         ['42%', 'of 1,000 Singapore searches showed an AI Overview. For the rest, the ordinary results still do the talking.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']],
-        ['14%', 'of the sources in those AI Overviews were Singapore sites. YouTube, Reddit, Wikipedia and other global platforms took 38%.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']],
-        ['1 in 4', 'is the best ChatGPT and Google managed when asked for the top company. They agreed 20 to 25% of the time, in a study presented in 2025. Being first on Google tells you little about the other list.', ['First Page Digital', 'https://www.eznewswire.com/newsroom/first-page-digital-report-ai-search-diverging-from-google']]]
+        ['14%', 'of the sources in those AI Overviews were Singapore sites. The rest came from somewhere else.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']],
+        ['38%', 'went to YouTube, Reddit, Wikipedia and other global platforms. So a good local website is a start, and a presence on the places everyone reads is the rest.', ['Hashmeta', 'https://hashmeta.com/blog/how-often-does-google-ai-overviews-cite-singapore-websites-we-checked-1000-queries/']]]
     }],
     ['table', {
       tag: 'Going abroad', h: 'Your buyer\'s address decides what gets read', hl: 2,
