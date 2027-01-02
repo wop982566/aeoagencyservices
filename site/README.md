@@ -92,7 +92,7 @@ Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are 
 
 ## Messages from the website
 
-Contact form, call requests and report sign-ups all use `wopLead` in `src/app.js`. Each message goes to two places at once: the site's own form inbox (Netlify, Forms, "leads", read from `public/__forms.html`) and an email to the team (`functions/lead.mjs`, needs `RESEND_API_KEY`; `LEAD_TO` changes the address). If both fail, the old Formspark form is the spare. Test: `node tools/lead-test.mjs`. Calls are booked straight into Cal.com and don't pass through here.
+Contact form, call requests and report sign-ups all use `wopLead` in `src/app.js`. Each message goes to two places at once: the site's own form inbox (Netlify, Forms, "leads", read from `public/__forms.html`) and an email to the team (`functions/lead.mjs`, needs `RESEND_API_KEY`; `LEAD_TO` changes the address). Emails go out through Resend; there is no other form service. The form inbox is only a copy. Test: `node tools/lead-test.mjs`. Calls are booked straight into Cal.com and don't pass through here.
 
 ## Limited offers
 

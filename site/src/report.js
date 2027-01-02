@@ -106,7 +106,7 @@ async function deliver() {
 $('form', side).addEventListener('submit', e => { e.preventDefault(); mail() });
 $('form button', side).addEventListener('click', e => { e.preventDefault(); mail() });
 function mail() {
- const i = $('input[type=email]', side); if (!i.reportValidity()) return; if ($('input[name=company]', side).value) return;
+ const i = $('input[type=email]', side); if (!i.reportValidity()) return; if ($('input[name=leave_empty]', side).value) return;
  S.email = i.value.trim(); track('report_email');
  const kept = demo ? Promise.resolve({ok: true}) : wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ', please run by hand' : ''), sells: S.r ? S.r.sells : ''}, S.hand ? 1 : 0).then(ok => ({ok}));
  if (S.hand) { const t = $('.rtt', side), q = $('.rnt', side); t.textContent = 'Saving'; kept.then(r => { $('form', side).hidden = r.ok; t.textContent = r.ok ? 'Thank you. It is on our list.' : "That didn't save"; q.textContent = r.ok ? `We'll write to ${S.email}.` : 'Please try again, or write to info@webofpicasso.net.'; if (!r.ok) S.email = '' }); return }
