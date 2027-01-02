@@ -8,8 +8,8 @@ export const AUTHOR = {
   title: 'Tanuj Sarva, Founder of Web of Picasso | Profile and Articles',
   desc: 'Tanuj Sarva founded Web of Picasso in 2019 and writes about Answer Engine Optimization. Read the profile, browse every article, or get in touch.',
   bio: [
-    'Tanuj founded Web of Picasso in 2019. It started as a virtual services business that helped brands look good online. Then buyers began asking AI assistants who to hire, and the company moved to [Answer Engine Optimization (AEO)](/). That is all it does now, and Tanuj still runs it.',
-    'The team has worked with 40+ brands. Tanuj is the author of the articles on this site, which are written for people deciding whether AI visibility is worth paying for, and who to trust with it.'],
+    'Tanuj founded Web of Picasso in 2019 and still runs it. The company helps brands get found, trusted and chosen, and its one specialty is [Answer Engine Optimization (AEO)](/): getting a client named when a buyer asks an AI assistant who to hire.',
+    'The team has worked with 40+ brands and generated 100,000+ AI citations for them. Tanuj is the author of the articles on this site, which are written for people deciding whether AI visibility is worth paying for, and who to trust with it.'],
   // shown at the end of every article
   box: 'Tanuj founded Web of Picasso in 2019 and still runs it. Answer Engine Optimization is the only thing the agency does, and it has worked with 40+ brands.',
   work: {h: 'What Tanuj works on', p: 'One subject, from a few sides: what has to be true about a company before an AI assistant will name it.', li: [
