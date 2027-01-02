@@ -181,7 +181,7 @@ export function page({path,title,desc,body,robots='max-image-preview:large',og='
 <style>${css}</style>
 ${jsonld({path,desc,body,dates,html,extra:typeof extra=='function'?extra(updated):extra})}
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<script>try{localStorage.motion=='on'&&document.documentElement.classList.add('mo')}catch(e){}</script>
+<script>try{localStorage.motion=='on'&&document.documentElement.classList.add('motion-full')}catch(e){}</script>
 ${preview?'':`<script>${CONSENT}</script>`}
 </head>
 <body${xo?` data-xh="${esc(xo[0])}" data-xp="${esc(xo[1])}"`:''}>

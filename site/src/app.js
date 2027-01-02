@@ -106,7 +106,7 @@ function start(){typed();ticker();cookies();
 
  /* the button in the footer, and a second one on the banner whenever the page isn't moving in full, so nobody has to hunt for it */
  const mo=$('#mo'),hero=$('canvas[data-bot]');let chip;
- const sync=()=>{const less=off||still.matches;D.documentElement.classList.toggle('calm',!!off);D.documentElement.classList.toggle('mo',!!play);mo.textContent=less?'Play animations':'Pause animations';
+ const sync=()=>{const less=off||still.matches;D.documentElement.classList.toggle('calm',!!off);D.documentElement.classList.toggle('motion-full',!!play);mo.textContent=less?'Play animations':'Pause animations';
   if(less&&hero&&!chip){chip=D.createElement('button');chip.type='button';chip.className='mpl';chip.innerHTML='<i></i><span>Play<b> animations</b></span>';chip.onclick=()=>mo.click();hero.parentElement.append(chip)}else if(!less&&chip){chip.remove();chip=null}};sync();sys.addEventListener&&sys.addEventListener('change',()=>{sync();fields.forEach(f=>f.v&&f.run())});
  mo.onclick=()=>{const go=off||still.matches;off=!go;play=go;try{localStorage.setItem('motion',off?'off':'on')}catch(e){}sync();fields.forEach(f=>{if(off)return setTimeout(()=>f.draw(1),60);f.p=[];f.aim(1);f.v&&f.run()});M.forEach((c,e)=>{if(c&&e.classList.contains('on')&&e.dataset.live!='num')off?c.off():c.on()})};
  /* phone booking bar: appears once the hero button has scrolled away */

@@ -1,6 +1,6 @@
 /* Article reading experience: the picture that builds as you read, short version, checklist, quiz, resume. */
 (()=>{
-const D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)],S=window.WOP_SHAPES,sys=matchMedia('(prefers-reduced-motion: reduce)'),still={get matches(){return !D.documentElement.classList.contains('mo')&&sys.matches}};
+const D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)],S=window.WOP_SHAPES,sys=matchMedia('(prefers-reduced-motion: reduce)'),still={get matches(){return !D.documentElement.classList.contains('motion-full')&&sys.matches}};
 const pw=$('.pw'),H=$$('.pw h2'),L=$$('.toc a'),key='read:'+location.pathname;const store={get(k){try{return localStorage.getItem(k)}catch(e){}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const R=['#0f2b1f','#124030','#146044','#138157','#13a067','#13b973','#4fdba0','#c9f7e1'];
 /* ---- a picture drawn cell by cell, bottom up ---- */
