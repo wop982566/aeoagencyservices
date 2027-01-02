@@ -80,6 +80,16 @@ const live={
   const st=()=>{L.forEach((l,j)=>{l.style.setProperty('--r',F[i][j]);l.style.setProperty('--v',V[i][j]/56);$('b',l).textContent=F[i][j]+1;$('em',l).textContent=V[i][j]+'%'});i=(i+1)%F.length};
   return{on(){i=0;st();h=setInterval(st,1900)},off(){clearInterval(h)}}},
  num(el){let d;return{on(){if(d)return;d=1;$$('[data-n]',el).forEach(b=>{const f=b.textContent,n=+b.dataset.n,t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/1100),e=1-(1-k)**4;b.textContent=f.replace(/[\d,.]+/,Math.round(n*e).toLocaleString('en-US'));k<1?requestAnimationFrame(s):b.textContent=f};requestAnimationFrame(s)})},off(){}}},
+ /* the citation scoreboard: pixels fly in and build the number, then new ones keep landing on the plus */
+ cite(el){const c=$('canvas',el),x=c.getContext('2d'),F={0:[5,14,17,17,17,17,17,14],1:[5,4,12,4,4,4,4,14],',':[2,0,0,0,0,0,3,3,2],'+':[5,0,4,4,31,4,4,0]},P=[],V=11;let N=2,h,t0=0,done=0,R=[],nx=0,hit=-1e9;
+  for(const k of el.dataset.t){const g=F[k]||F[0],w=g[0];for(let r=1;r<g.length;r++)for(let b=0;b<w;b++)if(g[r]>>(w-1-b)&1)P.push({c:N+b,r:r+1,k,d:0,m:Math.random()});N+=w+1}N+=1;P.forEach(p=>p.d=p.c*20+p.m*520);
+  const end=N*20+1300,pl=P.filter(p=>p.k=='+'),px=pl.length?pl.reduce((a,p)=>a+p.c,0)/pl.length:N-4,G=['#0f8a57','#13b973','#13b973','#34cf8d'];
+  const dr=fin=>{const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(!W)return;if(c.width!=Math.round(W*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const s=W/N,g=Math.max(1,s*.14),q=(a,b,f)=>{x.fillStyle=f;x.fillRect(a*s+g/2,b*s+g/2,s-g,s-g)},n=performance.now(),t=fin?1e9:n-t0;
+   for(let a=0;a<N;a++)for(let b=0;b<V;b++)q(a,b,'#eef5f1');
+   P.forEach(p=>{const k=Math.min(1,(t-p.d)/680);if(k<=0)return;const e=1-(1-k)**3,o=p.c<N/2?-5:N+5,v=o+(p.c-o)*e;if(k<1){q(Math.round(v),p.r,'#8fdcb6');return}q(p.c,p.r,p.k=='+'&&n-hit<420||t-p.d<860?'#7df0bd':G[p.m*4|0])});
+   if(fin)return;if(t>end){done=1;if(n>nx){nx=n+1500;R=[{t:n,r:2+Math.random()*7|0,o:Math.random()<.75?-2:N+2}]}R.forEach(a=>{const k=(n-a.t)/1000;if(k>=1){if(!a.h){a.h=1;hit=n}return}for(let j=0;j<4;j++){const e=Math.max(0,k-j*.02),v=a.o+(px-a.o)*e*e*(3-2*e);q(Math.round(v),Math.round(a.r+(5-a.r)*e*e),['#13b973','#4fdba0','#9fe9c9','#cdf3e2'][j])}})}};
+  el.classList.add('go');const calm=()=>still.matches||off;dr(calm());addEventListener('resize',()=>dr(calm()||done),{passive:true});
+  return{on(){clearInterval(h);if(!done){t0=performance.now();R=[]}h=setInterval(dr,40)},off(){clearInterval(h);dr(1)}}},
  heat(el){const c=$('canvas',el),x=c.getContext('2d'),R=6,N=18;let h,t=0;const sd=(a,b)=>{const v=Math.sin(a*12.9+b*78.2)*43758.5;return v-Math.floor(v)};
   const dr=()=>{const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!=W*d){c.width=W*d;c.height=H*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const g=4,w=(W-g*(N-1))/N,hh=(H-8*(R-1))/R,P=['#e7efea','#c4ead6','#8fdcb6','#4fcb92','#13b973','#0f8a57'];
    for(let r=0;r<R;r++)for(let k=0;k<N;k++){const a=Math.min(1,Math.max(0,(t-k*1.5-r*.8)/5)),v=a*(.12+k/N*.8+sd(r,k)*.34-.1)*5;let l=Math.max(0,Math.min(5,Math.round(v)));if(t>36&&sd(r+((t/5)|0),k)>.93)l=Math.min(5,l+1);x.fillStyle=P[l];x.fillRect(k*(w+g),r*(hh+8),w,hh)}t+=.5;if(t>110)t=0};

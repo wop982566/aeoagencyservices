@@ -66,6 +66,17 @@ export default {
         ['Your company has a different address on every page', 'In Dawn and Horizon, two of Shopify\'s own themes, the markup that says who you are [uses the address of the current page](https://raw.githubusercontent.com/Shopify/dawn/main/sections/header.liquid) instead of your homepage. Horizon [also leaves out](https://raw.githubusercontent.com/Shopify/horizon/main/sections/header.liquid) your social profiles.', 'A short edit in header.liquid: your homepage every time, with your profiles listed.'],
         ['Collections are a grid and nothing else', '"Which of these is right for a beginner?" can\'t be answered by 48 thumbnails.', 'A few buying answers on the collections that earn, and links from your guides to the products they talk about.']]
     }],
+    ['prose', {
+      tag: 'Working with us', h: 'Who does AEO for Shopify brands, and how do you get a quote?',
+      p: 'We do. AEO is the only thing we sell, and this page shows how we go about it on Shopify.',
+      body: [
+        {h: 'We work in the theme you have', p: 'You don\'t need a redesign or a new theme. Most of our changes are words, product fields and a few lines of markup. We make them on a copy of your theme, you look at it, and it goes live when you say so.'},
+        {h: 'We start from your product data', p: 'Titles, variants, metafields, prices, stock and reviews. That data is what the AI channels receive, so it has to be right before anyone writes a sentence. If you run Shopify Plus with a large catalog, we take it one category at a time.'},
+        {h: 'What decides the price', p: 'How many pages and collections you want covered, how many shopping questions you want tested, and how many assistants. The size of your order book doesn\'t change it. You can [see all three plans](/Pricing-page) before you talk to us.'},
+        {h: 'What to send for a quote', p: 'Book the free call and bring these. You\'ll leave it knowing which plan fits and what would be done first.'},
+        {ul: ['Your store\'s address and the countries you ship to', 'The five products or collections that earn the most', 'The apps you use for reviews, search and schema', 'One question you wish shoppers were finding you for']},
+        'Want the technical side only? That is part of our [AEO setup service](/aeo-implementation-services), and it covers Shopify too.']
+    }],
     ['quote', {i: 0}],
     ['field', {
       tag: 'Save your money', h: 'Four things you shouldn\'t have to pay extra for',
@@ -95,7 +106,7 @@ export default {
     ['We\'re based outside the US. Can ChatGPT sell our products?', 'If you ship to American customers, yes, wherever you are. If you don\'t, its shopping channel is closed to you for now. You can still be [named in ordinary ChatGPT answers](/chatgpt-seo-aeo), and for a store that only ships within Germany or the Gulf, that is where we\'d put the effort.'],
     ['Doesn\'t Shopify do all of this automatically?', 'It sends your data to the channels. It doesn\'t decide that yours is the best pick, and it can\'t know that your boots run narrow or that your candle sets off some people\'s allergies. Somebody has to write that down.'],
     ['Do we need Shopify Plus?', 'No. Catalog asks for the Starter plan or higher. Plus stores tend to have more products and more apps, so on those we take one category at a time.'],
-    ['Do tabs on the product page hide text from AI?', 'Dawn\'s don\'t. Its collapsible rows are ordinary HTML, so the text is there before anyone clicks. Tabs made by an app may load theirs later. Open View Source and search for a sentence from your second tab. If it\'s missing, that tab needs replacing.'],
+    ['Can you work with our existing Shopify theme, tabs and all?', 'Yes. We don\'t replace themes. Tabs are worth a check, though. Dawn\'s are fine. Its collapsible rows are ordinary HTML, so the text is there before anyone clicks. Tabs made by an app may load theirs later. Open View Source and search for a sentence from your second tab. If it\'s missing, that tab needs replacing.'],
     ['How will we know it\'s making money?', 'Your admin shows orders by AI channel. We add the questions we track for your products, so you can see whether an answer moved even in a month when orders didn\'t. Some people read a suggestion, leave, and type your name in later. Those sales won\'t be labeled, and we\'ll tell you that instead of guessing.'],
     ['Will this get in the way of our Google listings and ads?', 'No, they feed on the same facts. Google\'s merchant listings need [a real price above zero](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) in the page markup, and clearer product text helps the visitor who came from an ad too. We don\'t touch your ad account.'],
     ['How many pages can you cover, and at what price?', '$1,999 a month covers 7 existing pages, plus 2 new ones every month. At $2,999 it\'s 15 and 4, and at $4,499 it\'s 30 and 6. It\'s billed monthly with no setup fee. If all you need is the technical faults fixed, say so on the call and we\'ll tell you whether a plan makes sense.']]},

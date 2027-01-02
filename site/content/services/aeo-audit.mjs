@@ -70,7 +70,7 @@ export default {
         ['Good for', 'A first look, before you talk to anyone', 'Watching many questions, week after week', 'Deciding what to change, and in which order'],
         ['Questions', '10 found for you, the top ones tested', 'As many as you pay for and can think of', 'Chosen with you from real sales conversations'],
         ['Tells you why', 'A little', 'Rarely', 'Yes, source by source'],
-        ['Does the work', 'No', 'No', 'With us, the same team then fixes it'],
+        ['Does the work', 'No', 'No', 'With us, [the same team sets it up](/aeo-implementation-services)'],
         ['Cost', '[Free, about a minute](/free-ai-visibility-report)', 'See our [list of trackers](/Blog-Page/best-aeo-trackers)', 'One guide puts stand-alone audits between [$500 for a scan and $5,000 or more for manual work](https://www.lovedby.ai/blog/how-much-does-an-ai-visibility-audit-cost). Ours is part of the plan']]
     }],
     ['steps', {
@@ -99,6 +99,7 @@ export default {
   related: [
     ['Blog-Page/answer-engine-optimization-technical-audit', 'The technical side, step by step', 'Our long checklist for developers and site owners.'],
     ['google-ai-overviews-aeo', 'Google\'s switch and its AI report', 'Where to find both in Search Console.'],
+    ['aeo-implementation-services', 'Getting the fixes done', 'What we set up after the audit, and in which order.'],
     ['generative-engine-optimization', 'GEO services', 'The next step: from being readable to being recommended.'],
     ['Blog-Page/geo-agency-roi-calculator-metrics-we-track-for-client-success', 'Which numbers to track afterwards', 'And which ones to ignore.'],
     ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', 'Questions to ask whoever audits you', 'Before you sign anything.']],

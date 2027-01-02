@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const dir = new URL('.', import.meta.url);
 export const LABEL = {core: 'Core services', assistants: 'AI assistants', platforms: 'Website platforms', markets: 'Countries', industries: 'Industries'};
 export const ORDER = {
-  core: ['aeo-audit', 'generative-engine-optimization'],
+  core: ['aeo-audit', 'aeo-implementation-services', 'generative-engine-optimization'],
   assistants: ['chatgpt-seo-aeo', 'google-ai-overviews-aeo', 'perplexity-seo-aeo', 'copilot-aeo', 'gemini-aeo', 'claude-aeo'],
   platforms: ['aeo-shopify', 'aeo-wordpress', 'aeo-woocommerce', 'aeo-webflow', 'aeo-bigcommerce', 'aeo-magento', 'aeo-hubspot', 'aeo-prestashop', 'aeo-framer'],
   markets: ['aeo-usa', 'aeo-uk', 'aeo-dubai', 'aeo-australia', 'aeo-canada', 'aeo-new-zealand', 'aeo-singapore', 'aeo-agency-europe', 'aeo-germany', 'aeo-netherlands', 'aeo-sweden'],

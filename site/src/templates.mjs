@@ -7,7 +7,7 @@ import {AUTHOR,EDITORIAL,person} from '../content/author.mjs';
 import {LINKS} from '../content/links.mjs';
 const LIVEP=new Set(['','services','why-choose-us','Pricing-page','free-ai-visibility-report','perplexity-seo-aeo','chatgpt-seo-aeo','aeo-uk','aeo-australia','aeo-agency-europe','aeo-shopify','aeo-wordpress','cbd-aeo',...SERVICE_PAGES.map(c=>c.path)]);
 import fs from 'node:fs';
-import {CAL,HOW,SPOTS,QUOTES,REASSURE,PROMPTS,SERVICE,WHY,ABOUT,PRICING,CONTACT,BOOK,NF} from '../content/copy.mjs';
+import {CAL,CITED,HOW,SPOTS,QUOTES,REASSURE,PROMPTS,SERVICE,WHY,ABOUT,PRICING,CONTACT,BOOK,NF} from '../content/copy.mjs';
 import {POSTS} from '../content/posts.mjs';
 import {article,words} from './article.mjs';
 import {promptFor,ASKS,mdPath,FACTS} from './agents.mjs';
@@ -84,7 +84,7 @@ const date=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{day:'numeric'
 
 /* ---------- pages ---------- */
 function service(c){const ics=['ans','schema','eye','doc','ref','bar'];
- return hero(c,{tag:LIVE,b:X.heroBtns(),after:stream})+`<section class="s"><div class="w">${stats(c.stats)}</div></section>`
+ return hero(c,{tag:LIVE,b:X.heroBtns(),after:stream})+`<section class="s"><div class="w"><div class="cx" data-live="cite" data-t="${CITED.n}"><div class="cxb"><canvas aria-hidden="true"></canvas><b>${CITED.n}</b></div><div class="cxt"><h2>${CITED.h}</h2><p>${CITED.p}</p></div></div>${stats(c.stats)}</div></section>`
  +probe(c)+(c.x?what(c.x):'')+sec(hd(c.s.tag,c.s.h,c.s.p)+`<div class="stack">${row(0,...c.f[0],vAns(c))}${row(1,...c.f[1],vSchema(),{r:1})}${row(2,...c.f[2],vRank())}</div><div class="g3" style="margin-top:18px">${c.f.slice(3).map(([t,p],i)=>`<article>${ic(ics[i+3])}<h3>${md(t)}</h3><p>${md(p)}</p></article>`).join('')}</div>`)
  +`<section class="s dk"><div class="w"><div class="in two"><div class="sp">${c.w.map(([t,p])=>`<article><h3>${t}</h3><p>${md(p)}</p></article>`).join('')}</div><div class="stk"><p class="tag">${c.d.tag}</p><h2>${c.d.h}</h2><p>${c.d.p}</p>${ck(c.d.li)}${btn(BOOKT,'/book-a-call','g')}</div></div></div></section>`
  +sec(`<div style="display:grid;gap:18px">${row(0,c.e.h,c.e.p,vChart(),{h2:1,tag:c.e.tag,b:btn(PLANST,'/Pricing-page')})}${row(1,c.a.h,c.a.p,vHeat(),{h2:1,tag:c.a.tag,li:c.a.li,r:1})}</div>`,'nt')

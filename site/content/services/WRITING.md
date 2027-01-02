@@ -26,7 +26,7 @@ Google's rules decide what gets built at all:
 - Regulated topics: explain the rule, link it, and say the reader's own legal or compliance team decides.
 
 ## What we may say about Web of Picasso (and nothing beyond it)
-- Founded in 2019 by Tanuj Sarva. AEO is all we do. Remote team with a US office. 40+ brands.
+- Founded in 2019 by Tanuj Sarva. AEO is all we do. Remote team with a US office. 40+ brands. 100,000+ AI citations generated for clients, and counting (`CITED` in `content/copy.mjs`).
 - We have clients in the UAE, New Zealand, the United States, Canada, Singapore, Germany, the Netherlands and Sweden. Say "we work with companies in X" only for these. Don't describe a client, a number or a result for a country or industry.
 - Results we may quote: first citations usually in 30 to 60 days; qualified leads usually follow around day 120; clients average about a 400% increase in AI citations. Use each at most once on a page, and only where it helps.
 - Plans: Core $1,999, Pro $2,999, Elite $4,499 a month, billed monthly, no setup fee. Core: 7 pages optimized, 2 new pages a month, 10 buyer questions tested monthly, any 2 assistants. Pro: 15 pages, 4 new pages, 25 questions, any 4 assistants, outreach to articles naming competitors, review and directory profiles, Reddit/Quora/G2 discussions list, quarterly review. Elite: 30 pages, 6 new pages, 45 questions, all 5 assistants (ChatGPT, Claude, Perplexity, Gemini, Grok), competitor tracking. Nothing goes live until the client approves it, and everything stays theirs. Weekly report, client portal with saved AI answers. Link to /Pricing-page rather than listing prices, except in one FAQ.

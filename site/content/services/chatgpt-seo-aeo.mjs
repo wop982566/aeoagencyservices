@@ -70,6 +70,18 @@ export default {
         ['You describe yourself one way and everyone else another', 'In Ahrefs\' count, across all topics, ChatGPT cites [Wikipedia, Reddit and Consumer Reports](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) most. In your niche it may be a review site or a comparison article with a description you outgrew years ago.', 'We settle on one description and correct the profiles you control. On Pro and Elite we also ask the authors of those articles to update theirs.'],
         ['The plan was written for an older ChatGPT', 'It has added ads, [given up its own checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and opened Business Hub. Advice goes out of date within months.', 'When something changes that touches you, it goes in your weekly report with what we\'re doing about it.']]
     }],
+    ['table', {
+      tag: 'Choosing an agency', h: 'Which agency should you hire to get recommended by ChatGPT?',
+      p: 'Hire the one that can show you ChatGPT\'s answers from before and after its work, word for word. We save every answer we test, so you can read ours. Where we start depends on what kind of company you are.', hl: 2,
+      head: ['If you are', 'The question you\'re losing', 'Where we start'],
+      rows: [
+        ['[A B2B SaaS company](/saas-aeo)', '"Which tools do this, and which one suits a team like ours?"', 'Comparison and alternatives pages, public pricing, and help articles that answer buyers too'],
+        ['[A health brand](/healthcare-aeo)', '"Is this safe for me, and who makes a good one?"', 'Named authors, sources behind each claim, and wording your compliance team has approved'],
+        ['[A fintech or finance brand](/financial-services-aeo)', '"Who can I trust with this, and what are the fees?"', 'Fees, eligibility and licenses stated plainly, in the same words everywhere'],
+        ['[An online store](/ecommerce-aeo)', '"What should I buy for this person, at this price, by Friday?"', 'Product pages that say who an item suits, with reviews a machine can read'],
+        ['[A B2B service company](/b2b-aeo)', '"Who are the best firms for this, and what do they charge?"', 'A clear page on who you serve, a price guide, and the lists and reviews ChatGPT already reads']],
+      note: 'Your current agency can\'t explain how it would do this? Then it is selling you something else. Bring its proposal to the call and we\'ll read it with you.'
+    }],
     ['nums', {
       tag: 'Evidence', h: 'Three numbers to ask any agency about, including us', p: 'If the person selling you this hasn\'t seen them, keep looking.',
       items: [

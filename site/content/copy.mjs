@@ -5,7 +5,9 @@ export const QUOTES=[
  ['chris','Chris Johnson','Ecommerce Business Owner','Web of Picasso is the only AEO agency that actually delivers results. In 6 months, our brand went from zero AI mentions to being cited in 70% of relevant ChatGPT responses. Our lead quality improved dramatically.'],
  ['robert','Robert Smith','VP of Growth at FinTech Business',"Their AEO strategy completely transformed our digital presence. We're now the go-to source that Perplexity and Google AI cite for our industry. ROI was 400% in the first year."],
  ['david','David Chen','Founder of MedTech Startup',"Working with Web of Picasso's AEO consultants was game-changing. They don't just optimize for AI - they help you own entire categories of AI search queries through advanced semantic optimization."]];
-const STATS=[['40+',40,'Brands optimized for AI'],['1,000+',1000,'Citations generated'],['$3M+',3,'Client transactions driven']];
+const STATS=[['40+',40,'Brands optimized for AI'],['$3M+',3,'Client transactions driven'],['400%',400,'Average increase in AI citations']];
+// The scoreboard on the homepage. Also used in facts.json and llms.txt. Change the number here only (digits, comma and plus can be drawn).
+export const CITED={n:'100,000+',h:'AI citations generated for our clients, and counting',p:"Each one is a moment an assistant pointed a buyer to a client's website."};
 export const REASSURE='30 minutes, free, and the roadmap is yours to keep.';
 // Demo scenarios in the live cards use made-up companies.
 const ASK={
@@ -91,6 +93,10 @@ export const PRICING={shape:'bird,bars',
  faq:{h:"Got questions? We've got answers!",p:'What people ask before they pick a plan.',q:[
   ['Which plan is right for my business?','Core is for proving that AEO works, on two AI platforms. We recommend Pro if your buyers compare you with competitors before they call, because it adds the work on other websites that AI reads. Elite covers all five platforms and tracks how often AI names your rivals.'],
   ['How quickly will I see results from AEO services?','Most businesses see their first AI citations 30 to 60 days in. By day 120, clients typically have 3x more qualified leads from AI search traffic.'],
+  ['What does AEO cost in total?','Your plan times the months you stay. There is no setup fee and nothing is added at the end. Three months of Core comes to $5,997, and that includes the [full setup](/aeo-implementation-services), seven optimized pages, six new ones and your questions tested every month.'],
+  ['Is there an affordable plan for a startup or small business?','Yes, Core. It costs $1,999 a month and puts the whole budget where it works hardest: two AI platforms, ten questions and seven pages. Pick the two assistants your buyers use and win there first. You can add more whenever it pays.'],
+  ['Do you offer performance-based pricing?','We charge a fixed monthly price, so you always know the bill and we never have a reason to chase easy citations that bring no buyers. You see every answer we test, each month, and you can judge us on those.'],
+  ['Can I pay month to month?','Yes. Every plan is billed monthly with no setup fee, and everything we publish on your site stays yours.'],
   ['Can I upgrade or downgrade my plan later?','Yes, both. Move up whenever you need more pages, questions or platforms. If your needs shrink, we will help you move down.'],
   ["What's included in the weekly performance reports?",'What we did, which buyer questions we tested, what each AI platform answered, and what comes next. You can also see tasks, results and every saved answer live in your client portal.'],
   ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer questions or 30 optimized pages, book a call and we will price it for you.']]},
