@@ -2,7 +2,7 @@
 // so nothing is lost if the email service has a bad day. Needs RESEND_API_KEY. Optional: LEAD_TO, REPORT_FROM.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const data = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json', 'cache-control': 'no-store'}});
-const SHOW = [['name', 'Name'], ['email', 'Email'], ['website', 'Website'], ['topic', 'About'], ['message', 'Message'], ['sells', 'Sells'], ['page', 'Sent from']];
+const SHOW = [['name', 'Name'], ['email', 'Email'], ['website', 'Website'], ['topic', 'About'], ['message', 'Message'], ['plan', 'Plan and offer'], ['sells', 'Sells'], ['page', 'Sent from']];
 // what a visitor without JavaScript sees after pressing send
 const page = (ok, status) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Web of Picasso</title></head><body style="font:19px/1.6 Arial,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;color:#07140e"><h1 style="line-height:1.15">${ok ? 'Thank you. Your message is with us.' : "That didn't send."}</h1><p>${ok ? "We'll reply by email." : 'Please write to <a href="mailto:info@webofpicasso.net">info@webofpicasso.net</a> and we will help you from there.'}</p><p><a href="/">Back to the website</a></p></body></html>`, {status, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 export async function lead(req, env, f = fetch) {

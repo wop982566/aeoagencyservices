@@ -65,8 +65,14 @@ export function blocked(robots, bot) {
   const g = groups.filter(x => x.a.includes(bot.toLowerCase())), use = g.length ? g : groups.filter(x => x.a.includes('*')), r = use.flatMap(x => x.r);
   return r.some(([k, v]) => k === 'disallow' && (v === '/' || v === '/*')) && !r.some(([k, v]) => k === 'allow' && v === '/');
 }
+// takes out scripts, styles and pictures in one pass, so a page with thousands of unclosed tags can't keep us busy
+function strip(h) {
+  const low = h.toLowerCase(), re = /<(script|style|noscript|svg|template)\b/g; let out = '', at = 0, m;
+  while ((m = re.exec(low))) { const end = low.indexOf('</' + m[1], m.index); out += h.slice(at, m.index) + ' '; if (end < 0) return out; at = low.indexOf('>', end) + 1 || h.length; re.lastIndex = at }
+  return out + h.slice(at);
+}
 function study(home, robots, llms) {
-  const h = home.text, body = h.replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' '), text = un(body.replace(/^[\s\S]*?<body/i, '<body'));
+  const h = home.text, body = strip(h), text = un(body.replace(/^[\s\S]*?<body/i, '<body'));
   const title = all(h, /<title[^>]*>([\s\S]*?)<\/title>/gi)[0] || '', desc = un((h.match(/<meta[^>]+name=["']description["'][^>]*>/i) || [''])[0].match(/content=(["'])([\s\S]*?)\1/i)?.[2] || '');
   const h1 = all(body, /<h1[^>]*>([\s\S]*?)<\/h1>/gi), h2 = all(body, /<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi);
   const types = [...new Set([...h.matchAll(/"@type"\s*:\s*(?:"([^"]+)"|\[\s*"([^"]+)")/g)].map(m => m[1] || m[2]))];
@@ -128,6 +134,8 @@ const NAMED = obj({companies: {type: 'array', items: obj({name: str('Company or 
 async function ask(b, env, d) {
   const t = open(env, b.token), i = Math.trunc(+b.i);
   if (t.k !== 'r' || !(i >= 0 && i < t.ask)) throw new Oops('bad_question');
+  // one paid answer for each question: asking again gives back the first answer
+  const again = 'a' + i + b.token; if (kept.has(again)) return kept.get(again);
   const q = t.prompts[i].q;
   const a = await d.ai.answer(`${q}\n\nAnswer in under 130 words. Name the specific companies or products you would recommend, best first.`);
   const text = a.text.replace(/\(?\[([^\]]+)\]\([^)]*\)\)?/g, '').replace(/[*#_`]/g, '');
@@ -137,23 +145,30 @@ async function ask(b, env, d) {
   const mine = n => { const p = plain(n); return p && (p === me || p === dom || (me.length > 3 && p.includes(me)) || (p.length > 4 && me.includes(p))) };
   const companies = list.companies.slice(0, 6).map(c => ({...c, you: mine(c.name)})), place = companies.findIndex(c => c.you);
   const out = {i, q, place: place + 1, named: place > -1, cited: sources.some(h => h === t.site || h.endsWith('.' + t.site)), companies, sources: sources.slice(0, 4)};
-  return {...out, proof: sign(env, {at: Date.now(), k: 'a', site: t.site, ...out})};
+  const done = {...out, proof: sign(env, {at: Date.now(), k: 'a', site: t.site, ...out})}; keep(again, done); return done;
 }
 
+// remembered for an hour by each running copy of this function, so one report can't be used to buy answers or send mail without end
+const kept = new Map, keep = (k, v) => { kept.set(k, v); if (kept.size > 2000) kept.delete(kept.keys().next().value) };
+const spend = (k, max) => { const n = (kept.get(k) || 0) + 1; keep(k, n); return n <= max };
+const one = s => String(s).replace(/[\r\n]+/g, ' ');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 async function send(b, env, d) {
   const t = open(env, b.token), email = String(b.email || '').trim();
   if (t.k !== 'r' || email.length > 200 || !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email)) throw new Oops('bad_email');
+  if (!spend('s' + b.token, 4)) throw new Oops('too_many', 429);
   const A = (Array.isArray(b.proofs) ? b.proofs.slice(0, 6) : []).map(p => open(env, p)).filter(p => p.k === 'a' && p.site === t.site).sort((x, y) => x.i - y.i);
   if (!env('RESEND_API_KEY')) return {sent: false};
   const r = await d.fetch('https://api.resend.com/emails', {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json', authorization: `Bearer ${env('RESEND_API_KEY')}`},
-    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [email], reply_to: env('REPORT_REPLY_TO') || 'info@webofpicasso.net', subject: A.length ? `${t.brand} was named in ${A.filter(a => a.named).length} of ${A.length} AI answers` : `The questions ${t.brand}'s buyers ask AI`, html: mail(t, A, (env('URL') || SITE).replace(/\/$/, ''))})});
+    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [email], reply_to: env('REPORT_REPLY_TO') || 'info@webofpicasso.net', subject: one(A.length ? `${t.brand} was named in ${A.filter(a => a.named).length} of ${A.length} AI answers` : `The questions ${t.brand}'s buyers ask AI`), html: mail(t, A, (env('URL') || SITE).replace(/\/$/, ''))})}).then(r => r.ok, () => false);
+  if (!r) console.error('report email refused');
   // tell the team, with the result, and make "reply" go to the lead
-  const got = A.filter(a => a.named).length, line = (k, v) => `<p style="margin:0 0 8px;font:16px/1.5 Arial,sans-serif"><b>${k}:</b> ${esc(v)}</p>`;
-  const team = d.fetch('https://api.resend.com/emails', {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json', authorization: `Bearer ${env('RESEND_API_KEY')}`},
-    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [env('REPORT_TO') || 'info@webofpicasso.net'], reply_to: email, subject: `New lead: ${t.site}${A.length ? `, named in ${got} of ${A.length} AI answers` : ''}`, html: line('Email', email) + line('Website', t.site) + line('Sells', t.sells) + line('Buyers', t.buyer) + A.map(a => line(a.q, (a.named ? 'Named. ' : 'Not named. ') + (a.companies.length ? 'AI recommended ' + a.companies.map(c => c.name).join(', ') : ''))).join('')})});
-  await team.catch(() => {});
-  return {sent: r.ok};
+  const got = A.filter(a => a.named).length, line = (k, v) => `<p style="margin:0 0 8px;font:16px/1.5 Arial,sans-serif"><b>${esc(k)}:</b> ${esc(v)}</p>`;
+  const team = () => d.fetch('https://api.resend.com/emails', {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json', authorization: `Bearer ${env('RESEND_API_KEY')}`},
+    body: JSON.stringify({from: env('REPORT_FROM') || FROM, to: [env('REPORT_TO') || 'info@webofpicasso.net'], reply_to: email, subject: `New lead: ${t.site}${A.length ? `, named in ${got} of ${A.length} AI answers` : ''}`, html: line('Email', email) + (r ? '' : line('Please note', 'The automatic report email to them was refused. Please send it by hand.')) + line('Website', t.site) + line('Sells', t.sells) + line('Buyers', t.buyer) + A.map(a => line(a.q, (a.named ? 'Named. ' : 'Not named. ') + (a.companies.length ? 'AI recommended ' + a.companies.map(c => c.name).join(', ') : ''))).join('')})}).then(r => r.ok, () => false);
+  const told = await team() || (await new Promise(r => setTimeout(r, 900)), await team());
+  if (!told) console.error('report team email refused');
+  return {sent: r, told};
 }
 
 export async function handle(req, env, deps = {}) {

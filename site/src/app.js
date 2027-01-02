@@ -131,19 +131,20 @@ const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();tr
   const P=$$('p',d);P[0].textContent=B.dataset.xh;P[1].textContent=B.dataset.xp;D.body.append(d);wire($('form',d));$$('.xn,.xx',d).forEach(b=>b.onclick=()=>d.close());d.addEventListener('click',e=>{if(e.target==d)d.close()});d.addEventListener('close',()=>d.remove());if(innerWidth>760){d.showModal();new Px($('canvas',d))}else{d.show();D.activeElement.blur();P[0].setAttribute('role','status');const y0=scrollY,sh=()=>{if(Math.abs(scrollY-y0)>innerHeight*.9&&!$('#xs').value){removeEventListener('scroll',sh);d.close()}};setTimeout(()=>addEventListener('scroll',sh,{passive:true}),900)}track('exit_offer_view')};
  if(matchMedia('(hover:hover)').matches)D.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=4)show()});
  else addEventListener('scroll',()=>{const n=performance.now();peak=Math.max(peak,scrollY);if(n-lt>120){if(ly-scrollY>260&&peak>innerHeight*3)show();ly=scrollY;lt=n}},{passive:true})}
+/* after going Back the browser puts old choices into the fields: show what belongs to them */
+const again=[];addEventListener('pageshow',()=>setTimeout(()=>{again.forEach(f=>f());$$('#find,.pf input,#pk').forEach(e=>e.dispatchEvent(new Event('input')));$$('#dif,[data-score] input').forEach((e,i)=>{if(e.id||e.checked)e.dispatchEvent(new Event('change'))})},0));
 /* plan finder */
 /* pay monthly, or for 3 or 6 months: the switch changes every price on the page and travels with the booking link */
 const pay=$$('[name=pay]');if(pay.length){const F=n=>'$'+n.toLocaleString('en-US'),set=r=>{const m=+r.value,off=+r.dataset.off,each=n=>Math.floor(n*(100-off)/100);
  $$('[data-m]').forEach(e=>e.textContent=F(each(+e.dataset.m)));
  $$('.pl>article').forEach(a=>{const n=+$('[data-m]',a).dataset.m;$('.pzn',a).textContent=m<2?'Billed monthly':`${F(each(n)*m)} every ${m} months, saves ${F((n-each(n))*m)}`});jo(m,off);
  $$('a[href*="plan="]').forEach(a=>{const u=new URL(a.href);m>1?u.searchParams.set('pay',m):u.searchParams.delete('pay');a.href=u.href})};
+ again.push(()=>{const r=pay.find(r=>r.checked);r&&set(r)});
  const want=pay.find(r=>r.value==new URLSearchParams(location.search).get('pay'));if(want){want.checked=true;set(want)}
  pay.forEach(r=>r.addEventListener('change',()=>{set(r);$('#pays').textContent=r.value<2?'Showing monthly prices':`Showing prices for ${r.value} months`;track('pay_switch',{months:+r.value})}))}
 const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=25?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} prompts.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} prompt${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
 /* remember what someone typed in the contact form if they leave and come back */
-$$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
-/* blog cover glides into the article header */
-$$('.pc h3 a').forEach(a=>a.addEventListener('click',()=>{const i=a.closest('.pc').querySelector('.cv img');i.style.viewTransitionName='cover'}));
+$$('.cf input:not([type=radio]):not([type=hidden]),.cf textarea').forEach(e=>{const k='form:'+(e.closest('.bkh')&&e.name=='message'?'times':e.name);try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
 /* header menu: opens on hover with a mouse, on tap or Enter otherwise; on small screens it is a full-screen sheet */
 const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide=matchMedia('(min-width:1041px)'),M=$$('.mi',nv),ms=$('.ms',nv),mc=$('canvas',ms);R.classList.add('js');let cur=null,tm,at=0,art,want;
  const art0=()=>{if(art)return;art=1;const q=$('script[src*="app.js"]').getAttribute('src').replace('app.js','menu.json');fetch(q).then(r=>r.json()).then(j=>{Object.assign(S,j);mc.dataset.px=mc.dataset.menu;art=new Px(mc);fields.push(art);if(want)art.to(want)}).catch(()=>{art=0})};
@@ -167,13 +168,13 @@ const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide
  nv.addEventListener('focusout',e=>{if(cur&&wide.matches&&e.relatedTarget&&!cur.contains(e.relatedTarget))set(null)});
  D.addEventListener('pointerdown',e=>{if(cur&&wide.matches&&(e.target==hd||!hd.contains(e.target)))set(null)});
  D.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(cur){const b=cur.firstElementChild;set(null);b.focus()}else if(hd.classList.contains('sh')){sheet(false);bu.focus()}});
- bu.addEventListener('click',()=>sheet(!hd.classList.contains('sh')));wide.addEventListener('change',()=>sheet(false));addEventListener('pageshow',e=>e.persisted&&sheet(false))}
+ bu.addEventListener('click',e=>{const o=!hd.classList.contains('sh');sheet(o);if(o&&!e.detail){const f=$$('a,button',nv).find(x=>x.getClientRects().length);f&&f.focus()}});wide.addEventListener('change',()=>sheet(false));addEventListener('pageshow',e=>e.persisted&&sheet(false))}
 /* site search: opens with the button or the / key, index loads on first use */
 const sb=$('.sb');let so;const look=async()=>{if(so){so();return}const me=new URL($('script[src*="app.js"]').src),base=new URL('.',me).href,ver=me.search;so=()=>{};try{so=await import(base+'search.js'+ver).then(m=>m.default({base,ver,Px,S,fields,track}))}catch(e){so=null}};
 if(sb){sb.onclick=look;addEventListener('keydown',e=>{if(e.key=='/'&&!e.ctrlKey&&!e.metaKey&&!$('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName)){e.preventDefault();look()}})}
 
 /* ask-your-AI panel and prompt cards: copy buttons, close on outside click or Escape */
-$$('[data-copy]').forEach(b=>b.onclick=async()=>{const o=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){const r=D.createRange();r.selectNodeContents(b.closest('article,.ai>div').querySelector('.qt'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent=o,2200)});
+$$('[data-copy]').forEach(b=>{const o=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){const r=D.createRange();r.selectNodeContents(b.closest('article,.ai>div').querySelector('.qt'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl+C'}clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2200)}});
 const ai=$('.ai');if(ai){D.addEventListener('click',e=>{if(ai.open&&!ai.contains(e.target))ai.open=false});ai.addEventListener('keydown',e=>{if(e.key=='Escape'){ai.open=false;$('summary',ai).focus()}})}
 /* WebMCP: tools for agents that browse with the visitor. Read-only; booking and sending stay with the person. */
 const mc=D.modelContext||navigator.modelContext;if(mc&&mc.registerTool){const b=$('script[src*="app.js"]').getAttribute('src').replace(/app\.js.*/,''),J=f=>fetch(b+f).then(r=>r.json()),T=x=>({content:[{type:'text',text:typeof x=='string'?x:JSON.stringify(x)}]}),R={readOnlyHint:true};
@@ -192,8 +193,8 @@ const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')
 window.wopLead=async(o,mail=1)=>{const b={page:location.pathname};for(const k in o)b[k]=String(o[k]||'').slice(0,6000);
  const J={method:'POST',keepalive:true,headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)},ok=(u,i)=>fetch(u,i).then(r=>r.ok).catch(()=>false);
  const R=await Promise.all([ok('/__forms.html',{method:'POST',keepalive:true,headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'leads',...b})+''}),mail?ok('/api/lead',J):false]);if(!mail&&!R[0])R[1]=await ok('/api/lead',J);
- if(!R[0]&&!R[1]){await new Promise(r=>setTimeout(r,1500));return ok('/api/lead',J)}return true};
-$$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.addEventListener('submit',async e=>{if(D.documentElement.dataset.preview!=null)return;e.preventDefault();if(busy)return;busy=1;go.disabled=true;o.hidden=false;o.textContent='Sending your message.';
+ if(mail&&!R[1]||!R[0]&&!R[1]){const again=new Promise(r=>setTimeout(r,1500)).then(()=>ok('/api/lead',J));if(!R[0])return again}return true};
+$$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.email.pattern='[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}';f.email.title='An address like name@company.com';f.addEventListener('submit',async e=>{if(D.documentElement.dataset.preview!=null)return;e.preventDefault();if(busy)return;busy=1;go.disabled=true;o.hidden=false;o.textContent='Sending your message.';
  const b=Object.fromEntries(new FormData(f));const ok=await wopLead({topic:f.closest('.bkh')?'Call request':'',...b});
  busy=0;go.disabled=false;o.textContent=ok?`Thank you, ${(b.name||'').split(' ')[0]}. Your message is with us, and we'll reply to ${b.email}.`:"That didn't send. Your text is still here, so please try again, or write to info@webofpicasso.net.";if(ok){track('contact_sent');f.message.value='';try{sessionStorage.removeItem('form:message')}catch(_){}}})});
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this is emailed to you.'});

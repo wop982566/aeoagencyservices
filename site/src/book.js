@@ -27,7 +27,10 @@ async function load() {
 const sort = () => { days = {}; const S = new Set; Object.values(seen).flat().forEach(t => { if (!S.has(+t)) { S.add(+t); (days[key(t)] = days[key(t)] || []).push(t) } }); Object.values(days).forEach(l => l.sort((a, b) => a - b)) };
 async function month(move) {
  const my = ++turn; title.textContent = new Date(y, m, 1).toLocaleDateString('en-US', {month: 'long', year: 'numeric'}); prev.disabled = y == now.getFullYear() && m == now.getMonth(); paint(1);
- try { await load() } catch (e) { return my == turn && byHand() }
+ try { await load().catch(() => new Promise(r => setTimeout(r, 900)).then(() => my == turn && load())) } catch (e) {
+  if (my != turn) return; if (!Object.keys(seen).length) return byHand();
+  paint(); times.textContent = ''; const w = el('div', 'tml'), b = el('button', '', 'Try again'); b.type = 'button'; b.onclick = () => month(move); w.append(b); times.append(el('p', 'tmh', "This month didn't load."), w); return
+ }
  if (my != turn) return; sort();
  const pre = `${y}-${z(m + 1)}-`, first = Object.keys(days).sort().find(k => k.startsWith(pre));
  if (!first && move == null) { if (turn < 4) return step(1, null); return byHand('No open times right now') }          // nothing left this month: open the next one
@@ -74,10 +77,11 @@ const plan = P.get('plan'); if (/^(Core|Pro|Elite)$/.test(plan || '')) { const p
 try { form.website.value = P.get('site') || localStorage.site || ''; ['name', 'email'].forEach(k => { form[k].value = sessionStorage['bk' + k] || '' }) } catch (e) {}
 ['name', 'email'].forEach(k => form[k].addEventListener('input', () => { try { sessionStorage['bk' + k] = form[k].value } catch (e) {} }));
 const say = (t, bad) => { note.textContent = t; note.hidden = false; note.classList.toggle('bad', !!bad) };
+const wishes = () => [half() ? 'January offer: first month at half price.' : '', ahead ? `Wants to pay for ${ahead[0]} months at ${ahead[1]}% off.` : '', plan ? 'Interested in the ' + plan + ' plan.' : ''].filter(Boolean);
 async function book(e) {
  e && e.preventDefault(); if (!form.reportValidity() || form.dataset.busy) return;
  const V = n => $$(`[name="${n}"]:checked`, form).map(i => i.value), want = V('first'), R = {};
- const notes = [half() ? 'January offer: first month at half price.' : '', ahead ? `Wants to pay for ${ahead[0]} months at ${ahead[1]}% off.` : '', plan ? 'Interested in the ' + plan + ' plan.' : '', want.length ? 'Wants to be named in: ' + want.join(', ') + '.' : '', form.notes.value.trim()].filter(Boolean).join('\n');
+ const notes = [...wishes(), want.length ? 'Wants to be named in: ' + want.join(', ') + '.' : '', form.notes.value.trim()].filter(Boolean).join('\n');
  if (form.website.value.trim()) R['Company---Website'] = form.website.value.trim(); if (V('budget')[0]) R['Monthly-Marketing-Budget'] = V('budget')[0]; if (notes) R.notes = notes;
  const b = {start: slot.toISOString().replace('.000', ''), eventTypeId: EVENT, attendee: {name: form.name.value.trim(), email: form.email.value.trim(), timeZone: zone, language: 'en'}, location: {type: 'integration', integration: V('place')[0]}, bookingFieldsResponses: R, metadata: {source: 'aeoagencyservices.com'}};
  const G = $$('[name=guest]', form).map(i => i.value.trim()).filter(Boolean); if (G.length) b.guests = G;
@@ -107,7 +111,8 @@ function finish(b, d) {
  const a = $('.bki', done); a.href = URL.createObjectURL(new Blob([f], {type: 'text/calendar'})); const gc = $('.bkgc', done); if (gc) gc.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('AI visibility call with Web of Picasso') + `&dates=${ics(slot)}/${ics(end)}` + (/^https:/.test(d.meetingUrl || d.location || '') ? '&location=' + encodeURIComponent(d.meetingUrl || d.location) : ''); show('done'); top(); $('h3', done).focus({preventScroll: true}); try { localStorage.xo = Date.now();  ['name', 'email'].forEach(k => sessionStorage.removeItem('bk' + k)) } catch (e) {}
 }
 /* calendar unreachable: still no redirect, just a short request */
-function byHand(why) { if (why) $('.bkh .bkw', K).textContent = why; times.textContent = ''; $('.cal1', K).hidden = true; const p = $('.bkh', K); p.hidden = false; const f = $('form', p); f.site && (f.site.value = form.website.value) }
+function byHand(why) { if (why) $('.bkh .bkw', K).textContent = why; times.textContent = ''; $('.cal1', K).hidden = true; const p = $('.bkh', K); p.hidden = false; const f = $('form', p), put = (n, v) => { if (!v) return; const i = el('input'); i.type = 'hidden'; i.name = n; i.value = v; f.append(i) };
+ if (!f.website) { put('website', form.website.value.trim()); put('plan', wishes().join(' ')) } }
 
 /* fetch only when the calendar is near, so the top of the page stays light */
 if (demo) { const n = el('p', 'bkn', 'Practice calendar. The times are made up and nothing gets booked. Real booking works on your live site.'); n.setAttribute('role', 'note'); pick.prepend(n) }

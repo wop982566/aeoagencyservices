@@ -74,22 +74,25 @@ function panel() {
  q.textContent = S.note || (S.email ? 'Saved on this device too, so you can close this page and come back.' : 'You get all 10 questions, every answer and the fix list. We may follow up once about it.');
 }
 const focusMail = () => { side.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); $('input', side).focus({preventScroll: true}) };
-const save = () => { if (!demo && S.r) try { localStorage.wopr = JSON.stringify({site: S.site, r: {...S.r, token: ''}, A: S.A, email: S.email, at: Date.now()}) } catch (e) {} };
+const save = () => { if (!demo && S.r && S.done) try { localStorage.wopr = JSON.stringify({site: S.site, r: S.r, A: S.A, email: S.email, sent: S.sent, at: S.at = S.at || Date.now()}) } catch (e) {} };
 const both = () => { draw(); panel() };
 
 /* ---------- running it ---------- */
 const WHY = {bad_site: "That doesn't look like a website address. Try something like yourcompany.com.", no_site: "We couldn't reach that website. Check the spelling, or try it with www."};
 async function start(site) {
- site = site.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, ''); msg.hidden = true; if (!site) return;
+ site = site.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, ''); if (!site || (S && S.site === site && !S.done && !S.hand)) return; msg.hidden = true; F.forEach(f => f.site.removeAttribute('aria-invalid'));
  try { localStorage.site = site } catch (e) {}
- S = {site, r: null, A: [], email: '', done: false}; track('report_start'); run.hidden = false; $('#top').classList.add('on'); both(); run.scrollIntoView({block: 'start'});
- try { S.r = await api({step: 'read', site}) } catch (e) {
-  if (WHY[e.code]) { run.hidden = true; $('#top').classList.remove('on'); msg.hidden = false; msg.textContent = WHY[e.code]; F[0].site.setAttribute('aria-invalid', 'true'); F[0].site.focus(); return }
+ const my = S = {site, r: null, A: [], email: '', done: false}; track('report_start'); run.hidden = false; $('#top').classList.add('on'); both(); run.scrollIntoView({block: 'start'});
+ try { const r = await api({step: 'read', site}); if (S !== my) return; my.r = r } catch (e) {
+  if (S !== my) return;                                                             // a newer website was entered in the meantime
+  if (WHY[e.code]) { S = null; run.hidden = true; $('#top').classList.remove('on'); msg.hidden = false; msg.textContent = WHY[e.code]; F[0].site.setAttribute('aria-invalid', 'true'); F[0].site.focus(); return }
   return byHand(e.code);
  }
  both();
- await Promise.all(Array.from({length: S.r.ask}, async (_, i) => { try { S.A[i] = await api({step: 'ask', token: S.r.token, i}) } catch (e) { S.A[i] = {fail: 1, companies: [], sources: []} } both() }));
- S.done = true; both(); save(); track('report_ready'); if (S.email) deliver();
+ await Promise.all(Array.from({length: my.r.ask}, async (_, i) => { try { my.A[i] = await api({step: 'ask', token: my.r.token, i}) } catch (e) { my.A[i] = {fail: 1, companies: [], sources: []} } if (S === my) both() }));
+ if (S !== my) return;
+ S.done = true; both(); save(); if (!demo) try { history.replaceState(null, '', location.pathname) } catch (e) {}   // a reload shows this report instead of starting over
+ track('report_ready'); if (S.email) deliver();
 }
 /* no server, a busy one, or a site we can't read: be honest and offer to do it by hand */
 function byHand(code) {
@@ -100,8 +103,12 @@ function byHand(code) {
 const tell = why => { if (demo || !S || !S.email || S.hand || S.sent) return; S.sent = 1; wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report, ' + why, sells: S.r ? S.r.sells : ''}) };
 addEventListener('pagehide', () => tell('left before it was sent'));
 async function deliver() {
- try { const r = await api({step: 'send', token: S.r.token, email: S.email, proofs: S.A.map(a => a && a.proof).filter(Boolean)}); if (r.sent) S.sent = 1; if (r.sent) S.note = `Sent to ${S.email}. It can take a minute to arrive.` } catch (e) { S.note = "The report is open here, but the email didn't go out. Use Print or save as PDF to keep it." ; tell('the email to them failed') }
- panel();
+ if (demo) return panel();
+ const my = S;
+ try { const r = await api({step: 'send', token: my.r.token, email: my.email, proofs: my.A.map(a => a && a.proof).filter(Boolean)}); if (r.told) my.sent = 1; if (!r.sent) throw 0; my.note = `Sent to ${my.email}. It can take a minute to arrive.` }
+ catch (e) { my.note = "Your report is open here. The automatic email didn't go out, so we'll send it to you ourselves." }
+ if (S !== my) return;
+ if (!my.sent) tell('please send them the report by hand'); save(); panel();
 }
 $('form', side).addEventListener('submit', e => { e.preventDefault(); mail() });
 $('form button', side).addEventListener('click', e => { e.preventDefault(); mail() });
@@ -117,6 +124,6 @@ const asked = new URLSearchParams(location.search).get('site');
 if (asked) { F.forEach(f => f.site.value = asked); start(asked) }
 else try {
  const o = JSON.parse(localStorage.wopr || 'null');
- if (o && Date.now() - o.at < 12096e5) { S = {...o, done: true, sent: 1}; run.hidden = false; $('#top').classList.add('on'); both(); msg.textContent = `Your report for ${o.site} is still here, below. You can also check another site.`; msg.hidden = false }
+ if (o && Date.now() - o.at < 12096e5) { S = {...o, done: true, sent: o.sent || (o.email ? 0 : undefined)}; if (S.email && S.sent) S.note = `Sent to ${S.email}.`; run.hidden = false; $('#top').classList.add('on'); both(); msg.textContent = `Your report for ${o.site} is still here, below. You can also check another site.`; msg.hidden = false }
 } catch (e) {}
 })();

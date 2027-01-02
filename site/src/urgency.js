@@ -24,7 +24,7 @@ window.ob = function () {
 };
 /* the same offer on the price cards and beside the calendar. months and off come from the payment switch in src/app.js */
 window.jo = function (months, off) {
-  if (!jan()) return;
+  if (!jan()) return document.querySelectorAll('.jo').forEach(function (e) { e.hidden = true });
   var m = function (n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0}) }, k = months || 1;
   document.querySelectorAll('.jo').forEach(function (e) {
     var f = +e.dataset.p, p = Math.floor(f * (100 - (off || 0)) / 100);
