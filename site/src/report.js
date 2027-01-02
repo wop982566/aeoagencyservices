@@ -2,7 +2,7 @@
 (() => {
 const D = document, $ = (s, e = D) => e.querySelector(s), demo = D.documentElement.hasAttribute('data-preview');
 const el = (t, c, x) => { const e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
-const track = (event, o) => (window.dataLayer = window.dataLayer || []).push({event, ...o});
+const track = (event, o) => window.wopTrack && wopTrack(event, o);
 const run = $('#run'), paper = $('#rp'), side = $('#rs'), msg = $('#rm'), F = [...D.querySelectorAll('form.rq')];
 let S = null;
 const wait = ms => new Promise(r => setTimeout(r, ms));

@@ -99,3 +99,7 @@ Contact form, call requests and report sign-ups all use `wopLead` in `src/app.js
 `content/offer.mjs` holds the dates and words. The bar above the menu, the price cards, the calendar page, the booking notes and `facts.json` all read it, and it disappears by itself after the last day. Then the bar offers the free report.
 
 Paying ahead: `PREPAY` in `content/plans.mjs` holds the 3 and 6 month discounts. While a limited offer runs it is combined with them: the first month of the 3 or 6 is half price.
+
+## Cookies and analytics
+
+`src/consent.js` decides when Google Tag Manager (GTM-NPQP253L, GA4 G-9PGQVB5VRB) may load; the notice is `cookies()` in `src/app.js`. Europe, the UK, Switzerland, Quebec and Brazil: nothing loads before a yes. Elsewhere it is on until someone turns it off. It runs on the real domain only. Our own events go straight to GA4 through `track()`: `click_book_a_call`, `book_time`, `book_confirmed`, `contact_sent`, `report_start`, `report_email`, `report_ready`, `pay_switch`, `site_search`, `exit_offer_view`.

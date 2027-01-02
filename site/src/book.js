@@ -2,7 +2,7 @@
 (() => {
 const D = document, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)], demo = D.documentElement.hasAttribute('data-preview');
 const el = (t, c, x) => { const e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
-const track = (event, o) => (window.dataLayer = window.dataLayer || []).push({event, ...o});
+const track = (event, o) => window.wopTrack && wopTrack(event, o);
 const API = 'https://api.cal.com/v2/', EVENT = 2566004, K = $('#cal'); if (!K) return;
 const grid = $('.cg7', K), title = $('.mo b', K), [prev, next] = $$('.mo button', K), times = $('.tms', K), form = $('.bkf', K), pick = $('.pk1', K), done = $('.bkd', K), tz = $('#tzs', K), note = $('.bkn', K), now = new Date;
 const P = new URLSearchParams(location.search), z = n => String(n).padStart(2, '0');

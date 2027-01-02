@@ -97,7 +97,7 @@ const live={
  svg(el){const s=$$('svg',el);s.forEach(x=>x.pauseAnimations());return{on(){s.forEach(x=>x.unpauseAnimations())},off(){s.forEach(x=>x.pauseAnimations())}}},
  ps(el){const Q=JSON.parse(el.dataset.q),I=['oa','px','gg','cp','cl'];[0,1].forEach(r=>{const d=D.createElement('div');[...Q.keys(),...Q.keys()].forEach(i=>{if(i%2!=r)return;const s=D.createElement('span');s.innerHTML=`<i class="ei"><svg><use href="#${I[(i+r)%5]}"/></svg></i>`;s.append(Q[i]);d.append(s)});el.append(d)});return{on(){},off(){}}}
 };
-function start(){typed();ticker();
+function start(){typed();ticker();cookies();
  $$('canvas[data-px]').forEach(c=>fields.push(new Px(c)));
  const M=new Map,io=new IntersectionObserver(E=>E.forEach(e=>{const c=M.get(e.target);e.target.classList.toggle('on',e.isIntersecting);if((still.matches||off)&&e.target.dataset.live!='num')return;e.isIntersecting?c&&c.on():c&&c.off()}),{threshold:.25});
  $$('[data-live]').forEach(e=>{const f=live[e.dataset.live];M.set(e,f?f(e):null);io.observe(e)});
@@ -114,12 +114,13 @@ const pf=$('.pf');if(pf){const i=$('input',pf),u=()=>{const q=pf.dataset.q.repla
 /* review copy only: its viewer may block other websites, so say so instead of doing nothing */
 if(D.documentElement.hasAttribute('data-preview'))D.addEventListener('click',e=>{const l=e.target.closest('a[href^="http"]');if(!l)return;e.preventDefault();const w=window.open(l.href,'_blank');if(w){w.opener=null;return}let t=$('.pvt');if(!t){t=D.createElement('p');t.className='pvt';t.setAttribute('role','status');D.body.append(t)}t.textContent=`This review copy can't open ${new URL(l.href).hostname}. On your live site, this link opens it.`;clearTimeout(t.h);t.h=setTimeout(()=>t.remove(),5000)});
 /* website forms: remember the address so nobody types it twice, and open the page directly (works inside previews too) */
-const track=(event,o)=>(window.dataLayer=window.dataLayer||[]).push({event,...o});let known='';try{known=localStorage.site||''}catch(e){}
+const track=(event,o)=>window.ck&&ck.on()&&gtag('event',event,{send_to:'G-9PGQVB5VRB',...o});window.wopTrack=track;
+D.addEventListener('click',e=>{const a=e.target.closest('a[href*="book-a-call"]');if(a&&!/book-a-call/.test(location.pathname))track('click_book_a_call',{link_text:a.textContent.trim().slice(0,80),link_url:a.href})},true);let known='';try{known=localStorage.site||''}catch(e){}
 const wire=f=>{const i=$('[name=site]',f);if(!i)return;if(!i.value)i.value=known;if(!f.matches('.go')&&!/book/.test(f.getAttribute('action')))return;const go=e=>{e.preventDefault();if(i.value.trim()||i.required){if(!i.value.trim()){i.reportValidity();return}try{localStorage.site=i.value.trim()}catch(e){}}track(f.matches('.go')?'report_click':'book_click',{from:f.dataset.from||'page'});location.href=f.getAttribute('action')+(i.value.trim()?'?site='+encodeURIComponent(i.value.trim()):'')};f.addEventListener('submit',go);$('button',f).addEventListener('click',go)};
 $$('form').forEach(wire);
 /* one polite offer when someone is about to leave: once in 14 days, never early, never over another window or a half-written message */
 const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();try{ok=Date.now()-(+localStorage.xo||0)>12096e5&&!JSON.parse(localStorage.wopr||'{}').email}catch(e){ok=1}
- const show=()=>{if(!ok||Date.now()-t0<12000||$('dialog[open],.op,.sh')||/INPUT|TEXTAREA/.test(D.activeElement.tagName)&&D.activeElement.value)return;ok=0;try{localStorage.xo=Date.now()}catch(e){}
+ const show=()=>{if(!ok||Date.now()-t0<12000||$('dialog[open],.op,.sh,.cn:not(.min)')||/INPUT|TEXTAREA/.test(D.activeElement.tagName)&&D.activeElement.value)return;ok=0;try{localStorage.xo=Date.now()}catch(e){}
   const d=D.createElement('dialog'),pre=$('.ai .fine a').getAttribute('href').replace(/ai-agents(\.html)?$/,'free-ai-visibility-report$1');d.className='xo';d.setAttribute('aria-labelledby','xh');
   d.innerHTML=`<canvas data-px="lens" data-fit="pop" data-amb="0" aria-hidden="true"></canvas><div><p id="xh"></p><p></p><form class="inl go" data-from="exit" action="${pre}"><label for="xs">Your website</label><input id="xs" name="site" type="text" inputmode="url" autocomplete="url" required placeholder="yourcompany.com"><button class="b g">Find my buyer prompts</button></form><button type="button" class="xn">No thanks</button></div><button type="button" class="xx" aria-label="Close">&times;</button>`;
   const P=$$('p',d);P[0].textContent=B.dataset.xh;P[1].textContent=B.dataset.xp;D.body.append(d);wire($('form',d));$$('.xn,.xx',d).forEach(b=>b.onclick=()=>d.close());d.addEventListener('click',e=>{if(e.target==d)d.close()});d.addEventListener('close',()=>d.remove());if(innerWidth>760){d.showModal();new Px($('canvas',d))}else{d.show();D.activeElement.blur();P[0].setAttribute('role','status');const y0=scrollY,sh=()=>{if(Math.abs(scrollY-y0)>innerHeight*.9&&!$('#xs').value){removeEventListener('scroll',sh);d.close()}};setTimeout(()=>addEventListener('scroll',sh,{passive:true}),900)}track('exit_offer_view')};
@@ -191,6 +192,19 @@ $$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.a
  const b=Object.fromEntries(new FormData(f));const ok=await wopLead({topic:f.closest('.bkh')?'Call request':'',...b});
  busy=0;go.disabled=false;o.textContent=ok?`Thank you, ${(b.name||'').split(' ')[0]}. Your message is with us, and we'll reply to ${b.email}.`:"That didn't send. Your text is still here, so please try again, or write to info@webofpicasso.net.";if(ok){track('contact_sent');f.message.value='';try{sessionStorage.removeItem('form:message')}catch(_){}}})});
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this is emailed to you.'});
+/* ---------- cookie notice: one slim line at the bottom, never over the middle of the page. It folds away as soon as someone reads on ---------- */
+function cookies(){const cs=$('#cs');if(!window.ck)return;let n;
+ const card=(again,small)=>{if(n)n.remove();n=D.createElement('section');n.className='cn'+(small?' min':'');n.setAttribute('aria-label','Cookies');
+  const t=again?`Analytics cookies are ${ck.on()?'on':'off'}.`:ck.ask?'May we count visits with analytics cookies?':'We count visits with analytics cookies.';
+  n.innerHTML=`<button type="button" class="cnp" aria-label="Cookie choice"><i></i><span>Cookies</span></button><div><p>${t} <a href="/Privacy-policy">Privacy</a></p><div class="cnb"><button type="button" data-y="1">${again||ck.ask?'Accept':'OK'}</button><button type="button" data-y="">${again||ck.ask?'Decline':'Turn off'}</button></div></div>`;
+  $('.skip').after(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));
+  $('.cnp',n).onclick=()=>{n.classList.remove('min');$('.cnb button',n).focus()};
+  $$('.cnb button',n).forEach(b=>b.onclick=()=>{ck.set(!!b.dataset.y);n.classList.remove('on');const o=n;setTimeout(()=>o.remove(),300);n=null;if(again)cs.focus()});
+  if(again)$('.cnb button',n).focus({preventScroll:true});
+  else if(!small){const y=scrollY,f=()=>{if(Math.abs(scrollY-y)<innerHeight*.8||!n||n.contains(D.activeElement))return;removeEventListener('scroll',f);try{sessionStorage.cn=1}catch(e){}if(ck.ask)n.classList.add('min');else{n.classList.remove('on');const o=n;setTimeout(()=>o.remove(),300);n=null;try{localStorage.cn=1}catch(e){}}};addEventListener('scroll',f,{passive:true})}};
+ if(cs)cs.onclick=()=>card(1);
+ let seen=0,told=0;try{seen=sessionStorage.cn;told=localStorage.cn}catch(e){}
+ if(!ck.choice&&(ck.ask||!told))setTimeout(()=>{if(!n&&!ck.choice)card(0,ck.ask&&seen)},1400)}
 /* ---------- ticker: next message every 6 seconds; it waits while someone points at it, and stands still when motion is off ---------- */
 function ticker(){const b=$('.ob'),L=$$('.obi');if(!b||b.hidden||L.length<2||still.matches)return;let i=0,w=0;
  b.addEventListener('pointerenter',()=>w=1);b.addEventListener('pointerleave',()=>w=0);b.addEventListener('focusin',()=>w=1);b.addEventListener('focusout',()=>w=0);
