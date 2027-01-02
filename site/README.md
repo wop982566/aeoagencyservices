@@ -29,7 +29,7 @@ Change them in `content/plans.mjs` only. The cards, the comparison table, `facts
   - `REPORT_CHECKS`: how many questions are put to the AI live (default 4, at most 6).
   - `RESEND_API_KEY`: emails the report from `info@webofpicasso.net` and sends the team a "New lead" note (reply goes to the lead). Optional overrides: `REPORT_FROM`, `REPORT_REPLY_TO`, `REPORT_TO`. Without the key the report opens on the page and no email is promised.
 - Set a monthly spending limit with the AI provider as well.
-- Emails people leave go to the same form inbox as the contact page.
+- Emails people leave go the same way as the contact page: see "Messages from the website".
 - Without a server, the page offers to run the report by hand instead.
 - Test: `npm run test:report` (free), or `node tools/report-test.mjs --live example.com` (uses the key). Run the whole site locally with `node tools/dev.mjs`.
 
@@ -89,3 +89,11 @@ Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are 
 - Netlify serves static files at lowercase addresses only. Six names here have capitals (`/Blog-Page` and its articles, `/About-page`, `/Contact-Page`, `/Pricing-page`, `/Privacy-policy`, `/Terms-&-conditions`), and Google knows them that way. On Netlify the build puts those pages in `/_p/`, and `edge/keep-case.mjs` shows them at the real address. Any other spelling gets one 301 to the right one. Check with `node tools/edge-test.mjs`, and on a real deploy with `curl -sI`.
 - Addresses ending in `netlify.app` are kept out of search engines by `edge/hide-copies.mjs`. The real domain never is.
 - Launch day, in this order: deploy and test on the netlify.app address; lower the DNS TTL and copy every TXT record (Search Console and Bing use them); connect the domain without www as primary; check that the homepage, one article, `/Pricing-page`, www and http each give 200 or a single 301, and that no page carries `noindex`; set `INDEXNOW_ALL=1`, deploy once, read the function log, remove it; submit `sitemap.xml` in Search Console and Bing.
+
+## Messages from the website
+
+Contact form, call requests and report sign-ups all use `wopLead` in `src/app.js`. Each message goes to two places at once: the site's own form inbox (Netlify, Forms, "leads", read from `public/__forms.html`) and an email to the team (`functions/lead.mjs`, needs `RESEND_API_KEY`; `LEAD_TO` changes the address). If both fail, the old Formspark form is the spare. Test: `node tools/lead-test.mjs`. Calls are booked straight into Cal.com and don't pass through here.
+
+## Limited offers
+
+`content/offer.mjs` holds the dates and words. The bar above the menu, the price cards, the calendar page, the booking notes and `facts.json` all read it, and it disappears by itself after the last day. Then the bar offers the free report.

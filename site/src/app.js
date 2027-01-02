@@ -175,8 +175,13 @@ const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')
   const T=Object.values(j.data).flat().map(x=>new Date(x.start)).filter(t=>t>n).sort((a,b)=>a-b);if(!T.length)return;const a=T[0],k=T.filter(t=>t.toDateString()==a.toDateString()).length,
    g=Math.round((new Date(a).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),w=g?g==1?'tomorrow':a.toLocaleDateString('en-US',{weekday:'short',month:g>6?'short':undefined,day:g>6?'numeric':undefined}):'today';
   nc.forEach(e=>{$('b',e).textContent=`Next open call: ${w}, ${a.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;$('span',e).textContent=k>1?k+' times left':'Last one'})}).catch(()=>{})},{rootMargin:'500px'});nc.forEach(e=>o.observe(e))}
+/* every lead goes to two places of our own, the site's form inbox and our email; the old form service is only a spare */
+window.wopLead=async o=>{const b={page:location.pathname};for(const k in o)b[k]=String(o[k]||'').slice(0,6000);
+ const J={method:'POST',keepalive:true,headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)},ok=(u,i)=>fetch(u,i).then(r=>r.ok).catch(()=>false);
+ const R=await Promise.all([ok('/__forms.html',{method:'POST',keepalive:true,headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'leads',...b})+''}),ok('/api/lead',J)]);
+ return R[0]||R[1]||ok('https://submit-form.com/h15xLubas',J)};
 $$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.addEventListener('submit',async e=>{if(D.documentElement.dataset.preview!=null)return;e.preventDefault();if(busy)return;busy=1;go.disabled=true;o.hidden=false;o.textContent='Sending your message.';
- const b=Object.fromEntries(new FormData(f));let ok=0;try{ok=(await fetch(f.action,{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)})).ok}catch(_){}
+ const b=Object.fromEntries(new FormData(f));const ok=await wopLead({topic:f.closest('.bkh')?'Call request':'',...b});
  busy=0;go.disabled=false;o.textContent=ok?`Thank you, ${(b.name||'').split(' ')[0]}. Your message is with us, and we'll reply to ${b.email}.`:"That didn't send. Your text is still here, so please try again, or write to info@webofpicasso.net.";if(ok){track('contact_sent');f.message.value='';try{sessionStorage.removeItem('form:message')}catch(_){}}})});
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this goes to your Formspark inbox.'});
 /* ---------- banner lines: typed once each, ending on the spots that are left ---------- */

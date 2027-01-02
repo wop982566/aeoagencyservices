@@ -92,7 +92,7 @@ const allowed = (t, p) => V[t].own.has(p) || V[t].up.some(u => allowed(u, p));
 const isA = (t, k) => t == k || (V[t]?.up || []).some(u => isA(u, k));
 
 /* ---------- the site ---------- */
-const files = fs.readdirSync(DIST, {recursive: true}).filter(f => f.endsWith('.html')).sort(), HTML = new Map(files.map(f => [f, fs.readFileSync(DIST + f, 'utf8')]));
+const files = fs.readdirSync(DIST, {recursive: true}).filter(f => f.endsWith('.html') && !/__forms/.test(f)).sort(), HTML = new Map(files.map(f => [f, fs.readFileSync(DIST + f, 'utf8')]));
 const fileOf = u => { const p = decodeURI(u.slice(SITE.length).split(/[?#]/)[0]); return p == '/' ? 'index.html' : p.slice(1) + '.html' };
 const about = show(read(HTML.get('About-page.html').match(/<body[\s\S]*<\/body>/)[0]));
 // pages another change is adding: said once, as a warning, until they are built

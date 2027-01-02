@@ -8,4 +8,4 @@ export default async (req, context) => {
   h.set('X-Robots-Tag', 'noindex, nofollow');
   return new Response(r.body, {status: r.status, statusText: r.statusText, headers: h});
 };
-export const config = {path: '/*', excludedPath: ['/img/*', '/f/*', '/*.js', '/*.svg', '/*.ico', '/_p/*'], onError: 'bypass'};
+export const config = {path: '/*', method: ['GET', 'HEAD'], excludedPath: ['/img/*', '/f/*', '/*.js', '/*.svg', '/*.ico', '/_p/*', '/api/*'], onError: 'bypass'};

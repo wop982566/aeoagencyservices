@@ -4,7 +4,6 @@ const D = document, $ = (s, e = D) => e.querySelector(s), demo = D.documentEleme
 const el = (t, c, x) => { const e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
 const track = (event, o) => (window.dataLayer = window.dataLayer || []).push({event, ...o});
 const run = $('#run'), paper = $('#rp'), side = $('#rs'), msg = $('#rm'), F = [...D.querySelectorAll('form.rq')];
-const LEADS = 'https://submit-form.com/h15xLubas';
 let S = null;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -106,7 +105,7 @@ $('form button', side).addEventListener('click', e => { e.preventDefault(); mail
 function mail() {
  const i = $('input[type=email]', side); if (!i.reportValidity()) return; if ($('input[name=company]', side).value) return;
  S.email = i.value.trim(); track('report_email');
- const kept = demo ? Promise.resolve({ok: true}) : fetch(LEADS, {method: 'POST', keepalive: true, headers: {'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ' (please run by hand)' : ''), sells: S.r ? S.r.sells : ''})}).catch(() => ({ok: false}));
+ const kept = demo ? Promise.resolve({ok: true}) : wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ', please run by hand' : ''), sells: S.r ? S.r.sells : ''}).then(ok => ({ok}));
  if (S.hand) { const t = $('.rtt', side), q = $('.rnt', side); t.textContent = 'Saving'; kept.then(r => { $('form', side).hidden = r.ok; t.textContent = r.ok ? 'Thank you. It is on our list.' : "That didn't save"; q.textContent = r.ok ? `We'll write to ${S.email}.` : 'Please try again, or write to info@webofpicasso.net.'; if (!r.ok) S.email = '' }); return }
  S.note = demo ? 'In this sample nothing is sent. On your live site the report also goes to this inbox.' : ''; both(); save(); if (S.done) deliver(); const h = $('h2', paper); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); h.scrollIntoView({block: 'center'}) }
 }
