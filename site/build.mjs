@@ -45,4 +45,6 @@ if(!pv&&(process.env.NETLIFY||process.argv.includes('--netlify'))){const low=p=>
  for(const f of fs.readdirSync(out,{recursive:true}).filter(f=>/[A-Z]/.test(f)&&/\.(html|md)$/.test(f))){fs.mkdirSync(path.dirname(out+low(f)),{recursive:true});fs.renameSync(out+f,out+low(f))}
  fs.rmSync(out+'Blog-Page',{recursive:true,force:true});
  fs.writeFileSync(out+'_headers',rd_(out+'_headers').replace(/^\/(.*[A-Z].*)$/gm,(m,p)=>'/'+low(p)))}
+if(process.env.NETLIFY&&process.env.CONTEXT=='production'&&process.env.URL=='https://aeoagencyservices.com'){
+ fs.rmSync(root+'edge/hide-copies.mjs',{force:true});fs.appendFileSync(out+'_redirects',`\nhttps://${process.env.SITE_NAME}.netlify.app/* https://aeoagencyservices.com/:splat 301!\n`);console.log('live domain: the netlify.app address now redirects to it')}
 console.log(pages.length,'pages ->',out);
