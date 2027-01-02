@@ -95,7 +95,7 @@ const live={
  heat(el){const c=$('canvas',el),x=c.getContext('2d'),R=6,N=18;let h,t=0;const sd=(a,b)=>{const v=Math.sin(a*12.9+b*78.2)*43758.5;return v-Math.floor(v)};
   const dr=()=>{const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(c.width!=W*d){c.width=W*d;c.height=H*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const g=4,w=(W-g*(N-1))/N,hh=(H-8*(R-1))/R,P=['#e7efea','#c4ead6','#8fdcb6','#4fcb92','#13b973','#0f8a57'];
    for(let r=0;r<R;r++)for(let k=0;k<N;k++){const a=Math.min(1,Math.max(0,(t-k*1.5-r*.8)/5)),v=a*(.12+k/N*.8+sd(r,k)*.34-.1)*5;let l=Math.max(0,Math.min(5,Math.round(v)));if(t>36&&sd(r+((t/5)|0),k)>.93)l=Math.min(5,l+1);x.fillStyle=P[l];x.fillRect(k*(w+g),r*(hh+8),w,hh)}t+=.5;if(t>110)t=0};
-  if(still.matches)t=40;dr();return{on(){clearInterval(h);h=setInterval(dr,still.matches?160:70)},off(){clearInterval(h)}}},
+  if(still.matches||off)t=40;dr();return{on(){clearInterval(h);h=setInterval(dr,still.matches?160:70)},off(){clearInterval(h)}}},
  svg(el){const s=$$('svg',el);s.forEach(x=>x.pauseAnimations());return{on(){still.matches||s.forEach(x=>x.unpauseAnimations())},off(){s.forEach(x=>x.pauseAnimations())}}},
  ps(el){const Q=JSON.parse(el.dataset.q),I=['oa','px','gg','cp','cl'];[0,1].forEach(r=>{const d=D.createElement('div');[...Q.keys(),...Q.keys()].forEach(i=>{if(i%2!=r)return;const s=D.createElement('span');s.innerHTML=`<i class="ei"><svg><use href="#${I[(i+r)%5]}"/></svg></i>`;s.append(Q[i]);d.append(s)});el.append(d)});return{on(){},off(){}}}
 };
@@ -161,9 +161,9 @@ const hd=$('.hd'),nv=$('.nv'),bu=$('.hbu');if(nv){const R=D.documentElement,wide
  nv.addEventListener('pointerover',e=>{clearTimeout(gt);if(e.target.closest('.mgt a'))gt=setTimeout(()=>grp(e),cur?90:0)});nv.addEventListener('focusin',grp);
  nv.addEventListener('pointerover',pick);nv.addEventListener('focusin',pick);
  /* arrows move between the groups and into their pages; the first tap on a touch screen shows a group, the second opens it */
- const G=$$('.mgt a',nv);let tp='';nv.addEventListener('pointerdown',e=>tp=e.pointerType);
+ const G=$$('.mgt a',nv);let tp='',was;nv.addEventListener('pointerdown',e=>{tp=e.pointerType;was=(e.target.closest('.mgt a')||nv).classList.contains('on')});
  G.forEach((a,i)=>{a.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();G[(i+k+G.length)%G.length].focus()}else if(e.key=='ArrowRight'){const f=$('.mgp .mc.on a',nv);if(f){e.preventDefault();f.focus()}}});
-  a.addEventListener('click',e=>{if(wide.matches&&tp=='touch'&&!a.classList.contains('on')){e.preventDefault();grp(e)}})});
+  a.addEventListener('click',e=>{if(wide.matches&&tp=='touch'&&!was){e.preventDefault();clearTimeout(gt);grp(e)}})});
  $$('.mgp .mc',nv).forEach(p=>p.addEventListener('keydown',e=>{const L=$$('a',p),i=L.indexOf(D.activeElement),k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();L[(i+k+L.length)%L.length].focus()}else if(e.key=='ArrowLeft'){e.preventDefault();G.find(g=>g.dataset.g==p.dataset.g).focus()}}));
  nv.addEventListener('focusout',e=>{if(cur&&wide.matches&&e.relatedTarget&&!cur.contains(e.relatedTarget))set(null)});
  D.addEventListener('pointerdown',e=>{if(cur&&wide.matches&&(e.target==hd||!hd.contains(e.target)))set(null)});
