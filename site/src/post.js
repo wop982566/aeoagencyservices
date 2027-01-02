@@ -11,10 +11,10 @@ class Pic{constructor(c){const s=S[c.dataset.build];this.c=c;this.s=s;this.x=c.g
 const P=$$('canvas[data-build]:not([data-fin])').map(c=>new Pic(c)),F=new Pic($('[data-fin]'));let fin=0;
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!fin){fin=1;F.to(1)}},{threshold:.5}).observe(F.c);
 /* ---- progress ---- */
-let short=0,tick=0,last=-1;const rn=$('.rn'),rl=$$('.rl');
+let short=0,tick=0,last=-2;const rn=$('.rn'),rl=$$('.rl');
 const upd=()=>{tick=0;const r=pw.getBoundingClientRect(),v=innerHeight,p=Math.max(0,Math.min(1,(v*.55-r.top)/(r.height-v*.25)));P.forEach(q=>q.to(p));
  const t=Math.ceil((short?+pw.dataset.brief:+pw.dataset.min)*(1-p));const s=p>.985?'Finished':t<=1?'Under a minute left':t+' min left';if(rl[0].textContent!=s)rl.forEach(e=>e.textContent=s);
- let k=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<v*.35)k=i});if(k!=last){last=k;L.forEach((a,i)=>{a.classList.toggle('on',i==k);a.classList.toggle('rd',i<k)});rn.textContent=H[Math.max(0,k)].firstChild.textContent;const o=$('.toc ol'),a=L[k];if(a&&innerWidth>900)o.scrollTo({top:a.offsetTop-o.clientHeight/2,behavior:'smooth'})}
+ let k=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<v*.35)k=i});if(k!=last){last=k;L.forEach((a,i)=>{a.classList.toggle('on',i==k);a.classList.toggle('rd',i<k)});rn.textContent=H[Math.max(0,k)].firstChild.textContent;if(rn.scrollHeight>rn.clientHeight+2)rn.textContent=`Part ${Math.max(0,k)+1} of ${H.length}`;const o=$('.toc ol'),a=L[k];if(a&&innerWidth>900)o.scrollTo({top:a.offsetTop-o.clientHeight/2,behavior:'smooth'})}
  if(p>.06&&p<.95)store.set(key,Math.max(0,k));else if(p>=.95)store.set(key,'')};
 addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 /* ---- carry on where you left off ---- */
