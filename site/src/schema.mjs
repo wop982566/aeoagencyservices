@@ -94,7 +94,7 @@ export function graph({path, desc, body, dates, html, extra}) {
   add({'@type': 'WebSite', ...WEB, name: NAME, ...(path ? {} : {alternateName: [NAME + ' AEO', 'aeoagencyservices.com']}), url: SITE + '/', publisher: ORG}, organization(path));
   if (path != '404-page') {
     const name = text((body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || ''), c = SERVICE_PAGES.find(x => x.path == path), p = dates && POSTS.find(x => 'Blog-Page/' + x[0] == path);
-    const topic = p ? article(p, {url, dates, html}) : c ? [service(c, url)] : TOPIC[path] ? [TOPIC[path](url, desc, body)] : [], faq = questions(body), company = /^(About-page|Contact-Page)$/.test(path);
+    const topic = p ? article(p, {url, dates, html, desc}) : c ? [service(c, url)] : TOPIC[path] ? [TOPIC[path](url, desc, body)] : [], faq = questions(body), company = /^(About-page|Contact-Page)$/.test(path);
     // the description is given once: here, or on the article or service the page is about
     add({'@type': TYPE[path] || 'WebPage', '@id': url, url, name, ...(topic[0]?.description ? {} : {description: desc}), inLanguage: 'en', isPartOf: WEB, ...(path ? {breadcrumb: {'@id': url + '#breadcrumb'}} : {}), ...(topic.length || company ? {mainEntity: company ? ORG : {'@id': topic[0]['@id']}} : {}), ...(/^(|why-choose-us|ai-agents)$/.test(path) ? {about: ORG} : {})}, ...topic);
     if (path) add({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs(body, MENU[path] || c?.name || name, url).map(([name, item], i) => ({'@type': 'ListItem', position: i + 1, name, item}))});
