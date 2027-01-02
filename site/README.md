@@ -97,3 +97,5 @@ Contact form, call requests and report sign-ups all use `wopLead` in `src/app.js
 ## Limited offers
 
 `content/offer.mjs` holds the dates and words. The bar above the menu, the price cards, the calendar page, the booking notes and `facts.json` all read it, and it disappears by itself after the last day. Then the bar offers the free report.
+
+Paying ahead: `PREPAY` in `content/plans.mjs` holds the 3 and 6 month discounts. The January offer applies to monthly plans only, so the two are never shown together.

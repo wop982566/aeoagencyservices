@@ -126,6 +126,13 @@ const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();tr
  if(matchMedia('(hover:hover)').matches)D.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=4)show()});
  else addEventListener('scroll',()=>{const n=performance.now();peak=Math.max(peak,scrollY);if(n-lt>120){if(ly-scrollY>260&&peak>innerHeight*3)show();ly=scrollY;lt=n}},{passive:true})}
 /* plan finder */
+/* pay monthly, or for 3 or 6 months: the switch changes every price on the page and travels with the booking link */
+const pay=$$('[name=pay]');if(pay.length){const F=n=>'$'+n.toLocaleString('en-US'),set=r=>{const m=+r.value,off=+r.dataset.off,each=n=>Math.floor(n*(100-off)/100);
+ $$('[data-m]').forEach(e=>e.textContent=F(each(+e.dataset.m)));
+ $$('.pl>article').forEach(a=>{const n=+$('[data-m]',a).dataset.m;$('.pzn',a).textContent=m<2?'Billed monthly':`${F(each(n)*m)} every ${m} months, saves ${F((n-each(n))*m)}. No refund for unused months.`;const j=$('.jo',a);if(j&&jan())j.hidden=m>1});
+ $$('a[href*="plan="]').forEach(a=>{const u=new URL(a.href);m>1?u.searchParams.set('pay',m):u.searchParams.delete('pay');a.href=u.href})};
+ const want=pay.find(r=>r.value==new URLSearchParams(location.search).get('pay'));if(want){want.checked=true;set(want)}
+ pay.forEach(r=>r.addEventListener('change',()=>{set(r);$('#pays').textContent=r.value<2?'Showing monthly prices':`Showing prices for ${r.value} months`;track('pay_switch',{months:+r.value})}))}
 const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=25?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} questions.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} question${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
 /* remember what someone typed in the contact form if they leave and come back */
 $$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});

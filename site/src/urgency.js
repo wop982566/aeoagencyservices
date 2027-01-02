@@ -16,7 +16,8 @@ window.ob = function () {
   var L = [['<b>Free: the 10 questions your buyers ask AI</b><span class="ol"> and who ChatGPT names.</span>', 'Get mine', q],
     ['<b>Is AI recommending your competitor?</b><span class="ol"> Find out free, in about a minute.</span>', 'Check now', q]];
   if (left > 0) L.push(['<b>Only ' + left + ' client ' + (left > 1 ? 'spots' : 'spot') + ' left for Q' + k + '.</b><span class="ol"> Start with a free 30-minute call.</span>', 'Book my call', c]);
-  if (d) L.splice(/Blog-Page\/./.test(location.pathname) ? 1 : 0, 0, ['<b><span class="ol">January offer: your first month</span><span class="os">First month</span> at half price</b><span class="ol"> on any plan. Book by January 31.</span> <em>' + (d > 1 ? d + ' days left' : 'Last day') + '</em>', 'Claim half price', c]);
+  if (d) L.splice(/Blog-Page\/./.test(location.pathname) ? 1 : 0, 0, ['<b><span class="ol">January offer: your first month</span><span class="os">First month</span> at half price</b><span class="ol"> on any monthly plan. Book by January 31.</span> <em>' + (d > 1 ? d + ' days left' : 'Last day') + '</em>', 'Claim half price', c]);
+  else L.splice(1, 0, ['<b>Pay for __LONG__ months, save __AHEAD__%</b><span class="ol"> on any plan.</span>', 'See prices', '/Pricing-page?pay=__LONG__#plans']);
   b.firstChild.innerHTML = L.map(function (x, i) { return '<div class="obi' + (i ? '' : ' on') + '"><p>' + x[0] + '</p><a href="' + x[2] + '">' + x[1] + '</a></div>' }).join('');
   b.querySelector('button').onclick = function () { b.hidden = true; try { localStorage.obx = Date.now() } catch (e) {} };
   b.hidden = false;
@@ -28,7 +29,7 @@ window.jo = function () {
   document.querySelectorAll('.jo').forEach(function (e) {
     var f = +e.dataset.p;
     e.innerHTML = f ? '<b>' + m(f / 2) + ' for your first month</b> when you book by January 31. Then ' + m(f) + ' a month.' : e.dataset.t;
-    e.hidden = false;
+    e.hidden = /[?&]pay=[2-9]/.test(location.search);
   });
 };
 window.ug = function () {
