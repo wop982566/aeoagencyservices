@@ -129,7 +129,7 @@ const B=D.body;if(B.dataset.xh){let ok=0,peak=0,ly=0,lt=0;const t0=Date.now();tr
 /* pay monthly, or for 3 or 6 months: the switch changes every price on the page and travels with the booking link */
 const pay=$$('[name=pay]');if(pay.length){const F=n=>'$'+n.toLocaleString('en-US'),set=r=>{const m=+r.value,off=+r.dataset.off,each=n=>Math.floor(n*(100-off)/100);
  $$('[data-m]').forEach(e=>e.textContent=F(each(+e.dataset.m)));
- $$('.pl>article').forEach(a=>{const n=+$('[data-m]',a).dataset.m;$('.pzn',a).textContent=m<2?'Billed monthly':`${F(each(n)*m)} every ${m} months, saves ${F((n-each(n))*m)}. No refund for unused months.`});jo(m,off);
+ $$('.pl>article').forEach(a=>{const n=+$('[data-m]',a).dataset.m;$('.pzn',a).textContent=m<2?'Billed monthly':`${F(each(n)*m)} every ${m} months, saves ${F((n-each(n))*m)}`});jo(m,off);
  $$('a[href*="plan="]').forEach(a=>{const u=new URL(a.href);m>1?u.searchParams.set('pay',m):u.searchParams.delete('pay');a.href=u.href})};
  const want=pay.find(r=>r.value==new URLSearchParams(location.search).get('pay'));if(want){want.checked=true;set(want)}
  pay.forEach(r=>r.addEventListener('change',()=>{set(r);$('#pays').textContent=r.value<2?'Showing monthly prices':`Showing prices for ${r.value} months`;track('pay_switch',{months:+r.value})}))}
