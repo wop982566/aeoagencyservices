@@ -11,9 +11,13 @@ export function route(pathname) {
   const rest = (m[3] || '').toLowerCase().replace(/\/+$/, '').replace(/\.html$/, ''), to = '/' + name + (m[2] == '.md' ? '.md' : '') + rest;
   return {from: p, to, file: '/_p' + to.toLowerCase().replace('&', 'and')};
 }
-export default async req => {
+const LIVE = 'https://aeoagencyservices.com';
+/* once the site is on its own domain, the project's netlify.app address sends people to the same page there */
+export const toLive = (host, site) => site === LIVE && /^[a-z0-9-]+\.netlify\.app$/i.test(host) && !host.includes('--');
+export default async (req, context) => {
   const u = new URL(req.url), r = route(u.pathname);
   if (!r) return;
+  if (toLive(u.hostname, context?.site?.url)) return new Response(null, {status: 301, headers: {location: LIVE + encodeURI(r.to) + u.search}});
   if (r.from !== r.to) return new Response(null, {status: 301, headers: {location: encodeURI(r.to) + u.search}});
   return new URL(r.file + u.search, u);
 };
