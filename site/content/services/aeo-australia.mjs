@@ -4,7 +4,7 @@ export default {
   title: 'AEO Services Australia | Leading Answer Engine Optimization',
   desc: 'AEO services in Australia that treat two jobs separately: passing the ABN and licence check, and being the business ChatGPT, Gemini or Google AI suggests.',
   h1: 'Best AEO Agency Australia: Top Answer Engine Optimization (AEO) Services Australia',
-  lede: 'Ask an assistant whether a solar installer is licensed and it reads government registers. Ask who you should use and it reads nearly everything else. Those are two different jobs. As an AEO agency we do the first one quickly, then spend most of our time on the second.',
+  lede: 'Ask an assistant whether a solar installer is licensed and it reads government registers. Ask who you should use and it reads nearly everything else. Those are two different jobs. As an AEO agency for Australian businesses, we do the first one quickly, then spend most of our time on the second.',
   cta: 'Book a free Australian visibility call', terms: ['AEO agency', 'AEO services', 'Australia'],
   blocks: [
     ['answer', {
@@ -80,7 +80,7 @@ export default {
         ['Compare three NDIS plan managers in Hobart, with fees and waiting time', '**Both.** Registration gets you considered. The fee and the waiting time get you compared, so publish both, with the date you last checked them.']]
     }],
     ['fit', {
-      tag: 'Is it for you?', h: 'Who we help most in Australia',
+      tag: 'Is it for you?', h: 'Who our AEO services in Australia suit best',
       yes: ['Customers research before they ring you, and one of them is worth thousands', 'You pass most of the check above and still don\'t get named', 'You can publish prices with GST, or a range', 'You\'ll sign off a page within a few days, because nothing goes live without you'],
       no: ['You want a one-off fix. This is monthly work', 'Nobody on your side has time to approve a page', 'You need the phone to ring by Friday. Buy ads']
     }]

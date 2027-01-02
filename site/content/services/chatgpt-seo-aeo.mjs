@@ -4,7 +4,7 @@ export default {
   title: 'ChatGPT SEO Agency | AEO Services That Drive 3x Leads',
   desc: 'ChatGPT AEO agency for B2B brands. Find out which questions ChatGPT answers with your competitors, and get named in them instead. Free report.',
   h1: 'Best ChatGPT AEO Services - Optimized for AI Search',
-  lede: 'Your buyer asks ChatGPT for three vendors and gets three names. Depending on the account, those names came from OpenAI\'s own index, from Google\'s results or from memory. We\'re an [Answer Engine Optimization agency](/), and our ChatGPT AEO services work on all three, so you have more than one way onto the list.',
+  lede: 'Your buyer asks ChatGPT for three vendors and gets three names. Depending on the account, those names came from OpenAI\'s own index, from Google\'s results or from memory. As a ChatGPT AEO agency we work on all three, so you have more than one way onto the list. It is part of our wider [Answer Engine Optimization](/) work.',
   cta: 'Book my free ChatGPT visibility call', terms: ['ChatGPT', 'ChatGPT AEO', 'AEO services', 'AEO agency'],
   blocks: [
     ['answer', {
@@ -72,14 +72,14 @@ export default {
     }],
     ['table', {
       tag: 'Choosing an agency', h: 'Which agency should you hire to get recommended by ChatGPT?',
-      p: 'Hire the one that can show you ChatGPT\'s answers from before and after its work, word for word. We save every answer we test, so you can read ours. Where we start depends on what kind of company you are.', hl: 2,
+      p: 'Hire the one that can show you the answers from before and after its work, word for word. We save every answer we test, so you can read ours. Where we start depends on what kind of company you are.', hl: 2,
       head: ['If you are', 'The question you\'re losing', 'Where we start'],
       rows: [
         ['[A B2B SaaS company](/saas-aeo)', '"Which tools do this, and which one suits a team like ours?"', 'Comparison and alternatives pages, public pricing, and help articles that answer buyers too'],
         ['[A health brand](/healthcare-aeo)', '"Is this safe for me, and who makes a good one?"', 'Named authors, sources behind each claim, and wording your compliance team has approved'],
         ['[A fintech or finance brand](/financial-services-aeo)', '"Who can I trust with this, and what are the fees?"', 'Fees, eligibility and licenses stated plainly, in the same words everywhere'],
         ['[An online store](/ecommerce-aeo)', '"What should I buy for this person, at this price, by Friday?"', 'Product pages that say who an item suits, with reviews a machine can read'],
-        ['[A B2B service company](/b2b-aeo)', '"Who are the best firms for this, and what do they charge?"', 'A clear page on who you serve, a price guide, and the lists and reviews ChatGPT already reads']],
+        ['[A B2B service company](/b2b-aeo)', '"Who are the best firms for this, and what do they charge?"', 'A clear page on who you serve, a price guide, and the lists and reviews it already reads']],
       note: 'Your current agency can\'t explain how it would do this? Then it is selling you something else. Bring its proposal to the call and we\'ll read it with you.'
     }],
     ['nums', {
@@ -99,7 +99,7 @@ export default {
       note: 'Ask each one twice, once logged out. If the names change, you\'ve seen why we don\'t report from a single answer.'
     }],
     ['steps', {
-      tag: 'The first 90 days', h: 'What happens once you say yes', p: 'You approve everything before it goes live, and you keep all of it if you leave.',
+      tag: 'The first 90 days', h: 'What our ChatGPT AEO services include, month by month', p: 'You approve everything before it goes live, and you keep all of it if you leave.',
       items: [
         ['Week 1', 'We agree on the questions', 'Ten, 25 or 45 of them, depending on your plan, worded the way your buyers talk. We ask every one and save the answers. That is the line we measure from.'],
         ['Weeks 2 to 4', 'We open the door', 'Robot access, titles, descriptions and company facts, plus your Business Hub claim. The first rewritten pages come to you for approval.'],
@@ -119,9 +119,9 @@ export default {
     ['Doesn\'t ChatGPT just use Bing?', 'Not as far as outside tests can tell. Peec AI found almost no overlap between OpenAI\'s index and Bing\'s top results, and RESONEO traced most paid-account sources to Google. OpenAI confirms only that it uses some outside providers, and doesn\'t name them.'],
     ['We blocked GPTBot. Have we made ourselves invisible?', 'No. GPTBot collects training data, and OpenAI [treats search as a separate setting](https://developers.openai.com/api/docs/bots), so you can refuse one and allow the other. To keep a page out completely, use noindex and let the search robot read it. A robots.txt block can still leave a bare link to you.'],
     ['What is the difference between ChatGPT SEO, AEO and GEO?', 'ChatGPT SEO is the older label, and it suggests rankings that ChatGPT doesn\'t have. AEO (Answer Engine Optimization) gets you quoted when someone asks ChatGPT a question. [GEO](/generative-engine-optimization) gets you onto the shortlist when they ask who to choose. Buyers do both, so our plans cover both.'],
-    ['Can we pay ChatGPT to recommend us?', 'No. Ads are labeled, sold separately and kept apart from the answer. If somebody offers you a paid place inside a recommendation, ask them to show you where OpenAI sells it.'],
+    ['How do you prove ROI from ChatGPT?', 'Three ways. Visits arrive in your analytics tagged utm_source=chatgpt.com, so you can follow them to a form or a sale. One extra question on your form, "how did you find us?", catches the people who read the answer and typed your name in later. And you see how often you were named before and after. By day 120, clients typically have 3x more qualified leads from AI search.'],
     ['ChatGPT says something untrue about us. Can you get it removed?', 'There is no edit button for an answer. We find what it was quoting and correct that: your own page, your Business Hub profile, or the listing or article with the old fact in it. Then we keep asking until the new version shows up, or until we know which source is still wrong.'],
     ['We already pay for a tracking tool. What would you add?', 'The work. A [tracker](/Blog-Page/best-aeo-trackers) tells you that the number moved. It won\'t write the page, call your hosting company or talk an editor into correcting a comparison. Keep the tool if you like it.'],
-    ['Which plan covers ChatGPT, and what does it cost?', 'All three. Core is $1,999 a month and tracks any two assistants, Pro is $2,999 and tracks four, and Elite is $4,499 and tracks all five. You pay monthly. The main difference is how many pages and questions we work on.']]},
+    ['What does a ChatGPT AEO agency cost?', 'All three of our plans cover it. Core is $1,999 a month and tracks any two assistants, Pro is $2,999 and tracks four, and Elite is $4,499 and tracks all five. You pay monthly. The main difference is how many pages and questions we work on.']]},
   c: {h: 'See who ChatGPT names instead of you', p: 'Enter your website. We work out ten questions your buyers are likely to ask, put the top ones to ChatGPT and show you who it recommends. It\'s the same test we start every client with, only shorter.'}
 };

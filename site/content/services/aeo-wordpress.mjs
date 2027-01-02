@@ -4,7 +4,7 @@ export default {
   title: 'Leading AEO Firm for WordPress | Best WordPress AEO Services & Specialists',
   desc: 'WordPress AEO specialists. We fix what Yoast and Rank Math leave alone, so ChatGPT, Perplexity and Google AI can read, trust and cite your site.',
   h1: 'Best AEO Services for WordPress - Get Your Site Cited by AI Search',
-  lede: 'Your plugin has given you a green light, and ChatGPT still doesn\'t mention you. The plugin can\'t see whether your host is turning AI robots away, and it can\'t decide what you should be known for. We\'re an [AEO firm](/) that does both on WordPress sites, then rewrites the posts that matter.',
+  lede: 'Your plugin has given you a green light, and ChatGPT still doesn\'t mention you. The plugin can\'t see whether your host is turning AI robots away, and it can\'t decide what you should be known for. We\'re a WordPress [AEO agency](/) that does both, then rewrites the posts that matter.',
   cta: 'Book my free WordPress site check', terms: ['WordPress', 'WordPress AEO', 'AEO services'],
   blocks: [
     ['answer', {
@@ -93,7 +93,7 @@ export default {
         'The green light in your editor is similar. It tells you the post follows the plugin\'s rules. ChatGPT never sees the light. It sees the page, if the host lets it in.']
     }],
     ['steps', {
-      tag: 'Working together', h: 'How we work inside a site that other people also use', p: 'Your developer, your marketing person and your host all have a say. We plan around them.',
+      tag: 'Working together', h: 'How we work inside a site that other people also use', p: 'WordPress AEO is shared work. Your developer, your marketing person and your host all have a say, and we plan around them.',
       items: [
         ['Week 1', 'Test the door, then ask the questions', 'Robot access on your main pages, and your buyers\' questions put to the assistants. You get both results, including the embarrassing ones.'],
         ['Weeks 2 to 4', 'One set of facts', 'Duplicate schema comes out, authors go in, and the first rewritten pages arrive as drafts. Nothing is published until you say so.'],

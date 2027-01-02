@@ -4,7 +4,7 @@ export default {
   title: 'Leading AEO Firm for Shopify | Best Shopify AEO Services & Specialists',
   desc: 'Shopify AEO specialists who get your products named when shoppers ask ChatGPT, Perplexity and Google AI what to buy. See what AI says about your store.',
   h1: 'Best AEO Services for Shopify - Get Your Store Cited by AI Search',
-  lede: 'If your store sells to Americans, ChatGPT may already be able to place orders in it. Shopify switches that on by default for eligible stores. What it can\'t switch on is a reason to suggest your product over nine others. We\'re an [AEO agency](/), and that is the part we work on.',
+  lede: 'If your store sells to Americans, ChatGPT may already be able to place orders in it. Shopify switches that on by default for eligible stores. What it can\'t switch on is a reason to suggest your product over nine others. We\'re a Shopify [AEO agency](/), and that is the part we work on.',
   cta: 'Book my free Shopify visibility call', terms: ['Shopify', 'Shopify AEO', 'AEO services', 'AEO agency'],
   blocks: [
     ['answer', {
@@ -68,7 +68,7 @@ export default {
     }],
     ['prose', {
       tag: 'Working with us', h: 'Who does AEO for Shopify brands, and how do you get a quote?',
-      p: 'We do. AEO is the only thing we sell, and this page shows how we go about it on Shopify.',
+      p: 'We do. Web of Picasso is a Shopify AEO agency, and AEO is the only thing we sell.',
       body: [
         {h: 'We work in the theme you have', p: 'You don\'t need a redesign or a new theme. Most of our changes are words, product fields and a few lines of markup. We make them on a copy of your theme, you look at it, and it goes live when you say so.'},
         {h: 'We start from your product data', p: 'Titles, variants, metafields, prices, stock and reviews. That data is what the AI channels receive, so it has to be right before anyone writes a sentence. If you run Shopify Plus with a large catalog, we take it one category at a time.'},

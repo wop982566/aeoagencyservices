@@ -4,7 +4,7 @@ export default {
   title: 'Perplexity SEO Agency | Expert AEO Services for B2B',
   desc: 'Perplexity AEO agency for B2B brands. See which companies Perplexity cites in your market, then let our AEO specialists get you cited. Free call.',
   h1: 'Best Perplexity AEO Services',
-  lede: 'Perplexity puts numbered sources beside every answer, so anybody can check where a claim came from. That suits companies with real evidence and exposes the ones without it. Our Perplexity AEO services find the questions you should be a source for, then build the pages that deserve the number.',
+  lede: 'We\'re a Perplexity AEO agency for B2B companies. Perplexity puts numbered sources beside every answer, so anybody can check where a claim came from. That suits companies with real evidence. Our Perplexity AEO services find the questions you should be a source for, then build the pages that deserve the number.',
   cta: 'Book my free Perplexity check', terms: ['Perplexity', 'Perplexity AEO', 'AEO services'],
   blocks: [
     ['answer', {
@@ -27,6 +27,16 @@ export default {
         {t: 'It sends two robots, and one ignores the sign on the door', p: 'PerplexityBot builds the index and obeys robots.txt. Perplexity-User opens a page when a person asks about it, and generally ignores that file. If your firewall stops either, let them through by name and by the published IP list.', src: ['Perplexity crawler docs', 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers']},
         {t: 'Blocking it doesn\'t make you disappear', p: 'Shut PerplexityBot out and your domain, a headline and a short factual summary may still be listed. You lose the part where you explain yourself.', src: ['Perplexity help center', 'https://www.perplexity.ai/help-center/en/articles/10354969-how-does-perplexity-follow-robots-txt']},
         {t: 'It may remember who is asking', p: 'Saved memories and past searches can shape an answer, and it shows which memory it used. So the founder\'s own account is the worst place to test from.', src: ['Perplexity help center', 'https://www.perplexity.ai/help-center/en/articles/10968016-memory']}]
+    }],
+    ['table', {
+      tag: 'What you get', h: 'What our Perplexity AEO services include', p: 'Five jobs, done every month. Each one ends with something you can open and check.', hl: 2,
+      head: ['Service', 'What we do', 'What you see'],
+      rows: [
+        ['Perplexity visibility check', 'We put your buyers\' questions to Perplexity and log every numbered source.', 'Who is cited in your market today, and for which question'],
+        ['Perplexity optimization of key pages', 'Each question gets its own section, with the answer first and the evidence under it.', 'Pages to approve: 7, 15 or 30, depending on your plan'],
+        ['New evidence pages', 'We publish the prices, methods, tests and comparisons nobody else has.', 'Two to six new pages a month'],
+        ['Outreach to the sources it cites', 'We contact the review sites, lists and articles behind the answers. Included in Pro and Elite.', 'Which of them now mention you'],
+        ['Monthly retest', 'The same questions, asked again in a clean session.', 'How often Perplexity cites you, next to last month']]
     }],
     ['code', {
       tag: 'One passage, rewritten', h: 'Write each section as if it will be read alone',
@@ -107,10 +117,10 @@ export default {
   faq: {h: 'Perplexity questions, answered straight', p: 'If yours isn\'t here, ask us.', q: [
     ['How quickly can a brand new page be cited?', 'The company says a page can enter its index minutes after being crawled. Being picked is slower, because the page then has to beat everything else on that question. New evidence tends to have less competition than a new opinion.'],
     ['We\'d like to keep AI robots out. Can we block it?', 'Partly. robots.txt works on PerplexityBot. Perplexity-User needs a firewall rule, since it generally ignores robots.txt. Before you add one, picture a buyer pasting in your address and asking what you do. With the rule in place, they get somebody else\'s description of you.'],
-    ['Does schema help here?', 'Not as a way in. We still add it, because it lets other systems, Google\'s included, read your prices, dates and authors without guessing. For this assistant, the sentences matter more.'],
-    ['We were quoted for "Perplexity SEO". Is that something different?', 'It is the older label. Perplexity has no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
+    ['How do you measure visibility in Perplexity AI?', 'We ask a fixed set of buyer questions every month, in a clean session, and log every numbered source. You see how often your pages are cited, how often your name appears without a link, and who takes the place when you don\'t. Every answer is saved, so you can check the count yourself.'],
+    ['Is Perplexity SEO the same as Perplexity AEO?', 'Buyers use both names for Perplexity optimization services. SEO is the older label, and AEO is the accurate one. Perplexity has no rankings to climb. There is one answer with a few numbered sources, and the goal is to be one of them.'],
     ['Our tracker already shows we\'re not cited. Now what?', 'Now somebody has to read the pages that are, work out what yours lacks, and write it. That is the part we do. If you don\'t have a tracker, [some of the free ones](/Blog-Page/free-aeo-trackers) are good enough to begin with.'],
     ['Will the work carry over to ChatGPT and Google?', 'Some of it. Clear sections and sourced claims help everywhere. The sites each assistant likes to cite are different, so a mention that earns you a place here may do nothing elsewhere. That is why we check each one on its own.'],
-    ['Do you sell this on its own?', 'No, it comes with our normal plans: $1,999, $2,999 or $4,499 a month, billed monthly. On Core you can make Perplexity one of your two assistants. [Here is what each plan includes](/Pricing-page).']]},
+    ['How much do Perplexity AEO services cost?', 'They come with every plan: $1,999, $2,999 or $4,499 a month, billed monthly with no setup fee. On Core you can make Perplexity one of your two assistants. [Here is what each plan includes](/Pricing-page).']]},
   c: {h: 'Let\'s read the sources together', p: 'Bring one question your best customer would ask. On a free call we put it to Perplexity and go through the numbered list: who is there, which page got them in, and what yours would need.'}
 };

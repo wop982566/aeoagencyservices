@@ -12,7 +12,7 @@ $$('canvas[data-build]').forEach(c => {
 /* tabs: click, or arrow keys */
 $$('[data-tabs]').forEach(t => {
  const B = $$('[role=tab]', t), go = i => B.forEach((b, j) => { b.setAttribute('aria-selected', i == j); b.tabIndex = i == j ? 0 : -1; D.getElementById(b.getAttribute('aria-controls')).hidden = i != j });
- B.forEach((b, i) => { b.onclick = () => go(i); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = (i + d + B.length) % B.length; go(n); B[n].focus() } } });
+ B.forEach((b, i) => { b.onclick = () => go(i); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); const n = (i + d + B.length) % B.length; go(n); B[n].focus() } } });
 });
 /* the part of the page a service works on lights up as you read or point at it */
 $$('[data-xr]').forEach(x => {

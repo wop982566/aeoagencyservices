@@ -6,6 +6,8 @@
   Cache-Control: public, max-age=604800
 /img/site.webmanifest
   Content-Type: application/manifest+json
+/llms-full.txt
+  X-Robots-Tag: noindex
 /app.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 /*
@@ -14,3 +16,4 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
