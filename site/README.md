@@ -102,4 +102,8 @@ Paying ahead: `PREPAY` in `content/plans.mjs` holds the 3 and 6 month discounts.
 
 ## Cookies and analytics
 
-`src/consent.js` decides when Google Tag Manager (GTM-NPQP253L, GA4 G-9PGQVB5VRB) may load; the notice is `cookies()` in `src/app.js`. Europe, the UK, Switzerland, Quebec and Brazil: nothing loads before a yes. Elsewhere it is on until someone turns it off. It runs on the real domain only. Our own events go straight to GA4 through `track()`: `click_book_a_call`, `book_time`, `book_confirmed`, `contact_sent`, `report_start`, `report_email`, `report_ready`, `pay_switch`, `site_search`, `exit_offer_view`.
+`src/consent.js` decides when Google Tag Manager (GTM-NPQP253L, GA4 G-9PGQVB5VRB, property 491315754 "AEO Agency") may load; the notice is `cookies()` in `src/app.js`. Europe, the UK, Switzerland, Quebec and Brazil: nothing loads before a yes. Elsewhere it is on until someone turns it off. It runs on the real domain only.
+
+`src/track.js` loads with it and sends what people do: `content_view` (page type and topic), `ai_visit`, `read_progress`, `page_read`, `faq_open`, `tab_open`, `ask_ai`, `copy_prompt`, `phone_click`, `email_click`, `plan_finder`, `checklist_score`, `calendar_view`, `lead_form_start`, `lead_form_error`, `lead_form_abandon`. Other scripts add `click_book_a_call`, `book_time`, `book_confirmed`, `contact_sent`, `report_start`, `report_ready`, `report_email`, `pay_switch`, `site_search`, `exit_offer_view`. Leads (key events): `book_confirmed`, `contact_sent`, `report_email`.
+
+Names, emails, websites and typed text never go to Google. `wopStory()` adds how a person found us and what they read to their own message, only while cookies are on. The privacy policy says so.

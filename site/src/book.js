@@ -91,7 +91,9 @@ async function book(e) {
    const r = await fetch(API + 'bookings', {method: 'POST', headers: {'content-type': 'application/json', 'cal-api-version': '2024-08-13'}, body: JSON.stringify(b), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined});
    j = await r.json().catch(() => ({})); if (!r.ok || j.status == 'error') throw Object.assign(new Error, {code: r.status, msg: j.error && j.error.message || ''});
   }
-  finish(b, j.data || {}); track('book_confirmed', {plan: plan || ''});
+  finish(b, j.data || {}); dispatchEvent(new Event('wop:lead')); track('book_confirmed', {plan: plan || 'not chosen', pay_months: ahead ? ahead[0] : '1', budget: V('budget')[0] || 'not given'});
+  // the calendar sends its own email; this one adds how the person found us, when we know it
+  if (!demo && window.wopStory && wopStory()) wopLead({name: b.attendee.name, email: b.attendee.email, website: form.website.value.trim(), topic: `Call booked for ${long(slot)}, ${clock(slot)}`, plan: wishes().join(' ')});
  } catch (x) {
   if (/email/i.test(x.msg || '')) say('That email address was not accepted. Please check it and try again.', 1);
   else if (x.code == 409 || /available|already|conflict|not.*slot/i.test(x.msg || '')) { seen = {}; say('Someone just took that time. Please pick another one.', 1); pick.prepend(note); show('pick'); month(1); top(); note.focus({preventScroll: true}) }

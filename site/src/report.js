@@ -92,7 +92,7 @@ async function start(site) {
  await Promise.all(Array.from({length: my.r.ask}, async (_, i) => { try { my.A[i] = await api({step: 'ask', token: my.r.token, i}) } catch (e) { my.A[i] = {fail: 1, companies: [], sources: []} } if (S === my) both() }));
  if (S !== my) return;
  S.done = true; both(); save(); if (!demo) try { history.replaceState(null, '', location.pathname) } catch (e) {}   // a reload shows this report instead of starting over
- track('report_ready'); if (S.email) deliver();
+ track('report_ready', {named_result: S.A.filter(a => a && a.named).length ? 'named' : 'not named'}); if (S.email) deliver();
 }
 /* no server, a busy one, or a site we can't read: be honest and offer to do it by hand */
 function byHand(code) {
@@ -105,7 +105,7 @@ addEventListener('pagehide', () => tell('left before it was sent'));
 async function deliver() {
  if (demo) return panel();
  const my = S;
- try { const r = await api({step: 'send', token: my.r.token, email: my.email, proofs: my.A.map(a => a && a.proof).filter(Boolean)}); if (r.told) my.sent = 1; if (!r.sent) throw 0; my.note = `Sent to ${my.email}. It can take a minute to arrive.` }
+ try { const r = await api({step: 'send', token: my.r.token, email: my.email, story: window.wopStory ? wopStory() : '', proofs: my.A.map(a => a && a.proof).filter(Boolean)}); if (r.told) my.sent = 1; if (!r.sent) throw 0; my.note = `Sent to ${my.email}. It can take a minute to arrive.` }
  catch (e) { my.note = "Your report is open here. The automatic email didn't go out, so we'll send it to you ourselves." }
  if (S !== my) return;
  if (!my.sent) tell('please send them the report by hand'); save(); panel();

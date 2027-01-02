@@ -74,7 +74,7 @@ export default async ({base, ver = '', Px, S, fields, track}) => {
   q.addEventListener('input', draw);
   q.addEventListener('keydown', e => { const m = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (m) { e.preventDefault(); pick(on + m, 1) } else if (e.key == 'Enter') { e.preventDefault(); rows[on] && rows[on].a.click() } });
   d.querySelector('.sdx').onclick = () => d.close(); d.addEventListener('click', e => { if (e.target == d) d.close() });
-  d.addEventListener('close', () => { const v = q.value.trim(); if (v && v != sent) { sent = v; track('site_search', {search_term: v}) } });
+  d.addEventListener('close', () => { const v = q.value.trim(); if (v && v != sent) { sent = v; track('site_search', {search_term: v, results: rows.length}) } });
   const get = f => fetch(base + f + ver).then(r => r.ok ? r.json() : null).catch(() => null);
   const open = () => { d.showModal(); q.select(); q.focus() };
   const load = async () => { ix = undefined; draw(); ix = await get('search.json'); draw() };

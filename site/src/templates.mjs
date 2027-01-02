@@ -151,6 +151,11 @@ const legal=(h,html)=>{const toc=[];html=html.replace(/<h3>(.*?)<\/h3>/g,(_,x)=>
 /* ---------- document ---------- */
 // which share card a page uses; blog posts use their cover
 const SHARE={'why-choose-us':'why','About-page':'about','Pricing-page':'pricing','free-ai-visibility-report':'report','Blog-Page':'blog','Contact-Page':'contact','book-a-call':'call','ai-agents':'agents',services:'services',[AUTHOR.path]:'author',[EDITORIAL.path]:'how'};
+/* what kind of page this is and its subject, for the visit reports */
+const GROUP={core:'service',assistants:'AI assistant',platforms:'website platform',markets:'country',industries:'industry'};
+const groupOf=path=>{const c=SERVICE_PAGES.find(x=>x.path==path),b=path.startsWith('Blog-Page/')&&POSTS.find(x=>x[0]==path.slice(10));
+ if(c)return[GROUP[c.group]||'service',c.name];if(b)return['blog article',b[6]];
+ return({'':['home',''],'Pricing-page':['pricing',''],'book-a-call':['booking',''],'free-ai-visibility-report':['free report',''],'Contact-Page':['contact',''],'Blog-Page':['blog list',''],services:['service','All services']})[path]||['company','']};
 export function page({path,title,desc,body,robots='max-image-preview:large',og='share',extra,html,preview,css:cs=0,dates,updated}){
  if(og=='share'&&SHARE[path])og='share-'+SHARE[path];const card=`${SITE}/img/${og}.jpg`,cardAlt=esc(title.replace(/ - Web Of Picasso$/,'')+', on a dark green card with the Web of Picasso logo');
  const url=SITE+(path?'/'+path:'/');const shapes=[...new Set([...body.matchAll(/data-(?:px|build)="([^"]+)"/g)].flatMap(m=>m[1].split(',')).concat('word',/^(free-ai|Contact|Privacy|Terms|404|ai-agents|how-we)/.test(path)?[]:'lens'))];
@@ -189,7 +194,7 @@ ${jsonld({path,desc,body,dates,html,extra:typeof extra=='function'?extra(updated
 <script>try{localStorage.motion=='on'&&document.documentElement.classList.add('motion-full')}catch(e){}</script>
 ${preview?'':`<script>${CONSENT}</script>`}
 </head>
-<body${xo?` data-xh="${esc(xo[0])}" data-xp="${esc(xo[1])}"`:''}>
+<body data-g="${groupOf(path)[0]}"${groupOf(path)[1]?` data-c="${esc(groupOf(path)[1])}"`:''}${xo?` data-xh="${esc(xo[0])}" data-xp="${esc(xo[1])}"`:''}>
 <a class="skip" href="#main">Skip to content</a>${eng}${/^(book-a-call|free-ai|Privacy|Terms|404)/.test(path)?'':`
 <div class="ob" role="region" aria-label="Offer" data-nosnippet data-q="${REPORT_URL}" hidden><div class="obl"></div><button type="button" aria-label="Hide this message">&times;</button></div><script>ob()</script>`}
 ${header({path,ic,CAL,esc})}
