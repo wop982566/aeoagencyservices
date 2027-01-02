@@ -50,4 +50,8 @@ if(!pv&&(process.env.NETLIFY||process.argv.includes('--netlify'))){const low=p=>
  fs.writeFileSync(out+'_headers',rd_(out+'_headers').replace(/^\/(.*[A-Z].*)$/gm,(m,p)=>'/'+low(p)))}
 if(process.env.NETLIFY&&process.env.CONTEXT=='production'&&process.env.URL=='https://aeoagencyservices.com'){
  fs.rmSync(root+'edge/hide-copies.mjs',{force:true});fs.appendFileSync(out+'_redirects',`\nhttps://${process.env.SITE_NAME}.netlify.app/* https://aeoagencyservices.com/:splat 301!\n`);console.log('live domain: the netlify.app address now redirects to it')}
+/* classes that scripts put on <html> reach every element on the page, so they must never double as the class of something else (one once squeezed every button) */
+{const css=fs.readdirSync(root+'src').filter(f=>f.endsWith('.css')).map(f=>rd('src/'+f)).join('\n'),js=fs.readdirSync(root+'src').filter(f=>/\.m?js$/.test(f)).map(f=>rd('src/'+f)).join('\n');
+ for(const c of new Set([...js.matchAll(/documentElement\.classList\.(?:add|toggle)\('([\w-]+)'/g)].map(m=>m[1]))){
+  if(pages.some(p=>new RegExp(`class="[^"]*\\b${c}(?![\\w-])`).test(p.body))||new RegExp(`\\.${c}(?![\\w-])\\s+(?!\\*)[a-z.#\\[]`).test(css.replace(new RegExp(`html(:not\\()?\\.${c}\\)?`,'g'),'')))throw new Error(`The class "${c}" is set on <html> and also used elsewhere. Give one of them another name.`)}}
 console.log(pages.length,'pages ->',out);
