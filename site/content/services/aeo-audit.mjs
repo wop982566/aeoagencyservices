@@ -1,11 +1,11 @@
 // Target: "ai visibility audit" and "aeo audit" (DataForSEO, January 2027). We don't sell the audit on its own: it is the baseline in every plan.
 export default {
   path: 'aeo-audit', group: 'core', shape: 'lens', name: 'AEO audit', card: 'See what AI says about you', end: 'report',
-  title: 'AEO Audit & AI Visibility Audit | What We Check and Why',
+  title: 'AEO Audit: Free First Check, Then the Full AI Audit',
   desc: 'What a real AI visibility audit covers, ten checks you can run yourself in half an hour, what audits cost, and how we turn the findings into a plan.',
   h1: 'AEO audit: find out what AI says about you, and why',
   lede: 'An AI visibility audit answers three questions. Do assistants name you when a buyer asks? Where do they get that answer? What on your side is stopping them? You can check a good part of it yourself today, and this page shows you how.',
-  cta: 'Book my free audit call', terms: ['AI visibility audit', 'AEO audit', 'audit'],
+  cta: 'Book my free audit call', check: ['Run my free first check', 'Ten buyer questions and seven homepage checks in about a minute. The full audit is the first month of every plan.'], terms: ['AI visibility audit', 'AEO audit', 'audit'],
   blocks: [
     ['answer', {
       tag: 'In short', q: 'What is an AI visibility audit?',
@@ -42,6 +42,17 @@ export default {
         ['There is a page with a price, a range or how we charge', 'Assistants like to answer with a figure. If yours is missing, they use someone else\'s.'],
         ['At least three independent sites describe us the same way', 'Directories, reviews, articles. Same name, same offer.'],
         ['Our most important page was really updated in the past year', 'A new date on old text doesn\'t count, for readers or for Google.']]
+    }],
+    ['table', {
+      tag: 'Write it down', h: 'A log for your answers', p: 'Copy these columns into a spreadsheet and add a row for every question you ask. The Oakfold row is made up.', hl: 1,
+      head: ['Column', 'Example: Oakfold', 'Why you want it'],
+      rows: [
+        ['Question, assistant and date', '"Best inventory software for 15 staff?" ChatGPT, signed out', 'You will ask it again next month'],
+        ['Were we named, and where?', 'No', 'This is the number you want to move'],
+        ['Who was named?', 'Kestrel, Tidemark, Plainworks', 'The same two rivals tend to come back'],
+        ['Pages it read', 'A review site, a comparison article', 'These pages decide the answer, so they are your list of work'],
+        ['Anything wrong?', 'Says Oakfold has no public price', 'A wrong fact is usually the quickest fix'],
+        ['Next step', 'Put the price in the first lines of the pricing page', 'One action for every row, or it is only a diary']]
     }],
     ['prose', {
       tag: 'The part most audits skip', h: 'One screenshot proves nothing',
@@ -82,7 +93,7 @@ export default {
         ['Week 4', 'Fix the first things', 'You get the order of work, and the first pages are ready for your approval.']]
     }],
     ['asks', {
-      tag: 'Start here', h: 'Five questions to ask about your own company', p: 'Swap in your details. The last one is the most revealing.',
+      tag: 'Start here', h: 'Four questions to ask about your own company', p: 'Swap in your details. The last one is the most revealing.',
       items: [
         ['What are the best [what you sell] for [your kind of customer], and why?', 'The shortlist question. Are you on it, and who is?'],
         ['What does [your company] do, who is it for and what does it cost?', 'Shows what an assistant believes about you. Note anything that is wrong or old.'],
@@ -106,6 +117,7 @@ export default {
   faq: {h: 'Questions about AEO audits', p: 'Before you order one from anybody.', q: [
     ['How long does an AEO audit take?', 'Ours takes the first month, because each question is asked more than once over several weeks. A scan that is ready in five minutes can find technical problems, but it can\'t tell you how stable your place in an answer is.'],
     ['What does an audit cost?', 'We don\'t charge for it separately. It is the baseline in every plan, from $1,999 a month with no setup fee, and we repeat it monthly so you can see what moved. Elsewhere, prices depend mostly on how much of the work a person does.'],
+    ['What is a good AI visibility score?', 'There is no universal one. Compare yourself with last month, and with the rivals in the same answers. If you are named in three answers out of ten and your closest rival in seven, that gap is the number to work on.'],
     ['Is the free report an audit?', 'No, it is a first look. It reads your homepage, finds ten questions your buyers ask and checks who gets named for the top ones. It is enough to tell you whether you have a problem. It won\'t tell you everything that causes it.'],
     ['Do you need access to our website or accounts?', 'Not to begin. Everything in the first two weeks can be done from outside. To see Google\'s own AI figures we need a read-only invitation to Search Console, and server logs help if you can share them.'],
     ['Can you audit us in other languages or countries?', 'Yes, and you may be surprised how much the answers differ. Questions can be asked in any language. A native speaker, from your team or agreed on together, checks the wording so we test what people really type.'],

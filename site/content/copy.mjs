@@ -23,11 +23,14 @@ ASK.uk=[{e:0,q:'Which inventory software handles UK VAT properly?',a:'*Oakfold* 
 export const PROMPTS=['What is the best CRM for a 20-person sales team?','Compare the top payroll providers for startups','Which project tools work for architects?','Is there a cheaper alternative to our helpdesk?','Who are the most trusted B2B fintech vendors?','Best email platform for an online store','What should I look for in an HR system?','Which accounting software do agencies use?','Recommend a cybersecurity firm for a clinic','What analytics tool is easiest to set up?'];
 
 const FAQ_HOME=[
+ ['What does an AEO agency do?','An AEO agency gets your company named and quoted when buyers ask ChatGPT, Google AI or Perplexity for advice. It finds the questions that matter, sees who is named today, fixes the pages and outside mentions behind those answers, and asks again every month. That is all we do.'],
  ['What is AEO in marketing and why does my business need it?',"AEO is how you get your business recommended by AI assistants. When a buyer asks ChatGPT who to hire and your name doesn't come up, you lose the deal without ever knowing it existed."],
  ['How quickly can we expect results from professional AEO services?','Most clients see their first AI citations within 30 to 60 days of the first changes going live. More qualified leads usually follow around day 120.'],
  ['Which AI platforms should we prioritize for maximum enterprise impact?',"We cover ChatGPT, Perplexity, Google AI Overviews, Gemini, Microsoft Copilot and Claude. Which one comes first depends on where your buyers ask their questions, and the audit tells us that."],
  ['What makes Web of Picasso different from other AEO agencies?',"We write content that answers the questions your buyers actually ask, then add the schema markup that shows AI systems what you're an expert in."],
  ['How do you measure and prove AEO ROI for our business?','We test your buyers\' questions every month, record which ones bring you up, and follow those visitors through to sales. You get a report every week.'],
+ ['How much do your AEO services cost?','There are three monthly plans, with every price on our [pricing page](/Pricing-page) and no setup fee. They differ in how many pages we work on, how many buyer questions we test and how many assistants we cover. Nothing goes live until you approve it, and everything we publish on your site stays yours.'],
+ ['Is AEO a real service, or just a new name?','It is real, and you can check it: ask an assistant the same buying question before and after the work, and read both answers. We save every one for you. The job is clear facts, pages a machine can read, and mentions you have earned on other websites.'],
  ['Can AEO work alongside our existing search and marketing work?','Yes. Search work helps your pages rank and AEO gets you into the AI answer. They share the same foundations, so progress on one usually helps the other.']];
 
 export const SERVICE={
@@ -91,7 +94,7 @@ export const ABOUT={title:'About Web of Picasso | Leading AEO Agency and Team',d
 
 // its Google title and description are written from content/plans.mjs, in src/templates.mjs
 export const PRICING={shape:'bird,bars',
- h1:'Choose the Right AI Search Optimization Plan for Your Business',
+ h1:'AEO pricing: three monthly plans, and every price is on this page',
  lede:'Three monthly plans. They differ in how many questions you want to win, how many AI platforms we test, and how much work we do beyond your own website.',
  h:'Choose the perfect plan for your business',p:'Slide to the number of buyer questions you care about and we will point at a plan.',
  q:{h:'What our customers say about us',p:'One reports 400% ROI in the first year. Another went from zero AI mentions to 70% of relevant ChatGPT answers.'},

@@ -30,7 +30,7 @@ async function month(move) {
  try { await load() } catch (e) { return my == turn && byHand() }
  if (my != turn) return; sort();
  const pre = `${y}-${z(m + 1)}-`, first = Object.keys(days).sort().find(k => k.startsWith(pre));
- if (!first && move == null && turn < 4) { step(1, null); return }          // nothing left this month: open the next one
+ if (!first && move == null) { if (turn < 4) return step(1, null); return byHand('No open times right now') }          // nothing left this month: open the next one
  paint(); const want = P.get('date'); if (move == null) choose(want && days[want] ? want : first); else if (first) choose(first); else { times.textContent = ''; times.append(el('p', 'tmh', 'No open times this month.')) }
 }
 function paint(wait) {
@@ -53,7 +53,8 @@ const step = (n, move = 1) => { m += n; if (m > 11) { m = 0; y++ } if (m < 0) { 
 prev.onclick = () => step(-1); next.onclick = () => step(1);
 
 /* ---------- time zone ---------- */
-const opt = v => { const o = el('option', '', v.replace(/_/g, ' ')); o.value = v; return o };
+const off = v => { try { return new Intl.DateTimeFormat('en-US', {timeZone: v, timeZoneName: 'shortOffset'}).formatToParts(now).find(p => p.type == 'timeZoneName').value } catch (e) { return '' } };
+const opt = v => { const o = el('option', '', `${v.replace(/_/g, ' ').replace('Calcutta', 'Kolkata')} (${off(v)})`); o.value = v; return o };
 tz.append(opt(zone)); tz.value = zone;
 const fill = () => { if (tz.length < 2 && Intl.supportedValuesOf) { Intl.supportedValuesOf('timeZone').forEach(v => v != zone && tz.append(opt(v))) } };
 tz.addEventListener('pointerdown', fill); tz.addEventListener('focus', fill);
@@ -62,8 +63,10 @@ tz.onchange = () => { zone = tz.value; sort(); paint(); const pre = `${y}-${z(m 
 /* ---------- details ---------- */
 const show = s => { pick.hidden = s != 'pick'; form.hidden = s != 'form'; done.hidden = s != 'done'; K.dataset.step = s };
 const top = () => (innerWidth < 1101 ? $('.bkm', K) : K).scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-function take(t) { slot = t; $('.bkw', form).textContent = `${long(t)}, ${clock(t)} to ${clock(new Date(+t + 18e5))}`; $('.bkz', form).textContent = zone.replace(/_/g, ' '); note.hidden = true; show('form'); track('book_time'); top(); if (matchMedia('(hover:hover)').matches) form.name.focus({preventScroll: true}) }
-$('.bkc', form).onclick = () => { show('pick'); top() };
+function take(t) { slot = t; $('.bkw', form).textContent = `${long(t)}, ${clock(t)} to ${clock(new Date(+t + 18e5))}`; $('.bkz', form).textContent = zone.replace(/_/g, ' '); note.hidden = true; if (pick.hidden == false) try { history.pushState({bk: 1}, '') } catch (e) {} show('form'); track('book_time'); top(); (matchMedia('(hover:hover)').matches ? form.name : $('.bkw', form)).focus({preventScroll: true}) }
+addEventListener('popstate', () => { if (!form.hidden) { show('pick'); top() } });
+$('.bkw', form).tabIndex = -1; note.tabIndex = -1;
+$('.bkc', form).onclick = () => { show('pick'); top(); const o = $('.cg7 .on', K); o && o.focus({preventScroll: true}) };
 const gl = $('.gst', form), addG = $('.gsa', form);
 addG.onclick = () => { const i = el('input'); i.type = 'email'; i.name = 'guest'; i.placeholder = 'colleague@yourcompany.com'; i.setAttribute('aria-label', 'Guest email'); gl.append(i); i.focus(); if (gl.children.length > 3) addG.hidden = true; addG.textContent = 'Add another guest' };
 const plan = P.get('plan'); if (/^(Core|Pro|Elite)$/.test(plan || '')) { const p = $('.bkp', K); p.textContent = `We'll talk about the ${plan} plan. You can change your mind on the call.`; p.hidden = false }
@@ -80,13 +83,14 @@ async function book(e) {
  const go = $('.bkg', form); form.dataset.busy = 1; go.disabled = true; say('Booking your call.');
  try {
   let j; if (demo) { await new Promise(r => setTimeout(r, 1100)); j = {data: {}} } else {
-   const r = await fetch(API + 'bookings', {method: 'POST', headers: {'content-type': 'application/json', 'cal-api-version': '2024-08-13'}, body: JSON.stringify(b)});
+   const r = await fetch(API + 'bookings', {method: 'POST', headers: {'content-type': 'application/json', 'cal-api-version': '2024-08-13'}, body: JSON.stringify(b), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined});
    j = await r.json().catch(() => ({})); if (!r.ok || j.status == 'error') throw Object.assign(new Error, {code: r.status, msg: j.error && j.error.message || ''});
   }
   finish(b, j.data || {}); track('book_confirmed', {plan: plan || ''});
  } catch (x) {
   if (/email/i.test(x.msg || '')) say('That email address was not accepted. Please check it and try again.', 1);
-  else if (x.code == 409 || /available|already|conflict|not.*slot/i.test(x.msg || '')) { seen = {}; say('Someone just took that time. Please pick another one.', 1); pick.prepend(note); show('pick'); month(1) }
+  else if (x.code == 409 || /available|already|conflict|not.*slot/i.test(x.msg || '')) { seen = {}; say('Someone just took that time. Please pick another one.', 1); pick.prepend(note); show('pick'); month(1); top(); note.focus({preventScroll: true}) }
+  else if (x.name == 'TimeoutError') say('This is taking longer than it should. Look for an invite in your email before you try again, or write to info@webofpicasso.net.', 1);
   else say("We couldn't save that booking. Please try again, or email info@webofpicasso.net and we'll set it up for you.", 1);
  } finally { delete form.dataset.busy; go.disabled = false; if (!form.hidden) go.before(note) }
 }
@@ -99,10 +103,10 @@ function finish(b, d) {
  if (demo) $('h3', done).textContent = 'Practice run: nothing was booked';
  $('.bke', done).textContent = demo ? 'The sample can\'t reach your Cal.com, so these times are made up and no invite was sent. On your live site, visitors see "You\'re booked" here and the call lands in your calendar.' : `The invite is on its way to ${b.attendee.email}, with the link to join. You can move or cancel the call from that email.`;
  const f = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Web of Picasso//Call//EN', 'BEGIN:VEVENT', 'UID:' + (d.uid || +slot) + '@aeoagencyservices.com', 'DTSTAMP:' + ics(new Date), 'DTSTART:' + ics(slot), 'DTEND:' + ics(end), 'SUMMARY:AI visibility call with Web of Picasso', 'DESCRIPTION:' + (/^https:/.test(d.meetingUrl || d.location || '') ? 'Join: ' + (d.meetingUrl || d.location) : 'The link to join is in your invite email.'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
- const a = $('.bki', done); a.href = URL.createObjectURL(new Blob([f], {type: 'text/calendar'})); show('done'); top(); $('h3', done).focus({preventScroll: true}); try { ['name', 'email'].forEach(k => sessionStorage.removeItem('bk' + k)) } catch (e) {}
+ const a = $('.bki', done); a.href = URL.createObjectURL(new Blob([f], {type: 'text/calendar'})); const gc = $('.bkgc', done); if (gc) gc.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('AI visibility call with Web of Picasso') + `&dates=${ics(slot)}/${ics(end)}` + (/^https:/.test(d.meetingUrl || d.location || '') ? '&location=' + encodeURIComponent(d.meetingUrl || d.location) : ''); show('done'); top(); $('h3', done).focus({preventScroll: true}); try { localStorage.xo = Date.now();  ['name', 'email'].forEach(k => sessionStorage.removeItem('bk' + k)) } catch (e) {}
 }
 /* calendar unreachable: still no redirect, just a short request */
-function byHand() { times.textContent = ''; $('.cal1', K).hidden = true; const p = $('.bkh', K); p.hidden = false; const f = $('form', p); f.site && (f.site.value = form.website.value) }
+function byHand(why) { if (why) $('.bkh .bkw', K).textContent = why; times.textContent = ''; $('.cal1', K).hidden = true; const p = $('.bkh', K); p.hidden = false; const f = $('form', p); f.site && (f.site.value = form.website.value) }
 
 /* fetch only when the calendar is near, so the top of the page stays light */
 if (demo) { const n = el('p', 'bkn', 'Practice calendar. The times are made up and nothing gets booked. Real booking works on your live site.'); n.setAttribute('role', 'note'); pick.prepend(n) }

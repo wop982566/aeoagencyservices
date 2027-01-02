@@ -28,6 +28,17 @@ export default {
         ['Fifth', 'Join them up', 'Internal links that tell a reader, and a crawler, which page answers what.'],
         ['Sixth', 'Ask again', 'The same questions go back to the assistants. You see the answers from before and after in your client portal.']]
     }],
+    ['table', {
+      tag: 'What lands on your desk', h: 'What you receive, and how to check it', p: 'You should never have to take our word for it. Every job comes with a test you can run yourself.', hl: 1,
+      head: ['The job', 'What you receive', 'How you check it'],
+      rows: [
+        ['Access', 'The rules we found, and the lines we changed', 'Ask an assistant to open the page and tell you what it says'],
+        ['Facts', 'One fact sheet: name, price, address, founder, what you sell', 'Compare it with three profiles. They should match'],
+        ['Schema', 'The code for each type of page', 'Google\'s rich results test reads it, and it says what the page says'],
+        ['Key pages', 'A draft to approve, old and new side by side', 'The answer and the price are in the first lines'],
+        ['Links', 'The list of links we added', 'Every key page is one click from a page people visit'],
+        ['Retest', 'Saved answers from before and after, in your portal', 'Read them next to each other']]
+    }],
     ['prose', {
       tag: 'Homepage schema', h: 'The best homepage schema strategy is a short one',
       p: 'This is the part people overbuild. One accurate block beats six clever ones.',

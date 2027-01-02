@@ -10,6 +10,20 @@
   X-Robots-Tag: noindex
 /app.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/book.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/report.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/search.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/post.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/pages.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/icons.svg
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/menu.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN

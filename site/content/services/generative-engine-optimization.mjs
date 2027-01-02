@@ -9,8 +9,8 @@ export default {
   cta: 'Book my free GEO visibility call', terms: ['generative engine optimization', 'GEO agency', 'GEO services'],
   blocks: [
     ['answer', {
-      tag: 'In short', q: 'What does a GEO agency do that an AEO agency doesn\'t?',
-      a: 'AEO (Answer Engine Optimization) gets your page quoted when someone asks AI one question. GEO (Generative Engine Optimization) gets your company recommended when AI reads many sources and writes a comparison, a shortlist or a report. AEO works mostly on your own pages. GEO works on everything else the AI reads about you.',
+      tag: 'In short', q: 'What is a GEO agency, and how is it different from an AEO agency?',
+      a: 'A GEO agency gets your company recommended when AI compares suppliers. AEO (Answer Engine Optimization) gets your page quoted when someone asks one question. GEO (Generative Engine Optimization) works on the longer answers, where AI reads many sources and writes a comparison, a shortlist or a report. AEO works mostly on your own pages. GEO works on everything else the AI reads about you.',
       more: ['Buyers do both in the same afternoon. They ask what something costs, then they ask who to choose. We are built for both questions, and our plans cover both.'],
       facts: [
         ['What you win', 'A place in AI comparisons and shortlists'],
@@ -36,6 +36,16 @@ export default {
         {h: 'It splits the question up', p: 'Ask for the best payroll software for a 50-person company and the assistant runs [several smaller searches](https://ahrefs.com/blog/query-fan-out-chatgpt/) behind the scenes: prices, reviews, complaints, alternatives. You can be perfect on one of them and invisible on the other four.'},
         {h: 'It looks for agreement', p: '[ChatGPT leans on reference sites, forums and reviews](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) far more than on any one company\'s website. When several of them describe you the same way, it has something safe to repeat. When your website, your G2 profile and a three-year-old article all say something different, it has a reason to pick someone else.'},
         {h: 'It needs a reason to choose', p: 'In the [Princeton-led study that gave GEO its name](https://arxiv.org/abs/2311.09735), the best page changes raised visibility in AI answers by up to 40%. What helps is concrete: a figure, a source, a named customer type. "Best for wholesalers with two warehouses" can go straight into a comparison.'}]
+    }],
+    ['table', {
+      tag: 'How we do it', h: 'One shortlist, taken apart', p: 'An assistant leaves Oakfold off a shortlist of inventory tools. Here are the five pages it read, and what our GEO services do about each. The companies are made up.', hl: 2,
+      head: ['What AI read', 'What we find there', 'What we do'],
+      rows: [
+        ['A review site', 'Oakfold\'s profile has last year\'s price and four reviews', 'Correct the profile, then help you ask recent customers for a review'],
+        ['A comparison article', 'Names three rivals and leaves Oakfold out', 'Write to the author with three facts they can check'],
+        ['A forum thread', 'Someone asks for a tool for 15 staff. Nobody mentions Oakfold', 'Give a named person at Oakfold a useful answer to post'],
+        ['A rival\'s own list', 'It ranks itself first', 'Leave it, and publish a better comparison on your own site'],
+        ['Oakfold\'s pricing page', 'Has a price, and never says who it suits', 'Add one line: best for warehouses with 5 to 50 staff']]
     }],
     ['flip', {
       tag: 'Try it', h: 'Would AI have a reason to pick you?', p: 'A shortlist needs a "best for" line beside every name. Tap a card to see one it can use.', bad: 'Left out', good: 'Shortlisted',

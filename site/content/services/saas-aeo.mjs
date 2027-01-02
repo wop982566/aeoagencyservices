@@ -97,7 +97,7 @@ export default {
       items: [
         ['Week 1', 'Ask what you cost', 'We ask the assistants for your price, plans and integrations and set the answers beside the truth. Then we ask who they would shortlist.'],
         ['Weeks 2 to 4', 'Correct the facts', 'Pricing page, docs and schema on your side. On Pro and Elite, your G2, Capterra and partner profiles as well.'],
-        ['Month 2', 'Write what decides a purchase', 'Two to six pages a month: comparisons, integrations, moving from another tool. First citations usually come 30 to 60 days after pages go live.'],
+        ['Month 2', 'Write what decides a purchase', 'Two to six pages a month: integrations, moving from another tool and, from Pro, comparisons. First citations usually come 30 to 60 days after pages go live.'],
         ['Month 3', 'Get into other people\'s articles', 'On Pro and Elite we write to the roundups that name your competitors and skip you. Then every question is asked again.'],
         ['Around day 120', 'Look at pipeline', 'Qualified leads usually follow about now. We read three things together: what people say on your form, visits from assistants, and which questions name you.']]
     }],

@@ -30,7 +30,7 @@ async function api(b) {
 function head() {
  paper.textContent = '';
  const h = el('div', 'rh1'); h.append(el('p', 'tag', demo ? 'Sample report, made-up company' : 'AI visibility report'), el('h2', '', S.r ? S.r.site : S.site));
- h.append(el('p', 'rsum', S.r ? `${S.r.brand} sells ${S.r.sells} to ${S.r.buyer}. If that's wrong, AI assistants may have it wrong too.` : 'Reading the homepage and working out what it sells.'));
+ if (!S.hand) h.append(el('p', 'rsum', S.r ? `${S.r.brand} sells ${S.r.sells} to ${S.r.buyer}. If that's wrong, AI assistants may have it wrong too.` : 'Reading the homepage and working out what it sells.'));
  paper.append(h);
 }
 function draw() {
@@ -58,11 +58,11 @@ function draw() {
  r.checks.forEach(c => { const l = el('li', c.ok ? 'ok' : 'fix'); l.append(el('b', '', c.t), el('span', '', c.d)); u.append(l) }); k.append(u); paper.append(k);
  if (S.done && full) {
   const got = S.A.filter(x => x && x.named).length, n = S.A.filter(x => x && !x.fail).length, e = el('section', 'rnx');
-  e.append(el('h3', '', got == n ? 'You are in every answer. Keep it that way.' : `${n - got} of ${n} answers went to someone else`), el('p', '', got == n ? 'Tanuj can show you what is holding you up there, and which of the other questions are still open. 30 minutes, free.' : `Tanuj Sarva started Web of Picasso to get companies like ${r.brand} into answers like these. On a free call, Tanuj asks AI the question again with you, shows you why those names come up, and tells you the first three things to change.`));
+  e.append(el('h3', '', !n ? "The live answers didn't come back this time" : got == n ? 'You are in every answer. Keep it that way.' : `${n - got} of ${n} answers went to someone else`), el('p', '', !n ? 'Your questions and homepage checks are above. Run it again in a minute, or pick a time and Tanuj will ask the questions with you, live.' : got == n ? 'Tanuj can show you what is holding you up there, and which of the other questions are still open. 30 minutes, free.' : `Tanuj Sarva started Web of Picasso to get companies like ${r.brand} into answers like these. On a free call, Tanuj asks AI the question again with you, shows you why those names come up, and tells you the first three things to change.`));
   const t = el('a', 'b g', 'Pick a time with Tanuj'); t.href = book(); const pr = el('button', 'b l', 'Print or save as PDF'); pr.type = 'button'; pr.onclick = () => print(); const w = el('div', 'row'); w.append(t, pr); e.append(w); paper.append(e);
  }
 }
-const book = () => $('a[data-book]').getAttribute('href') + '?site=' + encodeURIComponent(S.r ? S.r.site : S.site);
+const book = () => $('a[data-book]').getAttribute('href') + '?site=' + encodeURIComponent(S.r ? S.r.site : S.site) + '#cal';
 const STEPS = () => [[!!S.r, 'Read the homepage', S.r ? 'Done' : 'Reading'], [!!S.r, 'Find what buyers ask', S.r ? '10 questions' : 'Waiting'], ...Array.from({length: S.r ? S.r.ask : 4}, (_, i) => [!!S.A[i], `Ask question ${i + 1}`, S.A[i] ? 'Answered' : S.r ? 'Asking' : 'Waiting'])];
 function panel() {
  const L = STEPS(), n = L.filter(x => x[0]).length, bar = $('.rpb', side); bar.textContent = '';
@@ -85,7 +85,7 @@ async function start(site) {
  try { localStorage.site = site } catch (e) {}
  S = {site, r: null, A: [], email: '', done: false}; track('report_start'); run.hidden = false; $('#top').classList.add('on'); both(); run.scrollIntoView({block: 'start'});
  try { S.r = await api({step: 'read', site}) } catch (e) {
-  if (WHY[e.code]) { run.hidden = true; $('#top').classList.remove('on'); msg.textContent = WHY[e.code]; msg.hidden = false; F[0].site.focus(); return }
+  if (WHY[e.code]) { run.hidden = true; $('#top').classList.remove('on'); msg.hidden = false; msg.textContent = WHY[e.code]; F[0].site.setAttribute('aria-invalid', 'true'); F[0].site.focus(); return }
   return byHand(e.code);
  }
  both();
@@ -98,7 +98,7 @@ function byHand(code) {
  $('.rpb', side).textContent = ''; $('.rst', side).textContent = ''; $('.rpc', side).textContent = ''; $('.rtt', side).textContent = 'Where should we send it?'; $('.rnt', side).textContent = 'One email with your results. No list.';
 }
 async function deliver() {
- try { const r = await api({step: 'send', token: S.r.token, email: S.email, proofs: S.A.map(a => a && a.proof).filter(Boolean)}); if (r.sent) S.note = `Sent to ${S.email}. It can take a minute to arrive.` } catch (e) {}
+ try { const r = await api({step: 'send', token: S.r.token, email: S.email, proofs: S.A.map(a => a && a.proof).filter(Boolean)}); if (r.sent) S.note = `Sent to ${S.email}. It can take a minute to arrive.` } catch (e) { S.note = "The report is open here, but the email didn't go out. Use Print or save as PDF to keep it." }
  panel();
 }
 $('form', side).addEventListener('submit', e => { e.preventDefault(); mail() });
@@ -106,9 +106,9 @@ $('form button', side).addEventListener('click', e => { e.preventDefault(); mail
 function mail() {
  const i = $('input[type=email]', side); if (!i.reportValidity()) return; if ($('input[name=company]', side).value) return;
  S.email = i.value.trim(); track('report_email');
- if (!demo) fetch(LEADS, {method: 'POST', keepalive: true, headers: {'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ' (please run by hand)' : ''), sells: S.r ? S.r.sells : ''})}).catch(() => {});
- if (S.hand) { $('form', side).hidden = true; $('.rtt', side).textContent = 'Thank you. It is on our list.'; $('.rnt', side).textContent = `We'll write to ${S.email}.`; return }
- S.note = demo ? 'In this sample nothing is sent. On your live site the report also goes to this inbox.' : ''; both(); save(); if (S.done) deliver();
+ const kept = demo ? Promise.resolve({ok: true}) : fetch(LEADS, {method: 'POST', keepalive: true, headers: {'content-type': 'application/json', accept: 'application/json'}, body: JSON.stringify({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ' (please run by hand)' : ''), sells: S.r ? S.r.sells : ''})}).catch(() => ({ok: false}));
+ if (S.hand) { const t = $('.rtt', side), q = $('.rnt', side); t.textContent = 'Saving'; kept.then(r => { $('form', side).hidden = r.ok; t.textContent = r.ok ? 'Thank you. It is on our list.' : "That didn't save"; q.textContent = r.ok ? `We'll write to ${S.email}.` : 'Please try again, or write to info@webofpicasso.net.'; if (!r.ok) S.email = '' }); return }
+ S.note = demo ? 'In this sample nothing is sent. On your live site the report also goes to this inbox.' : ''; both(); save(); if (S.done) deliver(); const h = $('h2', paper); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); h.scrollIntoView({block: 'center'}) }
 }
 F.forEach(f => { const go = e => { e.preventDefault(); if (f.site.reportValidity()) start(f.site.value) }; f.addEventListener('submit', go); $('button', f).addEventListener('click', go) });
 const asked = new URLSearchParams(location.search).get('site');

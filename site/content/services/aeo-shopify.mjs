@@ -27,6 +27,18 @@ export default {
         {ul: ['Price and stock are right today, on every variant', 'Your terms, privacy and refund policies are filled in, because the channel requires all three', 'Your margin survives a return from someone who never saw your size guide', 'Nothing you sell needs a conversation first, like custom work or trade-only pricing']}]
     }],
     ['table', {
+      tag: 'Start here', h: 'Shopify AEO in seven steps, with the place to click', p: 'In the order we do them. The first three decide whether AI can see your products at all.', hl: 1,
+      head: ['Step', 'Where to click', 'What it changes'],
+      rows: [
+        ['1. Check that your store is eligible', 'Sales channels, then Agentic', 'Shows which AI channels can list you today'],
+        ['2. Fill in terms, privacy and refunds', 'Settings, then Policies', 'The ChatGPT channel asks for all three'],
+        ['3. Complete every product', 'Products: a title, an image and a price above zero', 'Anything less is left out of the catalog'],
+        ['4. Send size, material and fit', '[Channel mapping](https://help.shopify.com/en/manual/shopify-catalog/mapping) in Shopify Catalog', 'AI channels receive the details shoppers ask about'],
+        ['5. Say who each bestseller suits', 'The product description, first two lines', 'Gives an assistant a reason to pick it'],
+        ['6. Make reviews readable', 'Your review app\'s settings', 'The words sit in the page, where a machine can read them'],
+        ['7. Read what AI says in your name', 'The free Knowledge Base app', 'Wrong answers about returns cost you orders']]
+    }],
+    ['table', {
       tag: 'Channel by channel', h: 'Which AI channels are open to you depends on where you ship',
       p: 'This is the part that catches stores in Europe, the Gulf and New Zealand. Check your row before you pay anyone to "get you into ChatGPT".', hl: 1,
       head: ['Channel', 'Who can use it', 'The catch'],

@@ -103,7 +103,7 @@ export default {
       items: [
         ['Week 1', 'We agree on the questions', 'Ten, 25 or 45 of them, depending on your plan, worded the way your buyers talk. We ask every one and save the answers. That is the line we measure from.'],
         ['Weeks 2 to 4', 'We open the door', 'Robot access, titles, descriptions and company facts, plus your Business Hub claim. The first rewritten pages come to you for approval.'],
-        ['Month 2', 'We write what is missing', 'New pages for the questions you lost: a comparison, a price guide, a plain page on who you suit and who you don\'t.'],
+        ['Month 2', 'We write what is missing', 'New pages for the questions you lost: a price guide, a plain page on who you suit and, from Pro, a comparison.'],
         ['Month 3', 'We ask again and adjust', 'The same questions, side by side with week 1. Pages that moved get left alone. The ones that didn\'t get another look.'],
         ['Every week', 'You get a report you can check', 'Saved answers, who was named, and what we did. Visits arrive in your analytics tagged utm_source=chatgpt.com, so you can follow them to a form. Qualified leads usually follow around day 120.']]
     }]
