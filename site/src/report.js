@@ -96,8 +96,11 @@ function byHand(code) {
  S.hand = 1; head(); const p = el('section', 'rpk'); p.append(el('h3', '', code == 'unreadable' ? "There isn't enough text on that homepage for a robot" : 'The automatic report is busy right now'), el('p', '', (code == 'unreadable' ? "That's worth knowing in itself: AI assistants read pages the same way. " : '') + 'Leave your email and one of us will run it for you and send you what we find.')); paper.append(p);
  $('.rpb', side).textContent = ''; $('.rst', side).textContent = ''; $('.rpc', side).textContent = ''; $('.rtt', side).textContent = 'Where should we send it?'; $('.rnt', side).textContent = 'One email with your results. No list.';
 }
+/* the finished report emails the team as well. If someone leaves before that, or it fails, tell the team here, so no lead is missed */
+const tell = why => { if (demo || !S || !S.email || S.hand || S.sent) return; S.sent = 1; wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report, ' + why, sells: S.r ? S.r.sells : ''}) };
+addEventListener('pagehide', () => tell('left before it was sent'));
 async function deliver() {
- try { const r = await api({step: 'send', token: S.r.token, email: S.email, proofs: S.A.map(a => a && a.proof).filter(Boolean)}); if (r.sent) S.note = `Sent to ${S.email}. It can take a minute to arrive.` } catch (e) { S.note = "The report is open here, but the email didn't go out. Use Print or save as PDF to keep it." }
+ try { const r = await api({step: 'send', token: S.r.token, email: S.email, proofs: S.A.map(a => a && a.proof).filter(Boolean)}); if (r.sent) S.sent = 1; if (r.sent) S.note = `Sent to ${S.email}. It can take a minute to arrive.` } catch (e) { S.note = "The report is open here, but the email didn't go out. Use Print or save as PDF to keep it." ; tell('the email to them failed') }
  panel();
 }
 $('form', side).addEventListener('submit', e => { e.preventDefault(); mail() });
@@ -105,7 +108,7 @@ $('form button', side).addEventListener('click', e => { e.preventDefault(); mail
 function mail() {
  const i = $('input[type=email]', side); if (!i.reportValidity()) return; if ($('input[name=company]', side).value) return;
  S.email = i.value.trim(); track('report_email');
- const kept = demo ? Promise.resolve({ok: true}) : wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ', please run by hand' : ''), sells: S.r ? S.r.sells : ''}).then(ok => ({ok}));
+ const kept = demo ? Promise.resolve({ok: true}) : wopLead({email: S.email, website: S.site, topic: 'Free AI visibility report' + (S.hand ? ', please run by hand' : ''), sells: S.r ? S.r.sells : ''}, S.hand ? 1 : 0).then(ok => ({ok}));
  if (S.hand) { const t = $('.rtt', side), q = $('.rnt', side); t.textContent = 'Saving'; kept.then(r => { $('form', side).hidden = r.ok; t.textContent = r.ok ? 'Thank you. It is on our list.' : "That didn't save"; q.textContent = r.ok ? `We'll write to ${S.email}.` : 'Please try again, or write to info@webofpicasso.net.'; if (!r.ok) S.email = '' }); return }
  S.note = demo ? 'In this sample nothing is sent. On your live site the report also goes to this inbox.' : ''; both(); save(); if (S.done) deliver(); const h = $('h2', paper); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); h.scrollIntoView({block: 'center'}) }
 }
@@ -114,6 +117,6 @@ const asked = new URLSearchParams(location.search).get('site');
 if (asked) { F.forEach(f => f.site.value = asked); start(asked) }
 else try {
  const o = JSON.parse(localStorage.wopr || 'null');
- if (o && Date.now() - o.at < 12096e5) { S = {...o, done: true}; run.hidden = false; $('#top').classList.add('on'); both(); msg.textContent = `Your report for ${o.site} is still here, below. You can also check another site.`; msg.hidden = false }
+ if (o && Date.now() - o.at < 12096e5) { S = {...o, done: true, sent: 1}; run.hidden = false; $('#top').classList.add('on'); both(); msg.textContent = `Your report for ${o.site} is still here, below. You can also check another site.`; msg.hidden = false }
 } catch (e) {}
 })();

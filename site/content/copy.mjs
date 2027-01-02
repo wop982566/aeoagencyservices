@@ -29,7 +29,7 @@ const FAQ_HOME=[
  ['Which AI platforms should we prioritize for maximum enterprise impact?',"We cover ChatGPT, Perplexity, Google AI Overviews, Gemini, Microsoft Copilot and Claude. Which one comes first depends on where your buyers ask their questions, and the audit tells us that."],
  ['What makes Web of Picasso different from other AEO agencies?',"We write content that answers the questions your buyers actually ask, then add the schema markup that shows AI systems what you're an expert in."],
  ['How do you measure and prove AEO ROI for our business?','We test your buyers\' questions every month, record which ones bring you up, and follow those visitors through to sales. You get a report every week.'],
- ['How much do your AEO services cost?','There are three monthly plans, with every price on our [pricing page](/Pricing-page) and no setup fee. They differ in how many pages we work on, how many buyer questions we test and how many assistants we cover. Nothing goes live until you approve it, and everything we publish on your site stays yours.'],
+ ['How much do your AEO services cost?','There are three monthly plans, with every price on our [pricing page](/Pricing-page) and no setup fee. They differ in how many pages we work on, how many buyer prompts we optimize and monitor, and how many assistants we cover. Nothing goes live until you approve it, and everything we publish on your site stays yours.'],
  ['Is AEO a real service, or just a new name?','It is real, and you can check it: ask an assistant the same buying question before and after the work, and read both answers. We save every one for you. The job is clear facts, pages a machine can read, and mentions you have earned on other websites.'],
  ['Can AEO work alongside our existing search and marketing work?','Yes. Search work helps your pages rank and AEO gets you into the AI answer. They share the same foundations, so progress on one usually helps the other.']];
 
@@ -96,18 +96,18 @@ export const ABOUT={title:'About Web of Picasso | Leading AEO Agency and Team',d
 export const PRICING={shape:'bird,bars',
  h1:'AEO pricing: three monthly plans, and every price is on this page',
  lede:'Three monthly plans. They differ in how many questions you want to win, how many AI platforms we test, and how much work we do beyond your own website.',
- h:'Choose the perfect plan for your business',p:'Slide to the number of buyer questions you care about and we will point at a plan.',
+ h:'Choose the perfect plan for your business',p:'Slide to the number of buyer prompts you want to win and we will point at a plan.',
  q:{h:'What our customers say about us',p:'One reports 400% ROI in the first year. Another went from zero AI mentions to 70% of relevant ChatGPT answers.'},
  faq:{h:"Got questions? We've got answers!",p:'What people ask before they pick a plan.',q:[
   ['Which plan is right for my business?','Core is for proving that AEO works, on two AI platforms. We recommend Pro if your buyers compare you with competitors before they call, because it adds the work on other websites that AI reads. Elite covers all five platforms and tracks how often AI names your rivals.'],
   ['How quickly will I see results from AEO services?','Most businesses see their first AI citations 30 to 60 days in. By day 120, clients typically have 3x more qualified leads from AI search traffic.'],
-  ['What does AEO cost in total?','Your plan times the months you stay. There is no setup fee and nothing is added at the end. Three months of Core comes to $5,997 paid monthly or $5,097 paid upfront, and that includes the [full setup](/aeo-implementation-services), seven optimized pages, six new ones and your questions tested every month.'],
+  ['What does AEO cost in total?','Your plan times the months you stay. There is no setup fee and nothing is added at the end. Three months of Core comes to $5,997 paid monthly or $5,097 paid upfront, and that includes the [full setup](/aeo-implementation-services), seven optimized pages, six new ones and ten buyer prompts optimized and monitored every month.'],
   ['Is there an affordable plan for a startup or small business?','Yes, Core. It costs $1,999 a month and puts the whole budget where it works hardest: two AI platforms, ten questions and seven pages. Pick the two assistants your buyers use and win there first. You can add more whenever it pays.'],
   ['Do you offer performance-based pricing?','We charge a fixed monthly price, so you always know the bill and we never have a reason to chase easy citations that bring no buyers. You see every answer we test, each month, and you can judge us on those.'],
   ['Can I pay month to month, or for longer?','Yes, on every plan, with no setup fee. If you would rather pay ahead, 3 months costs 15% less and 6 months costs 25% less. Prepaid months you don\'t use aren\'t refunded.'],
   ['Can I upgrade or downgrade my plan later?','Yes, both. Move up whenever you need more pages, questions or platforms. If your needs shrink, we will help you move down.'],
-  ["What's included in the weekly performance reports?",'What we did, which buyer questions we tested, what each AI platform answered, and what comes next. You can also see tasks, results and every saved answer live in your client portal.'],
-  ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer questions or 30 optimized pages, book a call and we will price it for you.']]},
+  ["What's included in the weekly performance reports?",'What we did, which buyer prompts we worked on, what each AI platform answered, and what comes next. You can also see tasks, results and every saved answer live in your client portal.'],
+  ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer prompts or 30 optimized pages, book a call and we will price it for you.']]},
  c:{h:'Not sure which plan fits?',p:"On a free call, we look at what AI says about you today and tell you which plan makes sense for your goals."}};
 
 export const CONTACT={title:'Contact Us | Web Of Picasso',desc:'Talk to the AEO team at Web of Picasso. Send a message, call +1 (980) 998-2563 or book a free strategy call.',shape:'bird,env',

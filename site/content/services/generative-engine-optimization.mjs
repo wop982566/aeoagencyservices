@@ -70,7 +70,7 @@ export default {
       items: [
         ['30 to 60 days', 'until the first citations usually appear, counted from the first pages going live'],
         ['About 400%', 'average increase in AI citations'],
-        ['Up to 45', 'buyer questions tested for you every month, on up to five AI platforms']]
+        ['Up to 45', 'buyer prompts optimized and monitored for you every month, on up to five AI platforms']]
     }],
     ['asks', {
       engine: 'Perplexity', tag: 'See it happen', h: 'Watch AI build a shortlist in your market', p: 'Swap in your own category and send one. Look at who is recommended, then at the sites listed underneath. That list is where GEO happens.',

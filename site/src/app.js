@@ -133,7 +133,7 @@ const pay=$$('[name=pay]');if(pay.length){const F=n=>'$'+n.toLocaleString('en-US
  $$('a[href*="plan="]').forEach(a=>{const u=new URL(a.href);m>1?u.searchParams.set('pay',m):u.searchParams.delete('pay');a.href=u.href})};
  const want=pay.find(r=>r.value==new URLSearchParams(location.search).get('pay'));if(want){want.checked=true;set(want)}
  pay.forEach(r=>r.addEventListener('change',()=>{set(r);$('#pays').textContent=r.value<2?'Showing monthly prices':`Showing prices for ${r.value} months`;track('pay_switch',{months:+r.value})}))}
-const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=25?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} questions.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} question${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
+const pk=$('#pk');if(pk){const A=$$('.pl>article'),o=$('#pko');const u=()=>{const n=+pk.value,i=n<=10?0:n<=25?1:n<=45?2:-1;pk.style.setProperty('--p',(n-1)/59);A.forEach((a,j)=>a.classList.toggle('fit',j==i));o.innerHTML=i<0?`<b>${n} prompts.</b> That's a custom plan. <a href="${$('.hd a.b').getAttribute('href')}">Talk to us</a>`:`<b>${n} prompt${n>1?'s':''}.</b> ${['Core','Pro','Elite'][i]} covers that.`};pk.addEventListener('input',u);u()}
 /* remember what someone typed in the contact form if they leave and come back */
 $$('.cf input:not([type=radio]),.cf textarea').forEach(e=>{const k='form:'+e.name;try{e.value=e.value||sessionStorage.getItem(k)||''}catch(_){}e.addEventListener('input',()=>{try{sessionStorage.setItem(k,e.value)}catch(_){}})});
 /* blog cover glides into the article header */
@@ -183,9 +183,9 @@ const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')
    g=Math.round((new Date(a).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),w=g?g==1?'tomorrow':a.toLocaleDateString('en-US',{weekday:'short',month:g>6?'short':undefined,day:g>6?'numeric':undefined}):'today';
   nc.forEach(e=>{$('b',e).textContent=`Next open call: ${w}, ${a.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;$('span',e).textContent=k>1?k+' times left':'Last one'})}).catch(()=>{})},{rootMargin:'500px'});nc.forEach(e=>o.observe(e))}
 /* every lead goes to two places of our own, the site's form inbox and our email; the old form service is only a spare */
-window.wopLead=async o=>{const b={page:location.pathname};for(const k in o)b[k]=String(o[k]||'').slice(0,6000);
+window.wopLead=async(o,mail=1)=>{const b={page:location.pathname};for(const k in o)b[k]=String(o[k]||'').slice(0,6000);
  const J={method:'POST',keepalive:true,headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)},ok=(u,i)=>fetch(u,i).then(r=>r.ok).catch(()=>false);
- const R=await Promise.all([ok('/__forms.html',{method:'POST',keepalive:true,headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'leads',...b})+''}),ok('/api/lead',J)]);
+ const R=await Promise.all([ok('/__forms.html',{method:'POST',keepalive:true,headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'leads',...b})+''}),mail?ok('/api/lead',J):false]);if(!mail&&!R[0])R[1]=await ok('/api/lead',J);
  return R[0]||R[1]||ok('https://submit-form.com/h15xLubas',J)};
 $$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.addEventListener('submit',async e=>{if(D.documentElement.dataset.preview!=null)return;e.preventDefault();if(busy)return;busy=1;go.disabled=true;o.hidden=false;o.textContent='Sending your message.';
  const b=Object.fromEntries(new FormData(f));const ok=await wopLead({topic:f.closest('.bkh')?'Call request':'',...b});
