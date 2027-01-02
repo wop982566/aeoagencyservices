@@ -42,7 +42,7 @@ const crumbs = (body, here, url) => [...((body.match(/<nav class="cr[\s\S]*?<\/n
 
 /* ---------- who ---------- */
 // the author: one record, kept in content/author.mjs. Articles and the company both point to it
-const SHORT = {'@type': 'Organization', ...ORG, name: NAME, url: SITE + '/', logo: {'@type': 'ImageObject', url: IMG + 'logo.png', width: 600, height: 200}, sameAs: ['https://www.facebook.com/webofpicasso/', 'https://www.instagram.com/webofpicasso/', 'https://www.webofpicasso.net/']};
+const SHORT = {'@type': 'Organization', ...ORG, name: NAME, url: SITE + '/', logo: {'@type': 'ImageObject', url: IMG + 'logo.png', width: 600, height: 200}, sameAs: ['https://www.facebook.com/webofpicasso/', 'https://x.com/WebOfPicasso', 'https://www.webofpicasso.net/']};
 const PHONE = {telephone: '+1-980-998-2563', email: 'info@webofpicasso.net'};
 const ADDRESS = {'@type': 'PostalAddress', streetAddress: '1600 Capitol Avenue', addressLocality: 'Cheyenne', addressRegion: 'WY', postalCode: '82001', addressCountry: 'US'};
 const HOURS = {'@type': 'ContactPoint', contactType: 'customer service', ...PHONE, hoursAvailable: {'@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00'}};
