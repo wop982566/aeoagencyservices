@@ -5,3 +5,4 @@ __pycache__/
 
 # working copies used by helper agents
 .claude/worktrees/
+.netlify

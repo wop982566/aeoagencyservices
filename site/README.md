@@ -83,3 +83,9 @@ It compares the markup with the visible page and with what Google and schema.org
 ## Header menu
 
 Edit the links in `src/menu.mjs` (`SERVICES`, `RESOURCES`, `LINKS`); styles are in `src/menu.css` and behavior is under "header menu" in `src/app.js`. One set of links makes both the wide mega menu and the full-screen menu on phones and tablets (1040px and below). Each item names a picture from `content/shapes.json`: it becomes the small icon and the large pixel art. `menu.json` holds those pictures and loads only when someone first opens the menu. "Newest guides" picks the two most recent articles by itself.
+
+## Hosting on Netlify
+
+- Netlify serves static files at lowercase addresses only. Six names here have capitals (`/Blog-Page` and its articles, `/About-page`, `/Contact-Page`, `/Pricing-page`, `/Privacy-policy`, `/Terms-&-conditions`), and Google knows them that way. On Netlify the build puts those pages in `/_p/`, and `edge/keep-case.mjs` shows them at the real address. Any other spelling gets one 301 to the right one. Check with `node tools/edge-test.mjs`, and on a real deploy with `curl -sI`.
+- Addresses ending in `netlify.app` are kept out of search engines by `edge/hide-copies.mjs`. The real domain never is.
+- Launch day, in this order: deploy and test on the netlify.app address; lower the DNS TTL and copy every TXT record (Search Console and Bing use them); connect the domain without www as primary; check that the homepage, one article, `/Pricing-page`, www and http each give 200 or a single 301, and that no page carries `noindex`; set `INDEXNOW_ALL=1`, deploy once, read the function log, remove it; submit `sitemap.xml` in Search Console and Bing.

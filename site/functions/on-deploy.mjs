@@ -5,6 +5,7 @@ const SITE = 'https://aeoagencyservices.com', KEY = 'b7c41f0e9a5d4e6c8f2a1d3b5e7
 export default {
   async deploySucceeded(event) {
     if (event.deploy?.context && event.deploy.context !== 'production') return;
+    if (Netlify.env.get('URL') !== SITE) return console.log('not the live domain, nothing announced');
     const r = await fetch(SITE + '/updates.json', {headers: {'cache-control': 'no-cache'}});
     if (!r.ok) return console.log('updates.json', r.status);
     // on launch day set INDEXNOW_ALL=1 and deploy once after the domain has moved: every page is announced. Then remove it

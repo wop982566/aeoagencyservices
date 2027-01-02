@@ -9,7 +9,7 @@ import {AUTHOR} from './content/author.mjs';
 import {pageMd,toMd,mdPath,llms,FACTS,SKILL,CATALOG,ROBOTS} from './src/agents.mjs';
 const root=new URL('.',import.meta.url).pathname,pv=process.argv.includes('--preview'),out=root+(pv?'preview/':'dist/');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-const rd=f=>fs.readFileSync(root+f,'utf8');
+const rd=f=>fs.readFileSync(root+f,'utf8'),rd_=f=>fs.readFileSync(f,'utf8');
 const posts=Object.fromEntries(fs.readdirSync(root+'content/posts').map(f=>[f.replace('.html',''),rd('content/posts/'+f)]));
 // dates move only when the words do: see tools/freshness.mjs
 const fresh=freshness(root+'content/updates.json',{stamp:process.argv.includes('--stamp')});
@@ -40,4 +40,9 @@ if(!pv){const S='https://aeoagencyservices.com',X=x=>x.replace(/&/g,'&amp;').rep
  // list of pages and dates: read by functions/on-deploy.mjs, which announces changes to IndexNow
  fs.writeFileSync(out+'updates.json',JSON.stringify(pages.filter(p=>!/noindex/.test(p.robots||'')&&p.path!='404-page').map(p=>({url:`${S}/${p.path}`,updated:p.updated})),null,1));fs.writeFileSync(out+K+'.txt',K);
  fs.appendFileSync(out+'_headers',pages.map(p=>`/${p.path}\n  Last-Modified: ${new Date(p.updated+'T12:00:00Z').toUTCString()}\n`).join(''))}
+/* On Netlify, pages with capitals in their address move to /_p/ in lowercase; edge/keep-case.mjs serves them at the real address. Copies at a netlify.app address are kept out of Google by edge/hide-copies.mjs. */
+if(!pv&&(process.env.NETLIFY||process.argv.includes('--netlify'))){const low=p=>'_p/'+p.toLowerCase().replace('&','and');
+ for(const f of fs.readdirSync(out,{recursive:true}).filter(f=>/[A-Z]/.test(f)&&/\.(html|md)$/.test(f))){fs.mkdirSync(path.dirname(out+low(f)),{recursive:true});fs.renameSync(out+f,out+low(f))}
+ fs.rmSync(out+'Blog-Page',{recursive:true,force:true});
+ fs.writeFileSync(out+'_headers',rd_(out+'_headers').replace(/^\/(.*[A-Z].*)$/gm,(m,p)=>'/'+low(p)))}
 console.log(pages.length,'pages ->',out);
