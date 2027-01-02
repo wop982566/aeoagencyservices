@@ -96,7 +96,8 @@ form.addEventListener('submit', book); $('.bkg', form).addEventListener('click',
 function finish(b, d) {
  const end = new Date(+slot + 18e5), ics = t => t.toISOString().replace(/[-:]|\.\d{3}/g, '');
  $('.bkw', done).textContent = `${long(slot)}, ${clock(slot)}`; $('.bkz', done).textContent = zone.replace(/_/g, ' ');
- $('.bke', done).textContent = demo ? 'This is a sample, so nothing was booked and no email was sent.' : `The invite is on its way to ${b.attendee.email}, with the link to join. You can move or cancel the call from that email.`;
+ if (demo) $('h3', done).textContent = 'Practice run: nothing was booked';
+ $('.bke', done).textContent = demo ? 'The sample can\'t reach your Cal.com, so these times are made up and no invite was sent. On your live site, visitors see "You\'re booked" here and the call lands in your calendar.' : `The invite is on its way to ${b.attendee.email}, with the link to join. You can move or cancel the call from that email.`;
  const f = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Web of Picasso//Call//EN', 'BEGIN:VEVENT', 'UID:' + (d.uid || +slot) + '@aeoagencyservices.com', 'DTSTAMP:' + ics(new Date), 'DTSTART:' + ics(slot), 'DTEND:' + ics(end), 'SUMMARY:AI visibility call with Web of Picasso', 'DESCRIPTION:' + (/^https:/.test(d.meetingUrl || d.location || '') ? 'Join: ' + (d.meetingUrl || d.location) : 'The link to join is in your invite email.'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
  const a = $('.bki', done); a.href = URL.createObjectURL(new Blob([f], {type: 'text/calendar'})); show('done'); top(); $('h3', done).focus({preventScroll: true}); try { ['name', 'email'].forEach(k => sessionStorage.removeItem('bk' + k)) } catch (e) {}
 }
@@ -104,6 +105,7 @@ function finish(b, d) {
 function byHand() { times.textContent = ''; $('.cal1', K).hidden = true; const p = $('.bkh', K); p.hidden = false; const f = $('form', p); f.site && (f.site.value = form.website.value) }
 
 /* fetch only when the calendar is near, so the top of the page stays light */
+if (demo) { const n = el('p', 'bkn', 'Practice calendar. The times are made up and nothing gets booked. Real booking works on your live site.'); n.setAttribute('role', 'note'); pick.prepend(n) }
 show('pick'); let on = 0; new IntersectionObserver((E, o) => { if (!on && E.some(e => e.isIntersecting)) { on = 1; o.disconnect(); const w = P.get('date'); if (/^\d{4}-\d\d-\d\d$/.test(w || '') && new Date(w) > now) { y = +w.slice(0, 4); m = +w.slice(5, 7) - 1 } month(null) } }, {rootMargin: '600px'}).observe(K);
 title.textContent = new Date(y, m, 1).toLocaleDateString('en-US', {month: 'long', year: 'numeric'}); prev.disabled = true; paint(1);
 })();
