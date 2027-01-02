@@ -2,14 +2,14 @@
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);padding:0 14px;view-transition-name:hd}
 .hd .w{display:flex;align-items:stretch;height:var(--hb,var(--hh));padding:0 0 0 var(--px)}
 .logo{display:flex;align-items:center;flex:none}.logo img{width:196px;height:32px}
-.hd button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hd button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer}
 .hd::after{content:"";position:absolute;top:100%;left:0;right:0;height:calc(100vh - 100%);z-index:-1;background:#06130d8c;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .sb{width:48px;display:flex;align-items:center;justify-content:center;gap:9px}.sb svg{width:21px;height:21px}.sb:hover{color:var(--gd)}.sb kbd{display:none}
 .hd .sb{align-self:center;height:44px}
 .hc{display:flex;align-items:center;gap:12px;padding:0 26px;margin-left:14px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;background:linear-gradient(var(--g),var(--g)) 0 100%/100% 0 no-repeat var(--dk);transition:background-size .28s steps(7),color .15s .08s}.hc svg{width:18px;height:18px;transition:transform .25s}.hc:hover{background-size:100% 100%;color:#03140c}.hc:hover svg{transform:translateX(4px)}
 .hc:focus-visible,.hbu:focus-visible,.nv :focus-visible{outline-offset:-4px}
 .hbu{display:none;width:62px;position:relative;border-left:1px solid var(--line)!important}.hbu i{position:absolute;left:20px;width:22px;height:2px;background:var(--ink);top:calc(50% - 5px);transition:transform .28s cubic-bezier(.3,.8,.3,1)}.hbu i+i{top:calc(50% + 3px)}
-.sh .hbu i{transform:translateY(4px) rotate(45deg)}.sh .hbu i+i{transform:translateY(-4px) rotate(-45deg)}
+.sh .hbu i{transform:translateY(4px) rotate(45deg)}.sh .pr{opacity:0}.sh .hbu i+i{transform:translateY(-4px) rotate(-45deg)}
 .pr{position:absolute;left:0;right:0;bottom:-3px;height:4px;clip-path:inset(0 100% 0 0);background:repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 6px);pointer-events:none}.op .pr{opacity:0}
 .hcv{width:10px;height:6px;fill:currentColor;transition:transform .2s steps(3)}.mi.on .hcv{transform:scaleY(-1)}
 /* links inside the panels */
@@ -17,7 +17,7 @@
 .mc li a{display:grid;grid-template-columns:46px 1fr;gap:1px 14px;align-content:center;padding:11px 12px;border-radius:5px;text-decoration:none;color:var(--ink)}
 .hmt{grid-row:1/3;width:46px;height:46px;border-radius:4px;background:var(--dk);display:grid;place-items:center;transition:background-color .18s}.hmt svg{width:34px;height:34px;shape-rendering:crispEdges}
 .mc li b{font-weight:500;font-size:16.5px;line-height:1.3;letter-spacing:-.012em;align-self:end}.mc li span{font-size:14.5px;line-height:1.35;color:var(--mute)}
-.mc li a:hover .hmt,.mc li a[aria-current] .hmt{background:var(--g)}.mc li a:hover .hmt,.mc li a[aria-current] .hmt,.ix1 a:hover .hmt{--m0:#03140c;--m1:#03140c;--m2:#0c7f4d}
+.mc li a:hover .hmt,.mc li a[aria-current] .hmt{background:var(--g)}.mc li a:hover .hmt,.mc li a[aria-current] .hmt,.ix1 a:hover .hmt{--m0:#03140c;--m1:#0a5c39;--m2:#0c7f4d}
 .mal{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:500;font-size:16px;color:var(--gd);text-decoration:none}.mal svg{width:17px;height:17px;transition:transform .25s}.mal:hover svg{transform:translateX(4px)}
 @keyframes mup{from{opacity:0;transform:translateY(10px)}}
 @media(min-width:1041px){
@@ -59,5 +59,5 @@
 @media(max-height:700px) and (max-width:1040px){.nf{position:static}.nf::before{content:none}}
 @media(max-width:760px){.logo img{width:172px;height:28px}}
 @media(max-width:340px){.hd .w{--px:12px}.logo img{width:148px;height:24px}.hbu{width:54px}.hbu i{left:16px}.sb{width:42px}.nv>ul>li>a,.nv>ul>li>button{font-size:24px!important}}
-@media(max-height:520px) and (orientation:landscape){.nf{position:static}.hd.op,.hd.sh{position:sticky}.hd .w{height:60px}.nv>ul>li>a,.nv>ul>li>button{min-height:54px}}
+@media(max-height:520px) and (orientation:landscape){.nf{position:static}.hd{position:static}.hd.op,.hd.sh{position:sticky}.hd .w{height:60px}.nv>ul>li>a,.nv>ul>li>button{min-height:54px}}
 @media(min-width:1041px) and (max-height:620px){.mg>div{max-height:calc(100dvh - 80px);overflow:auto}}

@@ -3,7 +3,7 @@ export default {
   path: 'aeo-wordpress', group: 'platforms', shape: 'win', name: 'WordPress', card: 'Let AI in, then get quoted', foot: 'AEO for WordPress',
   title: 'Leading AEO Firm for WordPress | WordPress AEO Services',
   desc: 'WordPress AEO specialists. We fix what Yoast and Rank Math leave alone, so ChatGPT, Perplexity and Google AI can read, trust and cite your site.',
-  h1: 'Best AEO Services for WordPress - Get Your Site Cited by AI Search',
+  h1: 'Best AEO Services for WordPress\u00a0- Get Your Site Cited by AI Search',
   lede: 'Your plugin has given you a green light, and ChatGPT still doesn\'t mention you. The plugin can\'t see whether your host is turning AI robots away, and it can\'t decide what you should be known for. We\'re a WordPress [AEO agency](/) that does both, then rewrites the posts that matter.',
   cta: 'Book my free WordPress site check', terms: ['WordPress', 'WordPress AEO', 'AEO services'],
   blocks: [

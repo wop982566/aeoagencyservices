@@ -3,7 +3,7 @@ export default {
   path: 'chatgpt-seo-aeo', group: 'assistants', shape: 'chat', name: 'ChatGPT', card: 'Be the name ChatGPT suggests', foot: 'ChatGPT AEO', seo: 2, end: 'report',
   title: 'ChatGPT SEO Agency | AEO Services That Drive 3x Leads',
   desc: 'ChatGPT AEO agency for B2B brands. Find out which questions ChatGPT answers with your competitors, and get named in them instead. Free report.',
-  h1: 'Best ChatGPT AEO Services - Optimized for AI Search',
+  h1: 'Best ChatGPT AEO Services\u00a0- Optimized for AI Search',
   lede: 'Your buyer asks ChatGPT for three vendors and gets three names. Depending on the account, those names came from OpenAI\'s own index, from Google\'s results or from memory. As a ChatGPT AEO agency we work on all three, so you have more than one way onto the list. It is part of our wider [Answer Engine Optimization](/) work.',
   cta: 'Book my free ChatGPT visibility call', terms: ['ChatGPT', 'ChatGPT AEO', 'AEO services', 'AEO agency'],
   blocks: [
