@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027 against Magento's 2.4-develop branch. Recheck what Adobe says about shopping protocols before each edit, its pages are changing.
 export default {
   path: 'aeo-magento', group: 'platforms', shape: 'hexa', name: 'Magento', card: 'Make every product readable',
-  title: 'Magento AEO Agency for Adobe Commerce & Open Source Stores',
+  title: 'Magento AEO Agency for Adobe Commerce & Open Source',
   desc: 'On a stock Magento theme, review text never reaches the page\'s HTML. Seven tickets that fix what AI can\'t read, plus a first month that needs no deployment.',
   h1: 'Magento AEO agency for big catalogs and busy developers',
   lede: 'In Magento\'s stock theme, your customer reviews aren\'t in the page. A script fetches them when someone opens the tab, so a crawler that doesn\'t run scripts gets a score and no words. We find gaps like that on Adobe Commerce and Magento Open Source, and turn them into tickets small enough for your next sprint.',

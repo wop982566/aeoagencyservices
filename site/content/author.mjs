@@ -5,7 +5,7 @@ const email = '[info@webofpicasso.net](mailto:info@webofpicasso.net)';
 
 export const AUTHOR = {
   name: 'Tanuj Sarva', role: 'Founder and CEO', path: 'author/tanuj-sarva', linkedin: 'https://www.linkedin.com/in/tanuj-sarva/',
-  title: 'Tanuj Sarva, Founder of Web of Picasso | Profile and Articles',
+  title: 'Tanuj Sarva, Founder of Web of Picasso | Profile & Articles',
   desc: 'Tanuj Sarva founded Web of Picasso in 2019 and writes about Answer Engine Optimization. Read the profile, browse every article, or get in touch.',
   bio: [
     'Tanuj founded Web of Picasso in 2019 and still runs it. The company helps brands get found, trusted and chosen, and its one specialty is [Answer Engine Optimization (AEO)](/): getting a client named when a buyer asks an AI assistant who to hire.',
@@ -30,7 +30,7 @@ export const person = full => ({'@type': 'Person', '@id': `${S}/${AUTHOR.path}#p
   ...(full ? {description: AUTHOR.bio[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'), knowsAbout: AUTHOR.knows} : {})});
 
 export const EDITORIAL = {
-  path: 'how-we-write', title: 'How We Write: Sources, Updates and Corrections | Web of Picasso',
+  path: 'how-we-write', title: 'How We Write: Sources, Updates, Corrections | Web of Picasso',
   desc: 'Who is responsible for our articles, where the facts come from, how we label our own client figures, what moves a date, and how to send a correction.',
   shape: 'bird,nib', h1: 'How we write our guides',
   lede: 'Who answers for what you read here, where the facts come from, what moves a date, and where to send a correction.',

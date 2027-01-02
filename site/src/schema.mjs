@@ -77,8 +77,8 @@ const TOPIC = {
 const TYPE = {'About-page': 'AboutPage', 'Contact-Page': 'ContactPage', 'Blog-Page': 'CollectionPage', services: 'CollectionPage'};
 
 /* an article. `html` is its text as written, without the charts and tools we add */
-function article(p, {url, dates, html}) {
-  const [slug, headline, description, , , , section] = p, file = IMG + 'c-' + slug, names = /^(Agency guides|Tools)$/.test(section) ? ranked(html) : [], [born, moved] = dates;
+function article(p, {url, dates, html, desc: description}) {
+  const [slug, headline, , , , , section] = p, file = IMG + 'c-' + slug, names = /^(Agency guides|Tools)$/.test(section) ? ranked(html) : [], [born, moved] = dates;
   // our own artwork: who made it and where the terms are (Google Images shows this)
   const cover = {'@type': 'ImageObject', contentUrl: file + '.webp', width: 1200, height: 675, creator: ORG, creditText: NAME, copyrightNotice: NAME, license: SITE + '/Terms-&-conditions', acquireLicensePage: SITE + '/Contact-Page'};
   return [main('BlogPosting', url + '#article', {headline, description, url, mainEntityOfPage: {'@id': url}, image: [cover, file + '.jpg'], datePublished: born + 'T09:00:00+00:00', dateModified: moved + (moved > born ? 'T12' : 'T09') + ':00:00+00:00', author: person(), publisher: ORG, articleSection: section, wordCount: wordCount(html), inLanguage: 'en', ...(names.length ? {mainEntity: {'@id': url + '#list'}} : {})}),

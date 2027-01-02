@@ -1,8 +1,8 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
   path: 'aeo-dubai', group: 'markets', shape: 'ae', name: 'UAE and Dubai', area: ['United Arab Emirates'], card: 'Named in English and Arabic',
-  title: 'AEO Agency Dubai & UAE | Get Named by AI in English and Arabic',
-  desc: 'AEO agency for companies in Dubai, Abu Dhabi and the wider UAE. We find out who AI recommends in English and in Arabic, then work on getting you into both answers.',
+  title: 'AEO Agency Dubai & UAE | Named by AI in English and Arabic',
+  desc: 'AEO agency for companies in Dubai, Abu Dhabi and the UAE. We find out who AI recommends in English and Arabic, then work on getting you into both answers.',
   h1: 'AEO agency for Dubai and the UAE, in English and Arabic',
   lede: 'More people use AI at work here than anywhere else on earth. Ask an assistant for a supplier in English and you get one list. Ask in Arabic and Google can give you another. We work on getting your company onto both.',
   cta: 'Book my free UAE visibility call', terms: ['AEO agency', 'Dubai', 'AEO services'],

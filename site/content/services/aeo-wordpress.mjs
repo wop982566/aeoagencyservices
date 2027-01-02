@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. Recheck the host and Cloudflare notes before each edit, and keep anything about shops on the WooCommerce page.
 export default {
   path: 'aeo-wordpress', group: 'platforms', shape: 'win', name: 'WordPress', card: 'Let AI in, then get quoted', foot: 'AEO for WordPress',
-  title: 'Leading AEO Firm for WordPress | Best WordPress AEO Services & Specialists',
+  title: 'Leading AEO Firm for WordPress | WordPress AEO Services',
   desc: 'WordPress AEO specialists. We fix what Yoast and Rank Math leave alone, so ChatGPT, Perplexity and Google AI can read, trust and cite your site.',
   h1: 'Best AEO Services for WordPress - Get Your Site Cited by AI Search',
   lede: 'Your plugin has given you a green light, and ChatGPT still doesn\'t mention you. The plugin can\'t see whether your host is turning AI robots away, and it can\'t decide what you should be known for. We\'re a WordPress [AEO agency](/) that does both, then rewrites the posts that matter.',

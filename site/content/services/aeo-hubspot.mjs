@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. Each one shows its source on the page.
 export default {
   path: 'aeo-hubspot', group: 'platforms', shape: 'hub', name: 'HubSpot', card: 'Act on what HubSpot shows you',
-  title: 'HubSpot AEO Agency | We Do What Your AEO Tool Recommends',
+  title: 'HubSpot AEO Agency | We Do What Your AEO Tool Suggests',
   desc: 'HubSpot tells you which AI answers leave you out. Somebody still has to write, fix and pitch. We work through that list and follow the leads to closed deals.',
   h1: 'HubSpot AEO agency for teams with a tool and nobody to work the list',
   lede: 'HubSpot will now show you which AI answers leave you out and what to publish about it. Then the list sits there, because the person who would do it also runs email, events and the website. We take the list, rank it by deal value and get it done.',

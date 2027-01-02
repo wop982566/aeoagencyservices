@@ -2,7 +2,7 @@
 // This page is indexed: keep path, title and h1 as they are. British spelling.
 export default {
   path: 'aeo-agency-europe', group: 'markets', shape: 'eu', name: 'Europe', area: ['Europe'], card: 'One company, every language',
-  title: 'Best AEO Agency Europe | Leading Answer Engine Optimization Services',
+  title: 'Best AEO Agency Europe | Answer Engine Optimization Experts',
   desc: 'AEO agency Europe-wide companies use to keep every language in step, so ChatGPT, Google AI and Perplexity find one company with one set of facts.',
   h1: 'Best AEO Agency Europe: Top Answer Engine Optimization Services Europe',
   lede: 'Ask ChatGPT the same question in Munich and in Milan and you can get two different lists. Sometimes your own site is the reason: one language is complete, another is thin, and a third still shows last year\'s price. As an AEO agency for Europe, we get all of them telling the same story.',

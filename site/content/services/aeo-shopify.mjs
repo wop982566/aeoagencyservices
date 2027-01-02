@@ -1,7 +1,7 @@
 // Facts checked 1 January 2027. AI checkout on Shopify changed twice in 2026: reread the changelog and the ChatGPT help page before each edit.
 export default {
   path: 'aeo-shopify', group: 'platforms', shape: 'bag', name: 'Shopify', card: 'Get your products picked', foot: 'AEO for Shopify',
-  title: 'Leading AEO Firm for Shopify | Best Shopify AEO Services & Specialists',
+  title: 'Leading AEO Firm for Shopify | Best Shopify AEO Services',
   desc: 'Shopify AEO specialists who get your products named when shoppers ask ChatGPT, Perplexity and Google AI what to buy. See what AI says about your store.',
   h1: 'Best AEO Services for Shopify - Get Your Store Cited by AI Search',
   lede: 'If your store sells to Americans, ChatGPT may already be able to place orders in it. Shopify switches that on by default for eligible stores. What it can\'t switch on is a reason to suggest your product over nine others. We\'re a Shopify [AEO agency](/), and that is the part we work on.',

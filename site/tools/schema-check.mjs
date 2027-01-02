@@ -199,4 +199,10 @@ console.log([...used].sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).j
 if (only.length == 0) for (const [f, h] of HTML) if (/src="\/[a-z]+\.js"|\/icons\.svg#/.test(h)) { console.log('FIX ' + f + '\n     ERROR a script or icon file without a version: ' + h.match(/src="\/[a-z]+\.js"|\/icons\.svg#/)[0]); errors++ }
 // every share image a page names has to exist
 if (only.length == 0) for (const [f, h] of HTML) { const m = h.match(/property="og:image" content="https:\/\/aeoagencyservices\.com\/([^"]+)"/); if (m && !fs.existsSync(new URL('../dist/' + m[1], import.meta.url))) { console.log('FIX ' + f + '\n     ERROR share image missing: ' + m[1]); errors++ } }
+// titles and descriptions: the same lengths everywhere, each one used once
+if (only.length == 0) { const un = x => x.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"'), T = new Map, D = new Map;
+  for (const [f, h] of HTML) { if (/^(404\.html|__forms)/.test(f)) continue; const t = un(h.match(/<title>(.*?)<\/title>/s)?.[1] || ''), d = un(h.match(/<meta name="description" content="([^"]*)"/)?.[1] || ''), e = [];
+    if (t.length < 45 || t.length > 60) e.push(`title has ${t.length} characters (45 to 60)`); if (d.length < 125 || d.length > 160) e.push(`description has ${d.length} characters (125 to 160)`);
+    if (T.has(t)) e.push('same title as ' + T.get(t)); if (D.has(d)) e.push('same description as ' + D.get(d)); T.set(t, f); D.set(d, f);
+    if (e.length) { console.log('FIX ' + f); e.forEach(x => console.log('     ERROR ' + x)); errors += e.length } } }
 console.log(`${pages} pages, ${errors} errors, ${looks} to look at, ${Math.round(bytes / Math.max(pages, 1))} bytes of JSON-LD a page on average`); process.exitCode = errors ? 1 : 0;

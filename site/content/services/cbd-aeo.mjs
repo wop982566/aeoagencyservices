@@ -3,7 +3,7 @@
 export default {
   path: 'cbd-aeo', group: 'industries', shape: 'leaf', name: 'CBD and hemp', audience: 'CBD and hemp brands', card: 'Get named, stay compliant', foot: 'AEO for CBD brands',
   title: 'CBD AEO Agency | Answer Engine Optimization for CBD Brands',
-  desc: 'CBD AEO agency for brands that live with strict hemp rules. We get you named by AI with pages that match current law.',
+  desc: 'CBD AEO agency for hemp and CBD brands that live with strict rules. We get you named by ChatGPT and Google AI with pages that match current law.',
   h1: 'Leading CBD AEO Agency: Expert Answer Engine Optimization (AEO) Services for CBD Brands',
   lede: 'US hemp law has changed, and any page still promising "under 0.3% delta-9 THC" describes the old rule. We help CBD brands get named by ChatGPT, Perplexity and Google AI with pages that match the law as it stands and claims you can stand behind.',
   cta: 'Book my free CBD visibility call', terms: ['CBD AEO agency', 'CBD brands', 'AEO services', 'total THC'],

@@ -34,7 +34,7 @@ const FAQ_HOME=[
  ['Can AEO work alongside our existing search and marketing work?','Yes. Search work helps your pages rank and AEO gets you into the AI answer. They share the same foundations, so progress on one usually helps the other.']];
 
 export const SERVICE={
-'':{title:'AEO Services | #1 Answer Engine Optimization (AEO) Agency USA',desc:'Professional AEO agency and AEO consulting services for B2B brands. See who ChatGPT and Google AI recommend in your market, then become the answer. Free call.',
+'':{title:'AEO Services | #1 Answer Engine Optimization Agency USA',desc:'Professional AEO agency and AEO consulting services for B2B brands. See who ChatGPT and Google AI recommend in your market, then become the answer. Free call.',
  shape:'bird',ask:ASK.home,tab:['ChatGPT','Perplexity','Google AI'],
  h1:'Best Answer Engine Optimization (AEO) Services',
  lede:"When a buyer asks ChatGPT, Google AI Overviews or Perplexity who to hire, they get a few names. We're an Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency, and we get B2B brands onto that list.",
@@ -60,7 +60,7 @@ export const SERVICE={
  c:{h:'Find out who AI recommends in your market',p:"On a free call, we ask the assistants your buyers' questions while you watch. You see who gets named, and you leave with a roadmap that's yours to keep."}}
 };
 
-export const WHY={title:'Why Choose Us - Web Of Picasso',desc:'Why B2B brands choose Web of Picasso for Answer Engine Optimization: AEO is all we do, and our clients average about a 400% increase in AI citations.',shape:'bird,shield',
+export const WHY={title:'Why Choose Web of Picasso | AEO Agency for B2B Brands',desc:'Why B2B brands choose Web of Picasso for Answer Engine Optimization: AEO is all we do, and our clients average about a 400% increase in AI citations.',shape:'bird,shield',
  h1:'Master AI-Driven Search with Pioneer AEO Expertise',
  lede:"Plenty of agencies sell AEO as an add-on. It's all we do. Our clients average about a 400% increase in AI citations across ChatGPT, Perplexity and Google AI Overviews.",
  m:{tag:'What you get',h:'The AEO agency that delivers measurable results',p:'We change how AI engines find your brand and what they say about it. Then we show you the numbers.'},
@@ -110,7 +110,7 @@ export const PRICING={shape:'bird,bars',
   ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer prompts or 30 optimized pages, book a call and we will price it for you.']]},
  c:{h:'Not sure which plan fits?',p:"On a free call, we look at what AI says about you today and tell you which plan makes sense for your goals."}};
 
-export const CONTACT={title:'Contact Us | Web Of Picasso',desc:'Talk to the AEO team at Web of Picasso. Send a message, call +1 (980) 998-2563 or book a free strategy call.',shape:'bird,env',
+export const CONTACT={title:'Contact Web of Picasso | Talk to Our AEO Team',desc:'Talk to the AEO team at Web of Picasso. Send a message, call +1 (980) 998-2563, or book a free 30-minute call to see who AI recommends in your market.',shape:'bird,env',
  h1:'Contact Us',lede:"Tell us what you sell and what you'd like AI to say about it. Rather talk? Book a call and skip the form.",
  i:[['1600 Capitol Avenue<br>Cheyenne, WY 82001','pin'],['<b>Phone:</b> <a href="tel:+19809982563">+1 (980) 998-2563</a><br><b>Email:</b> <a href="mailto:info@webofpicasso.net">info@webofpicasso.net</a>','phone'],['<b>Business hours:</b><br>Monday to Friday, 9:00 AM to 5:00 PM<br>Saturday and Sunday, closed','clock']]};
 
@@ -120,7 +120,7 @@ export const BOOK={title:'Book a Free AEO Consultation | Web of Picasso',desc:'B
  x:['A live look at how AI assistants answer your buyers\' questions right now','The 3 moves most likely to earn you AI citations in weeks','A clear roadmap to keep, whether or not we work together'],
  d:[['Visibility that compounds','We work on your content and entities so AI models cite you again and again.','up'],['Authority AI trusts','Structured data, sources and reviews make your brand the safe answer to recommend.','shield'],['Momentum from week one','A prioritized sprint plan gets you the first measurable wins early, then we scale what works.','clock']],
  st:[['40+',40,'Brands scaled in AI search'],['400%',400,'Average increase in AI citations'],['100,000+',100000,'AI citations generated for clients']]};
-export const NF={title:'404',desc:'404',shape:'bird,n404',h1:"Uh-Oh! You've Hit a Dead End.",lede:"That page doesn't exist, or it moved. These are the places people usually want."};
+export const NF={title:'Page Not Found: Try One of These | Web of Picasso',desc:'This page does not exist or has moved. Search the site, open our AEO services, read the guides, or write to us and we will point you to the right place.',shape:'bird,n404',h1:"Uh-Oh! You've Hit a Dead End.",lede:"That page doesn't exist, or it moved. These are the places people usually want."};
 
 // Real number of new clients you can still take, per quarter. Lower it when someone signs. A quarter with no number shows "Now booking Q2".
 export const SPOTS={'2027-Q1':3};

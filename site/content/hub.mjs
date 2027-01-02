@@ -1,6 +1,6 @@
 // /services: one place that lists every service page, grouped the way people look for them.
 export const HUB = {
-  title: 'All Services: by AI Assistant, Platform, Country and Industry',
+  title: 'All AEO Services by AI Assistant, Platform and Industry',
   desc: 'Find the page that fits your situation: the AI assistant your buyers use, the platform your site runs on, the country you sell in or the industry you work in.',
   h1: 'Find the help that fits your situation',
   lede: 'The goal is always the same: when a buyer asks an AI assistant who to choose, it names you. How we get there depends on where they ask, what your site runs on, where you sell and what you sell. Start with whichever matters most to you.',

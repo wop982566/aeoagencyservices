@@ -3,7 +3,7 @@ const PREFS = 'https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d'
 export default {
   path: 'copilot-aeo', group: 'assistants', shape: 'duo', name: 'Microsoft Copilot', card: 'Reach buyers at work',
   title: 'Copilot AEO Agency: Get Cited in Microsoft Copilot',
-  desc: 'B2B buyers ask Microsoft Copilot for suppliers while they work, and Copilot asks Bing. We get you cited, and make sure Bing\'s AI settings let Copilot use your pages.',
+  desc: 'B2B buyers ask Microsoft Copilot for suppliers at work, and Copilot asks Bing. We get you cited, and check that Bing\'s AI settings let it use your pages.',
   h1: 'Copilot AEO agency for companies whose buyers work in Microsoft 365',
   lede: 'Your buyer never opens a search engine. She\'s in Word, she needs three suppliers by Thursday, and she asks Microsoft Copilot. Copilot asks Bing. Our Copilot AEO work makes sure Bing may use your pages, and that they answer her well enough to get you named.',
   cta: 'Book my free Copilot check', terms: ['Copilot AEO', 'Microsoft Copilot', 'AEO agency', 'Bing Webmaster Tools'],
