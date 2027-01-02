@@ -97,7 +97,7 @@ const live={
  svg(el){const s=$$('svg',el);s.forEach(x=>x.pauseAnimations());return{on(){s.forEach(x=>x.unpauseAnimations())},off(){s.forEach(x=>x.pauseAnimations())}}},
  ps(el){const Q=JSON.parse(el.dataset.q),I=['oa','px','gg','cp','cl'];[0,1].forEach(r=>{const d=D.createElement('div');[...Q.keys(),...Q.keys()].forEach(i=>{if(i%2!=r)return;const s=D.createElement('span');s.innerHTML=`<i class="ei"><svg><use href="#${I[(i+r)%5]}"/></svg></i>`;s.append(Q[i]);d.append(s)});el.append(d)});return{on(){},off(){}}}
 };
-function start(){
+function start(){typed();
  $$('canvas[data-px]').forEach(c=>fields.push(new Px(c)));
  const M=new Map,io=new IntersectionObserver(E=>E.forEach(e=>{const c=M.get(e.target);e.target.classList.toggle('on',e.isIntersecting);if((still.matches||off)&&e.target.dataset.live!='num')return;e.isIntersecting?c&&c.on():c&&c.off()}),{threshold:.25});
  $$('[data-live]').forEach(e=>{const f=live[e.dataset.live];M.set(e,f?f(e):null);io.observe(e)});
@@ -171,5 +171,18 @@ const nc=$$('.nc');if(nc.length&&!D.documentElement.hasAttribute('data-preview')
    g=Math.round((new Date(a).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),w=g?g==1?'tomorrow':a.toLocaleDateString('en-US',{weekday:'short',month:g>6?'short':undefined,day:g>6?'numeric':undefined}):'today';
   nc.forEach(e=>{$('b',e).textContent=`Next open call: ${w}, ${a.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;$('span',e).textContent=k>1?k+' times left':'Last one'})}).catch(()=>{})},{rootMargin:'500px'});nc.forEach(e=>o.observe(e))}
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this goes to your Formspark inbox.'});
+/* ---------- banner lines: typed once each, ending on the spots that are left ---------- */
+function typed(){
+ const e=$('[data-ug=me]'),L=window.ugl;if(!e||!L||L.length<2||still.matches||off)return;
+ const s=D.createElement('span');s.className='sr';s.textContent=e.textContent;e.before(s);e.setAttribute('aria-hidden','true');e.classList.add('ty');
+ let i=0,n=L[0].length,d=-1,hold=0;e.parentNode.onmouseenter=()=>hold=1;e.parentNode.onmouseleave=()=>hold=0;
+ const step=()=>{
+  if(off)return e.textContent=L[i],e.classList.remove('ty');
+  if(hold||D.hidden)return setTimeout(step,400);
+  n+=d;e.textContent=L[i].slice(0,n);
+  if(n<1){i++;d=1}
+  if(d>0&&n>=L[i].length){if(i==L.length-1)return setTimeout(()=>e.classList.remove('ty'),1600);d=-1;return setTimeout(step,2400)}
+  setTimeout(step,d>0?42:16)};
+ setTimeout(step,2600)}
 const go=()=>'requestIdleCallback'in window?requestIdleCallback(start,{timeout:900}):setTimeout(start,200);D.readyState=='complete'?go():addEventListener('load',go);
 })();

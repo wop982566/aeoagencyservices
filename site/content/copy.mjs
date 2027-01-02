@@ -116,7 +116,7 @@ export const BOOK={title:'Book a Free AEO Consultation | Web of Picasso',desc:'B
  lede:"On a free 30-minute call, we'll show you where ChatGPT, Perplexity and Google's AI answers are sending your buyers today, and the fastest way to become the brand they recommend.",
  x:['A live look at how AI assistants answer your buyers\' questions right now','The 3 moves most likely to earn you AI citations in weeks','A clear roadmap to keep, whether or not we work together'],
  d:[['Visibility that compounds','We work on your content and entities so AI models cite you again and again.','up'],['Authority AI trusts','Structured data, sources and reviews make your brand the safe answer to recommend.','shield'],['Momentum from week one','A prioritized sprint plan gets you the first measurable wins early, then we scale what works.','clock']],
- st:[['40+',40,'Brands scaled in AI search'],['400%',400,'Average increase in AI citations'],['30 to 60 days',30,'Until the first citations usually appear']]};
+ st:[['40+',40,'Brands scaled in AI search'],['400%',400,'Average increase in AI citations'],['100,000+',100000,'AI citations generated for clients']]};
 export const NF={title:'404',desc:'404',shape:'bird,n404',h1:"Uh-Oh! You've Hit a Dead End.",lede:"That page doesn't exist, or it moved. These are the places people usually want."};
 
 // Real number of new clients you can still take, per quarter. Lower it when someone signs. A quarter with no number shows "Now booking Q2".
