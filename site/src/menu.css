@@ -3,7 +3,7 @@
 .hd .w{display:flex;align-items:stretch;height:var(--hb,var(--hh));padding:0 0 0 var(--px)}
 .logo{display:flex;align-items:center;flex:none}.logo img{width:196px;height:32px}
 .hd button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.hd::after{content:"";position:fixed;inset:var(--hb,var(--hh)) 0 0;z-index:-1;background:#06130d8c;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.hd::after{content:"";position:absolute;top:100%;left:0;right:0;height:calc(100vh - 100%);z-index:-1;background:#06130d8c;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .sb{width:48px;display:flex;align-items:center;justify-content:center;gap:9px}.sb svg{width:21px;height:21px}.sb:hover{color:var(--gd)}.sb kbd{display:none}
 .hd .sb{align-self:center;height:44px}
 .hc{display:flex;align-items:center;gap:12px;padding:0 26px;margin-left:14px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;background:linear-gradient(var(--g),var(--g)) 0 100%/100% 0 no-repeat var(--dk);transition:background-size .28s steps(7),color .15s .08s}.hc svg{width:18px;height:18px;transition:transform .25s}.hc:hover{background-size:100% 100%;color:#03140c}.hc:hover svg{transform:translateX(4px)}

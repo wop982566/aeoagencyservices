@@ -97,7 +97,7 @@ const live={
  svg(el){const s=$$('svg',el);s.forEach(x=>x.pauseAnimations());return{on(){s.forEach(x=>x.unpauseAnimations())},off(){s.forEach(x=>x.pauseAnimations())}}},
  ps(el){const Q=JSON.parse(el.dataset.q),I=['oa','px','gg','cp','cl'];[0,1].forEach(r=>{const d=D.createElement('div');[...Q.keys(),...Q.keys()].forEach(i=>{if(i%2!=r)return;const s=D.createElement('span');s.innerHTML=`<i class="ei"><svg><use href="#${I[(i+r)%5]}"/></svg></i>`;s.append(Q[i]);d.append(s)});el.append(d)});return{on(){},off(){}}}
 };
-function start(){typed();
+function start(){typed();ticker();
  $$('canvas[data-px]').forEach(c=>fields.push(new Px(c)));
  const M=new Map,io=new IntersectionObserver(E=>E.forEach(e=>{const c=M.get(e.target);e.target.classList.toggle('on',e.isIntersecting);if((still.matches||off)&&e.target.dataset.live!='num')return;e.isIntersecting?c&&c.on():c&&c.off()}),{threshold:.25});
  $$('[data-live]').forEach(e=>{const f=live[e.dataset.live];M.set(e,f?f(e):null);io.observe(e)});
@@ -184,6 +184,10 @@ $$('.cf').forEach(f=>{const o=$('[role=status]',f),go=$('button',f);let busy;f.a
  const b=Object.fromEntries(new FormData(f));const ok=await wopLead({topic:f.closest('.bkh')?'Call request':'',...b});
  busy=0;go.disabled=false;o.textContent=ok?`Thank you, ${(b.name||'').split(' ')[0]}. Your message is with us, and we'll reply to ${b.email}.`:"That didn't send. Your text is still here, so please try again, or write to info@webofpicasso.net.";if(ok){track('contact_sent');f.message.value='';try{sessionStorage.removeItem('form:message')}catch(_){}}})});
 const cf=$('.cf');if(cf&&D.documentElement.dataset.preview!=null)cf.addEventListener('submit',e=>{e.preventDefault();const o=$('#sent');o.hidden=false;o.textContent='This is a preview, so nothing was sent. On your live site this goes to your Formspark inbox.'});
+/* ---------- ticker: next message every 6 seconds; it waits while someone points at it, and stands still when motion is off ---------- */
+function ticker(){const b=$('.ob'),L=$$('.obi');if(!b||b.hidden||L.length<2||still.matches)return;let i=0,w=0;
+ b.addEventListener('pointerenter',()=>w=1);b.addEventListener('pointerleave',()=>w=0);b.addEventListener('focusin',()=>w=1);b.addEventListener('focusout',()=>w=0);
+ const t=setInterval(()=>{if(b.hidden)return clearInterval(t);if(w||off||D.hidden||b.getBoundingClientRect().bottom<0)return;const o=L[i];o.classList.remove('on');o.classList.add('go');setTimeout(()=>o.classList.remove('go'),420);i=(i+1)%L.length;L[i].classList.add('on')},6000)}
 /* ---------- banner lines: typed once each, ending on the spots that are left ---------- */
 function typed(){
  const e=$('[data-ug=me]'),L=window.ugl;if(!e||!L||L.length<2||still.matches||off)return;

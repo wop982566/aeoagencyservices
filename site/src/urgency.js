@@ -7,17 +7,18 @@ window.jan = function () {
   var o = __OFFER__, n = new Date, z = new Date(o.until + 'T23:59:59');
   return n >= new Date(o.from + 'T00:00:00') && n <= z ? Math.max(1, Math.ceil((z - n) / 864e5)) : 0;
 };
-/* the bar above the menu: the offer while it runs, the free questions after that. Hidden for a week once somebody closes it */
+/* the ticker above the menu. All messages sit in one place, so its height never changes; src/app.js moves them along.
+   The offer comes first while it runs and drops out by itself. Articles start with the free questions. Hidden for a week once somebody closes it */
 window.ob = function () {
-  var b = document.querySelector('.ob'), d = jan(), k = 'ob' + (d ? 1 : 2), t = 0;
-  try { t = +localStorage[k] || 0 } catch (e) {}
+  var b = document.querySelector('.ob'), d = jan(), q = b && b.dataset.q, c = '/book-a-call#cal', t = 0, n = new Date, k = Math.floor(n.getMonth() / 3) + 1, left = __SPOTS__[n.getFullYear() + '-Q' + k];
+  try { t = +localStorage.obx || 0 } catch (e) {}
   if (!b || Date.now() - t < 6048e5) return;
-  var p = b.querySelector('p'), a = b.querySelector('a');
-  p.innerHTML = d ? '<b><span class="ol">January offer: your first month</span><span class="os">First month</span> at half price</b><span class="ol"> on any plan. Book by January 31.</span> <em>' + (d > 1 ? d + ' days left' : 'Last day') + '</em>'
-    : '<b>Free: the 10 questions your buyers ask AI</b><span class="ol"> and who ChatGPT names.</span>';
-  a.textContent = d ? 'Claim half price' : 'Get mine';
-  if (!d) a.href = b.dataset.q;
-  b.querySelector('button').onclick = function () { b.hidden = true; try { localStorage[k] = Date.now() } catch (e) {} };
+  var L = [['<b>Free: the 10 questions your buyers ask AI</b><span class="ol"> and who ChatGPT names.</span>', 'Get mine', q],
+    ['<b>Is AI recommending your competitor?</b><span class="ol"> Find out free, in about a minute.</span>', 'Check now', q]];
+  if (left > 0) L.push(['<b>Only ' + left + ' client ' + (left > 1 ? 'spots' : 'spot') + ' left for Q' + k + '.</b><span class="ol"> Start with a free 30-minute call.</span>', 'Book my call', c]);
+  if (d) L.splice(/Blog-Page\/./.test(location.pathname) ? 1 : 0, 0, ['<b><span class="ol">January offer: your first month</span><span class="os">First month</span> at half price</b><span class="ol"> on any plan. Book by January 31.</span> <em>' + (d > 1 ? d + ' days left' : 'Last day') + '</em>', 'Claim half price', c]);
+  b.firstChild.innerHTML = L.map(function (x, i) { return '<div class="obi' + (i ? '' : ' on') + '"><p>' + x[0] + '</p><a href="' + x[2] + '">' + x[1] + '</a></div>' }).join('');
+  b.querySelector('button').onclick = function () { b.hidden = true; try { localStorage.obx = Date.now() } catch (e) {} };
   b.hidden = false;
 };
 /* the same offer on the price cards and beside the calendar */
