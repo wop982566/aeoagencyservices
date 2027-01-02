@@ -1,6 +1,6 @@
 // node build.mjs            -> dist/     the live site (clean URLs, as they are today)
 // node build.mjs --preview  -> preview/  same pages with relative links, for reviewing offline
-import fs from 'node:fs';import path from 'node:path';
+import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';
 import {PAGES,page,INDEX,MENU,SPRITE} from './src/templates.mjs';
 import {freshness} from './tools/freshness.mjs';
 import {POSTS} from './content/posts.mjs';
@@ -40,6 +40,9 @@ if(!pv){const S='https://aeoagencyservices.com',X=x=>x.replace(/&/g,'&amp;').rep
  // list of pages and dates: read by functions/on-deploy.mjs, which announces changes to IndexNow
  fs.writeFileSync(out+'updates.json',JSON.stringify(pages.filter(p=>!/noindex/.test(p.robots||'')&&p.path!='404-page').map(p=>({url:`${S}/${p.path}`,updated:p.updated})),null,1));fs.writeFileSync(out+K+'.txt',K);
  fs.appendFileSync(out+'_headers',pages.map(p=>`/${p.path}\n  Last-Modified: ${new Date(p.updated+'T12:00:00Z').toUTCString()}\n`).join(''))}
+/* one version for all scripts and the data they load: browsers keep them for a year, and fetch new ones the moment anything changes */
+if(!pv){const H=createHash('sha256');for(const f of['app.js','post.js','pages.js','report.js','book.js','search.js','menu.json','search.json','icons.svg'])H.update(fs.readFileSync(out+f));const V='?v='+H.digest('hex').slice(0,10);
+ for(const f of fs.readdirSync(out,{recursive:true}).filter(f=>f.endsWith('.html'))){const h=rd_(out+f),n=h.replace(/src="\/(app|post|pages|report|book|search)\.js"/g,`src="/$1.js${V}"`);if(n!=h)fs.writeFileSync(out+f,n)}}
 /* On Netlify, pages with capitals in their address move to /_p/ in lowercase; edge/keep-case.mjs serves them at the real address. Copies at a netlify.app address are kept out of Google by edge/hide-copies.mjs. */
 if(!pv&&(process.env.NETLIFY||process.argv.includes('--netlify'))){const low=p=>'_p/'+p.toLowerCase().replace('&','and');
  for(const f of fs.readdirSync(out,{recursive:true}).filter(f=>/[A-Z]/.test(f)&&/\.(html|md)$/.test(f))){fs.mkdirSync(path.dirname(out+low(f)),{recursive:true});fs.renameSync(out+f,out+low(f))}

@@ -195,6 +195,8 @@ for (const [f, html] of HTML) {
 if (only.length == 0) { const banned = /127 (verified )?reviews|4\.9 ?(\/|out of) ?5|World's #1/; for (const f of ['facts.json', 'llms.txt', 'llms-full.txt', 'agent-skill.md', '.well-known/ai-catalog.json']) if (fs.existsSync(DIST + f) && banned.test(fs.readFileSync(DIST + f, 'utf8'))) { errors++; console.log(`FIX ${f}\n     ERROR repeats a rating or ranking nobody can verify`) } }
 for (const g of coming) console.log(`WAIT ${g} is named as the author's page but isn't built yet. Don't publish before it is.`);
 console.log([...used].sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).join(', '));
+// every script carries its version, so nobody is left with an old one
+if (only.length == 0) for (const [f, h] of HTML) if (/src="\/[a-z]+\.js"/.test(h)) { console.log('FIX ' + f + '\n     ERROR a script without a version: ' + h.match(/src="\/[a-z]+\.js"/)[0]); errors++ }
 // every share image a page names has to exist
 if (only.length == 0) for (const [f, h] of HTML) { const m = h.match(/property="og:image" content="https:\/\/aeoagencyservices\.com\/([^"]+)"/); if (m && !fs.existsSync(new URL('../dist/' + m[1], import.meta.url))) { console.log('FIX ' + f + '\n     ERROR share image missing: ' + m[1]); errors++ } }
 console.log(`${pages} pages, ${errors} errors, ${looks} to look at, ${Math.round(bytes / Math.max(pages, 1))} bytes of JSON-LD a page on average`); process.exitCode = errors ? 1 : 0;

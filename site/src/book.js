@@ -69,7 +69,7 @@ $('.bkw', form).tabIndex = -1; note.tabIndex = -1;
 $('.bkc', form).onclick = () => { show('pick'); top(); const o = $('.cg7 .on', K); o && o.focus({preventScroll: true}) };
 const gl = $('.gst', form), addG = $('.gsa', form);
 addG.onclick = () => { const i = el('input'); i.type = 'email'; i.name = 'guest'; i.placeholder = 'colleague@yourcompany.com'; i.setAttribute('aria-label', 'Guest email'); gl.append(i); i.focus(); if (gl.children.length > 3) addG.hidden = true; addG.textContent = 'Add another guest' };
-const ahead = (K.dataset.pay || '').split(',').map(x => x.split(':')).find(x => x[0] == P.get('pay')), half = () => window.jan && jan() && !ahead;
+const ahead = (K.dataset.pay || '').split(',').map(x => x.split(':')).find(x => x[0] == P.get('pay')), half = () => window.jan && jan();
 const plan = P.get('plan'); if (/^(Core|Pro|Elite)$/.test(plan || '')) { const p = $('.bkp', K); p.textContent = `We'll talk about the ${plan} plan${ahead ? `, paid for ${ahead[0]} months at ${ahead[1]}% off` : ''}. You can change your mind on the call.`; p.hidden = false }
 try { form.website.value = P.get('site') || localStorage.site || ''; ['name', 'email'].forEach(k => { form[k].value = sessionStorage['bk' + k] || '' }) } catch (e) {}
 ['name', 'email'].forEach(k => form[k].addEventListener('input', () => { try { sessionStorage['bk' + k] = form[k].value } catch (e) {} }));
@@ -77,7 +77,7 @@ const say = (t, bad) => { note.textContent = t; note.hidden = false; note.classL
 async function book(e) {
  e && e.preventDefault(); if (!form.reportValidity() || form.dataset.busy) return;
  const V = n => $$(`[name="${n}"]:checked`, form).map(i => i.value), want = V('first'), R = {};
- const notes = [half() ? 'January offer: first month at half price (monthly plan).' : '', ahead ? `Wants to pay for ${ahead[0]} months at ${ahead[1]}% off.` : '', plan ? 'Interested in the ' + plan + ' plan.' : '', want.length ? 'Wants to be named in: ' + want.join(', ') + '.' : '', form.notes.value.trim()].filter(Boolean).join('\n');
+ const notes = [half() ? 'January offer: first month at half price.' : '', ahead ? `Wants to pay for ${ahead[0]} months at ${ahead[1]}% off.` : '', plan ? 'Interested in the ' + plan + ' plan.' : '', want.length ? 'Wants to be named in: ' + want.join(', ') + '.' : '', form.notes.value.trim()].filter(Boolean).join('\n');
  if (form.website.value.trim()) R['Company---Website'] = form.website.value.trim(); if (V('budget')[0]) R['Monthly-Marketing-Budget'] = V('budget')[0]; if (notes) R.notes = notes;
  const b = {start: slot.toISOString().replace('.000', ''), eventTypeId: EVENT, attendee: {name: form.name.value.trim(), email: form.email.value.trim(), timeZone: zone, language: 'en'}, location: {type: 'integration', integration: V('place')[0]}, bookingFieldsResponses: R, metadata: {source: 'aeoagencyservices.com'}};
  const G = $$('[name=guest]', form).map(i => i.value.trim()).filter(Boolean); if (G.length) b.guests = G;

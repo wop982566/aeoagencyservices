@@ -36,7 +36,7 @@ const SAME = {guarantee: 'pric', guarantees: 'pric', refund: 'pric', refunds: 'p
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>', ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-export default async ({base, Px, S, fields, track}) => {
+export default async ({base, ver = '', Px, S, fields, track}) => {
   const st = el('style'); st.textContent = CSS; document.head.append(st);
   const d = el('dialog', 'sd'); d.setAttribute('aria-label', 'Search the site');
   d.innerHTML = `<div class="sdh">${LENS}<input type="search" role="combobox" aria-expanded="true" aria-controls="sdl" aria-autocomplete="list" aria-label="Search pages and guides" placeholder="What are you looking for?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="sdx" aria-label="Esc, close search"><span>Esc</span><span>Close</span></button></div><div class="sdl" id="sdl" role="listbox" aria-label="Results"></div><div class="sdp" aria-hidden="true"><canvas data-px="lens" data-fit="pop" data-amb="0"></canvas><div><p></p><b></b><p></p></div></div><div class="sdf"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span><span><kbd>&crarr;</kbd> open</span><span><kbd>esc</kbd> close</span><output></output></div>`;
@@ -47,7 +47,7 @@ export default async ({base, Px, S, fields, track}) => {
   let ix, rows = [], on = 0, art = null, want = 'lens', sent = '';
   const mark = (t, W) => { const f = document.createDocumentFragment(); if (!W.length) { f.append(t); return f } const re = new RegExp('(' + W.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig'); t.split(re).forEach((x, i) => f.append(i % 2 ? el('mark', '', x) : x)); return f };
   const pick = (i, scroll) => { if (!rows.length) return; on = (i + rows.length) % rows.length; rows.forEach((r, k) => r.a.setAttribute('aria-selected', k == on)); const {a, x} = rows[on]; q.setAttribute('aria-activedescendant', a.id); if (scroll) a.scrollIntoView({block: 'nearest'}); pane[0].textContent = x[2]; pane[1].textContent = x[1]; pane[2].textContent = x[5] || ''; want = x[3]; if (art) art.to(want) };
-  const row = (x, W) => { const a = el('a'), i = el('i'), t = el('span'), b = el('b'); a.href = at(x[0]); a.id = 'sr' + rows.length; a.setAttribute('role', 'option'); a.tabIndex = -1; i.innerHTML = `<svg viewBox="0 0 17 17" aria-hidden="true"><use href="${base}icons.svg#${x[3]}"/></svg>`; b.append(mark(x[1], W)); t.append(b, el('span', '', x[2])); a.append(i, t); a.insertAdjacentHTML('beforeend', ARR); const k = rows.length; a.addEventListener('pointermove', () => on != k && pick(k)); a.addEventListener('click', () => track('site_search', {search_term: q.value.trim(), opened: x[1]})); rows.push({a, x}); return a };
+  const row = (x, W) => { const a = el('a'), i = el('i'), t = el('span'), b = el('b'); a.href = at(x[0]); a.id = 'sr' + rows.length; a.setAttribute('role', 'option'); a.tabIndex = -1; i.innerHTML = `<svg viewBox="0 0 17 17" aria-hidden="true"><use href="${base}icons.svg${ver}#${x[3]}"/></svg>`; b.append(mark(x[1], W)); t.append(b, el('span', '', x[2])); a.append(i, t); a.insertAdjacentHTML('beforeend', ARR); const k = rows.length; a.addEventListener('pointermove', () => on != k && pick(k)); a.addEventListener('click', () => track('site_search', {search_term: q.value.trim(), opened: x[1]})); rows.push({a, x}); return a };
   const block = (name, L, W = []) => { if (!L.length) return; const g = el('div'), h = el('h2', '', name); g.setAttribute('role', 'group'); g.setAttribute('aria-label', name); h.setAttribute('role', 'presentation'); g.append(h); L.forEach(x => g.append(row(x, W))); list.append(g) };
   const by = s => (ix || []).find(x => x[0].replace(/^\//, '').replace(/\.html$/, '').replace('Blog-Page/', '') == s);
   const draw = () => {
@@ -74,7 +74,7 @@ export default async ({base, Px, S, fields, track}) => {
   q.addEventListener('keydown', e => { const m = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (m) { e.preventDefault(); pick(on + m, 1) } else if (e.key == 'Enter') { e.preventDefault(); rows[on] && rows[on].a.click() } });
   d.querySelector('.sdx').onclick = () => d.close(); d.addEventListener('click', e => { if (e.target == d) d.close() });
   d.addEventListener('close', () => { const v = q.value.trim(); if (v && v != sent) { sent = v; track('site_search', {search_term: v}) } });
-  const get = f => fetch(base + f).then(r => r.ok ? r.json() : null).catch(() => null);
+  const get = f => fetch(base + f + ver).then(r => r.ok ? r.json() : null).catch(() => null);
   const open = () => { d.showModal(); q.select(); q.focus() };
   const load = async () => { ix = undefined; draw(); ix = await get('search.json'); draw() };
   open(); await load();
