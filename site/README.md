@@ -27,7 +27,7 @@ Change them in `content/plans.mjs` only. The cards, the comparison table, `facts
   - `OPENAI_API_KEY`, optional `OPENAI_MODEL`. Or `ANTHROPIC_API_KEY`, optional `CLAUDE_MODEL`.
   - `REPORT_SECRET`: any long random text. Signs the requests so nobody can run their own prompts on our account.
   - `REPORT_CHECKS`: how many questions are put to the AI live (default 4, at most 6).
-  - `RESEND_API_KEY`: emails the report from `info@webofpicasso.net` and sends the team a "New lead" note (reply goes to the lead). Optional overrides: `REPORT_FROM`, `REPORT_REPLY_TO`, `REPORT_TO`. Without the key the report opens on the page and no email is promised.
+  - `RESEND_API_KEY`: emails the report (design in `server/report-mail.mjs`, pictures `public/img/mail-*`) from `info@webofpicasso.net` and sends the team a "New lead" note (reply goes to the lead). Optional overrides: `REPORT_FROM`, `REPORT_REPLY_TO`, `REPORT_TO`. Without the key the report opens on the page and no email is promised.
 - Set a monthly spending limit with the AI provider as well.
 - Emails people leave go the same way as the contact page: see "Messages from the website".
 - Without a server, the page offers to run the report by hand instead.

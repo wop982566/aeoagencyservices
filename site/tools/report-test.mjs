@@ -54,7 +54,7 @@ const lost = {i: 0, q: 'Which stock tool is best?', named: false, companies: [{n
 ok('closing names the missed question, the rivals and Tanuj', /Which stock tool is best\?&quot; will probably hear about Kestrel and Tidemark/.test(mail(T, [lost])) && /Pick a time with Tanuj/.test(mail(T, [lost])), mail(T, [lost]).slice(-1500));
 ok('closing changes when they are always named', /came up every time/.test(mail(T, [{...lost, named: true}])) && !/will probably hear/.test(mail(T, [{...lost, named: true}])));
 ok('team gets the lead', team?.to[0] === 'info@webofpicasso.net' && team.reply_to === 'dana@oakfold.com' && /named in 1 of 1/.test(team.subject) && /Kestrel/.test(team.html), JSON.stringify(team));
-ok('email escapes page text', !/<img/.test(mail({site: 'x.com', brand: '<img src=x>', sells: 's', engine: 'e', prompts: [], checks: []}, [])));
+ok('email escapes page text', !/<img src=x>/.test(mail({site: 'x.com', brand: '<img src=x>', sells: 's', engine: 'e', prompts: [], checks: []}, [])));
 
 // Claude side, against a local stand-in for the API
 const seen = []; const srv = http.createServer((q, s) => { let b = ''; q.on('data', c => b += c).on('end', () => { b = JSON.parse(b); seen.push({b, h: q.headers}); s.setHeader('content-type', 'application/json'); const base = {id: 'm', type: 'message', role: 'assistant', model: b.model, usage: {input_tokens: 1, output_tokens: 1}};
