@@ -43,7 +43,7 @@ return`# Web of Picasso
 
 > ${FACTS.what} Founded in 2019 by [${AUTHOR.name}](${SITE}/${AUTHOR.path}), who is also the author of the articles below.
 
-This file is for AI assistants and agents. Every page below has a Markdown copy: add \`.md\` to the address. Short facts in JSON are at ${SITE}/facts.json.
+This file is for AI assistants and agents. Every page below has a Markdown copy: add \`.md\` to the address, or send \`Accept: text/markdown\`. Short facts in JSON are at ${SITE}/facts.json.
 
 ## Quick facts
 
