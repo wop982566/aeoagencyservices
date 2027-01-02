@@ -109,6 +109,6 @@ export default {
     ['Is the free report an audit?', 'No, it is a first look. It reads your homepage, finds ten questions your buyers ask and checks who gets named for the top ones. It is enough to tell you whether you have a problem. It won\'t tell you everything that causes it.'],
     ['Do you need access to our website or accounts?', 'Not to begin. Everything in the first two weeks can be done from outside. To see Google\'s own AI figures we need a read-only invitation to Search Console, and server logs help if you can share them.'],
     ['Can you audit us in other languages or countries?', 'Yes, and you may be surprised how much the answers differ. Questions can be asked in any language. A native speaker, from your team or agreed on together, checks the wording so we test what people really type.'],
-    ['What if the audit shows we are already doing well?', 'Then we say so, and you can decide whether the gaps that are left are worth a monthly plan. Some companies only need two pages and one correction.']]},
+    ['What if the audit shows we are already doing well?', 'Then you know which questions you own, and the plan goes to keeping them and winning the ones still open. Answers change from day to day, so we ask every question again each month, and you see early if a rival starts taking your place.']]},
   c: {h: 'Get the first part for free', p: 'Enter your website. In about a minute you\'ll have ten questions your buyers ask, and you\'ll see who gets named.'}
 };

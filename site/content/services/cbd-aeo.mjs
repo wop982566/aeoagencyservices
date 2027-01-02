@@ -106,7 +106,7 @@ export default {
     ['ecommerce-aeo', 'How AI chooses which product to show', 'For the questions that have nothing to do with the law.'],
     ['perplexity-seo-aeo', 'How Perplexity picks its sources', 'It shows its links, which makes your legal page easy to test.'],
     ['healthcare-aeo', 'AEO where clinicians sign off the copy', 'The same care with claims, in medicine.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to put to an agency', 'Worth asking us too.']],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to put to an agency', 'What to ask before you sign, and why.']],
   faq: {h: 'Questions from CBD and hemp brands', p: 'Short answers. In plain English, before you call.', q: [
     ['Our best seller is now over 0.4 mg. Can AEO help?', 'Not that product, not yet. First decide with counsel whether you reformulate, move it to a state-licensed channel or stop. We can then make sure AI answers describe what you sell today, and get the old version off your pages, feeds and third-party lists.'],
     ['Will ChatGPT even talk about CBD brands?', 'In general it will explain CBD, hedge on health effects and name brands when it finds facts it can use, such as THC per container, extract type, lab and shipping states. It varies by assistant and by question, which is why we test yours before suggesting a plan.'],

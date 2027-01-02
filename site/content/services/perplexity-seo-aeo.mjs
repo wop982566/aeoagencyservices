@@ -69,8 +69,8 @@ export default {
         ['What changed in EU packaging rules, and which compliance tools cover it?', 'A news question with a buying question attached. One good explainer can win both.'],
         ['Independent reviews of contract analytics software, not from the vendors\' own sites', 'Your website has been ruled out before you start. What else is there about you?'],
         ['Options for outsourcing tier 1 support in English and German, with costs and risks', 'Pages that print a price range get used. "Contact us for a quote" can\'t be.'],
-        ['Which AEO agencies publish their prices and work with B2B companies under 200 people?', 'This is us under the microscope. See which page it cites for each agency, and whether the agency wrote it.'],
-        ['What evidence is there that answer engine optimization works for B2B companies?', 'A fair question to ask us as well. Bring whatever it finds to the call.']]
+        ['Which AEO agencies publish their prices and work with B2B companies under 200 people?', 'Our own market. We publish our prices and work with B2B companies, so this is a question we can answer with one page. See which page it cites for each agency.'],
+        ['What evidence is there that answer engine optimization works for B2B companies?', 'A fair question for any agency. Bring what it finds to the call and we\'ll go through it with you.']]
     }],
     ['table', {
       tag: 'What we report', h: 'Five things we write down for every question', p: 'All of it can be checked by opening the saved answer in your client portal.', hl: 2,
@@ -98,7 +98,7 @@ export default {
     }]
   ],
   related: [
-    ['Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide', 'Ten Perplexity agencies compared', 'The other firms you should be talking to.'],
+    ['Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide', 'Ten Perplexity agencies compared', 'What each one does well, and what to ask before you sign.'],
     ['claude-aeo', 'AEO for Claude', 'Another assistant whose users read carefully.'],
     ['b2b-aeo', 'How B2B companies get onto the shortlist', 'For sales that involve a committee.'],
     ['financial-services-aeo', 'AI answers in financial services', 'Where every claim needs a source anyway.'],

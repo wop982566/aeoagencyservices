@@ -55,7 +55,7 @@ export default {
         ['Noticing that your host blocks a robot', 'No. The robot is stopped before WordPress hears about it.', 'We test, read the logs and take it up with the host.'],
         ['Deciding what you should be known for', 'No. It scores the page in front of it.', 'We look at who gets named today and choose the questions you can win.'],
         ['Turning ten old posts into one good one', 'It can give each of the ten a score.', 'Our writers do it, and you approve the result.']],
-      note: 'If all you want is a number each week, buy the plugin. It costs less than we do.'
+      note: 'Keep the plugin for the weekly number. We change the pages behind it.'
     }],
     ['prose', {
       tag: 'Old posts', h: 'You have 400 posts. Around 30 of them matter',
@@ -63,7 +63,7 @@ export default {
       body: [
         {h: 'Start where the money is', p: 'We list the 20 to 40 posts and pages closest to a sale and start at the top: services, prices, comparisons, and whatever people ask right before they call. Everything else can wait, and some of it can go.'},
         {h: 'Ten posts on one question become one', p: 'With several to choose from, an assistant may well quote the one from 2019 with the old price in it. We keep the strongest address, move the useful parts of the others into it, and redirect the rest.'},
-        {h: 'The answer goes first', p: 'The background can stay. It just moves underneath. We have a longer piece on [rewriting existing pages for AI answers](/Blog-Page/ai-search-content-optimization) if you\'d like to try one yourself.'},
+        {h: 'The answer goes first', p: 'The background can stay. It just moves underneath. We have a longer piece on [rewriting existing pages for AI answers](/Blog-Page/ai-search-content-optimization) that shows how it is done.'},
         {h: 'Nobody is called "admin"', p: 'Every post gets a real author with a bio and a profile somewhere other than your own site. For a clinic or a law firm this matters to human readers too.'},
         {h: 'The date changes when the facts change', p: 'We don\'t touch "last updated" to make a post look fresh. If the price, the law or the advice is different, it gets a new date.'}]
     }],
@@ -114,6 +114,6 @@ export default {
     ['The new Accordion block doesn\'t add FAQ schema. Should we?', 'Google no longer shows FAQ results, so there is nothing to gain there. If you want the markup for other machines, WordPress publishes [a small snippet for it](https://developer.wordpress.org/news/snippets/schema-org-microdata-for-accordion-block-faqs/). Better answers do more.'],
     ['Will you install more plugins?', 'We try to leave you with fewer. Each one that prints schema is another chance for your site to contradict itself. If something does need adding, you\'ll hear what it is and why before it goes in.'],
     ['Can you do this inside our page builder, without a rebuild?', 'Yes. We edit the text and structure of the pages you have. If a particular widget hides its text from the page source, we replace that widget and leave the design alone. Tell us which builder and version you use when you book, so we can look at it first.'],
-    ['We have hundreds of posts. Which plan do we need?', 'You need far fewer of them than you have. Core ($1,999 a month) improves 7 existing pages, Pro ($2,999) 15 and Elite ($4,499) 30, and each adds new pages every month. Nobody can guarantee a citation at any price, so start with the smallest plan that covers the pages you earn from.']]},
+    ['We have hundreds of posts. Which plan do we need?', 'You need far fewer of them than you have. Core ($1,999 a month) improves 7 existing pages, Pro ($2,999) 15 and Elite ($4,499) 30, and each adds new pages every month. Nobody can guarantee a citation at any price. Pick the plan that covers the pages you earn from.']]},
   c: {h: 'We\'ll check whether AI can get in', p: 'Bring your address and the name of your host. On a free call we test the main AI robots against your site, ask a few of your buyers\' questions, and tell you which problem you actually have.'}
 };

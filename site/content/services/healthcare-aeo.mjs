@@ -90,9 +90,9 @@ export default {
         ['What should I ask an IVF clinic before I choose one?', 'You can answer the whole list on one page, with your own figures and how they were counted.']]
     }],
     ['fit', {
-      tag: 'Before you call', h: 'Who this suits, and who can do it alone',
+      tag: 'Before you call', h: 'The practices we help most',
       yes: ['An independent practice, group, specialty clinic or telehealth service with room for new patients', 'Clinicians who will read and correct what carries their name', 'You can state insurers, waits and at least a price range', 'Somebody owns privacy and is willing to tell us no'],
-      no: ['You want outcome claims without the figures behind them', 'You need the phone to ring by Friday', 'You\'re one clinician with a full list. Use the check above, correct the records yourself and keep your money']
+      no: ['You want outcome claims without the figures behind them', 'You need the phone to ring by Friday', 'Your list is full and you aren\'t taking new patients']
     }]
   ],
   related: [

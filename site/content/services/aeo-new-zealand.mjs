@@ -90,12 +90,12 @@ export default {
   related: [
     ['aeo-australia', 'How it works across the Tasman', 'Other registers, and four assistants that read different Australian sites.'],
     ['copilot-aeo', 'Getting named in Microsoft Copilot', 'The third assistant in the test above, with about 9% of chatbot traffic here.'],
-    ['Blog-Page/free-aeo-trackers', 'Free tools for checking AI answers', 'If you want to keep an eye on this yourself first.'],
+    ['Blog-Page/free-aeo-trackers', 'Free tools for checking AI answers', 'Fourteen of them, and what each one can show you.'],
     ['ecommerce-aeo', 'AEO for online stores', 'For shops that ship from here to everywhere.'],
     ['Blog-Page/what-is-answer-engine-optimization', 'The long explanation of this AEO', 'How assistants pick their sources, from the beginning.']],
   faq: {h: 'What companies here ask us', p: 'Starting with the one that annoys people most.', q: [
     ['Why does ChatGPT recommend Australian companies when I ask from New Zealand?', 'The likely reason is that it has more to read about them, and that many local sites never say which country they are in. Nothing tells the assistant that you are the nearby option. Country, region, NZ$ prices and your NZBN on the main pages fix the part you control.'],
-    ['Wouldn\'t an Auckland agency be better for us?', 'For a video shoot, an event or coffee on a Tuesday, yes. This kind of work is done at a desk: pages, listings and polite emails to editors. Whoever you choose, [ask them these questions first](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) and see who hesitates.'],
+    ['Why choose you over an Auckland agency?', 'Because AEO is all we do, and it is desk work: pages, listings and polite emails to editors. You can read our prices before you call, check every saved AI answer, and approve each page before it goes live. Comparing a few firms? [Ask them these questions first](/Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b) and see who hesitates.'],
     ['When would we actually talk?', 'In your morning. We are a remote team with an office in the US Mountain time zone. Nine to five there and nine to five in Auckland share about four hours in January and two in July, and your Tuesday is their Monday. We settle a regular time before you start.'],
     ['Do you bill in NZ dollars?', 'No. The plans are $1,999, $2,999 and $4,499 a month in US dollars, with no setup fee, so the NZ$ amount moves with the exchange rate. Check the day\'s rate before you hold us up against a local quote. [See what each plan covers](/Pricing-page).'],
     ['Should we do Australia at the same time?', 'Only if you already sell there. It needs its own prices, its own proof of who you are and [a different set of sources](/aeo-australia). One page for "Australia and New Zealand" usually ends up a weak answer in both.'],

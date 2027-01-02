@@ -19,12 +19,12 @@ export default {
     }],
     ['prose', {
       tag: 'What was measured', h: 'The 88% figure, and why it needs a date',
-      p: 'These studies go stale within months. Here are the ones we use, and when each was true.',
+      p: 'What the counts say about Dutch questions, and why your site needs both languages.',
       body: [
         {h: 'First count: 88.4%', p: '[Peec AI](https://peec.ai/blog/chatgpt-searches-in-english-even-when-you-don-t) went through more than 10 million prompts. In 88.4% of the ChatGPT sessions held in Dutch, at least one background search was in English. Only Turkish scored higher.'},
         {h: 'Latest count: about one in four', p: 'The habit weakened during the year. Peec\'s [newer note](https://peec.ai/blog/ai-overviews-is-the-most-undertracked-ai-search-500-000-prompts-show-why) says ChatGPT searches in English for about one in four prompts that aren\'t in English, all languages together. Don\'t subtract the second number from the first. One counts sessions, which can hold several prompts, and the other counts single prompts. Both say it still happens.'},
         {h: 'Which pages get opened', p: 'An agency analysis [published by Search Engine Land](https://searchengineland.com/multilingual-websites-english-pages-ai-visibility-484251), mostly of Belgian, Dutch and French sites, looked at the other end: the pages being fetched. ChatGPT opened English ones about 2.6 times as often as you\'d expect. Google\'s AI leaned towards the local language, at 0.79. Copilot hardly cared, at 1.07.'},
-        'All of this comes from companies that sell measurement or advice. None of it is about your product. It\'s a good reason to test your own questions, and a poor reason to sign anything.']
+        'All of this comes from companies that sell measurement or advice. None of it is about your product yet, so we test your own questions in both languages before we plan a page.']
     }],
     ['chat', {
       id: 'aenl', tag: 'Same words, two assistants', h: 'The Dutch product that Google names and ChatGPT misses',
@@ -91,9 +91,9 @@ export default {
         ['Week 12', 'Ask again', 'Same questions, same assistants. You see which sources changed language, and who dropped off the list.']]
     }],
     ['fit', {
-      tag: 'Us or someone local?', h: 'When a Dutch agency is the better choice',
+      tag: 'Is it for you?', h: 'The Dutch companies we help most',
       yes: ['You sell from the Netherlands to at least one other country', 'The Dutch site is good and the English one was an afterthought', 'Your product needs explaining, and one order pays for months of work', 'A colleague can check Dutch wording, or you\'re happy to agree on someone with us'],
-      no: ['All your customers live within an hour\'s drive. A good local agency knows them better than we do', 'You need orders this month', 'You can\'t publish a price, a customer name or a specification in any language']
+      no: ['All your customers live within an hour\'s drive', 'You need orders this month', 'You can\'t publish a price, a customer name or a specification in any language']
     }]
   ],
   related: [
@@ -107,7 +107,7 @@ export default {
     ['Everybody here reads English. Can we drop the Dutch site?', 'No. An English site does a lot for you in ChatGPT, but Google\'s AI prefers pages in the local language, and your buyers still ask in Dutch. Keep both. If money is tight, do fewer pages and do each one fully in both languages.'],
     ['Is Kiyoh or Trustpilot better for showing up in AI answers?', 'We know of no study that settles it. Stay where your customers already are. Kiyoh [only lets invited customers post](https://kiyoh.com/en/trustpilot-vs-kiyoh/), by its own description, which makes it easy to explain how you check reviews. Either way, put the score, the count and the date on your own site, with a link.'],
     ['Can the same Dutch pages work in Flanders?', 'The grammar carries over. Prices, rules, some of the vocabulary and the company number don\'t. If Belgium matters to you, give it pages of its own with a Belgian number on them. If it\'s a handful of orders a year, one honest line about delivery to Belgium will do.'],
-    ['We\'re in Amsterdam and you\'re not. How would this work day to day?', 'Remotely, from our side of the ocean: our office is in the US. You get a weekly report and a portal with every saved AI answer, and we set call times that suit both sides before you start. If you want somebody at your table on Tuesdays, hire locally. Our [comparison of European agencies](/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu) includes Dutch firms.'],
+    ['We\'re in Amsterdam. How would this work day to day?', 'You get a weekly report and a portal with every saved AI answer, so you always know what was done and what moved. We\'re a remote team with a US office, and we set call times that suit your day before you start. Our [comparison of European agencies](/Blog-Page/european-aeo-agency-landscape-answer-engine-optimization-providers-across-eu) shows what each firm is known for.'],
     ['Who makes sure the Dutch sounds Dutch?', 'A native speaker. That can be a colleague of yours or someone we choose together, and they write or check the final text. We bring the questions, the structure and the facts. Nothing is published until you approve it.'],
     ['Does one page in two languages count as two?', 'Yes, because each needs real writing. Core ($1,999 a month) covers two new pages a month, Pro ($2,999) four and Elite ($4,499) six. Older pages we rework are counted separately. [The full comparison](/Pricing-page) shows both.'],
     ['When would we notice a difference?', 'Allow 30 to 60 days from publishing to a first citation. That is the usual range. ChatGPT and Google won\'t move on the same day, so we report them apart. No agency can promise a mention in either.']]},

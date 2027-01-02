@@ -10,7 +10,7 @@ export default {
     ['answer', {
       tag: 'In short', q: 'Can a property company still get named when Zillow is inside ChatGPT?',
       a: 'Yes, for a different kind of question. Searches for a three-bedroom house go to the portal apps. Questions about who to hire, what a building costs to run and whether a developer hands over on time are answered from web pages, profiles and news. Real estate AEO (Answer Engine Optimization) works on those.',
-      more: ['It won\'t fill your pipeline next month. If that\'s what you need, spend the money on portal placement and come back later.'],
+      more: ['What you win is the check people make between hearing your name and calling you. When they ask an assistant about your fees, your buildings or your record, it has a full and correct answer to give.'],
       facts: [
         ['Portals with a ChatGPT app', 'Zillow, Redfin and [Realtor.com](https://www.housingwire.com/articles/realtorcom-chatgpt-app-launch/) in the US. [Bayut](https://mena.entrepreneur.com/business-news/bayut-becomes-first-uae-based-real-estate-platform-to-launch-property-search-app-on-chatgpt) in the UAE'],
         ['Who this is for', 'Brokerages, developers, property managers. Usually not solo agents'],
@@ -83,9 +83,9 @@ export default {
         ['Month 3', 'Go outside', 'We contact the local guides, rankings and news sites that were quoted, then repeat every question from week 1.']]
     }],
     ['fit', {
-      tag: 'Who it suits', h: 'Who should, and shouldn\'t, pay us',
+      tag: 'Who it suits', h: 'The property companies we help most',
       yes: ['A brokerage with a team to fill profiles for', 'A developer selling units to buyers who will never visit the office', 'A manager whose clients live in another country', 'Anyone who can publish fees, dates or a track record'],
-      no: ['A solo agent. The fee is rarely worth it. Fill in Google, Zillow and FastExpert yourself this weekend', 'A company that wants leads this month', 'A developer with late projects it would rather not mention']
+      no: ['A solo agent. This is built for companies with several agents, buildings or projects', 'A company that wants leads this month', 'A developer with late projects it would rather not mention']
     }]
   ],
   related: [
@@ -93,9 +93,9 @@ export default {
     ['aeo-new-zealand', 'Getting recommended in New Zealand', 'Useful if you manage homes for owners overseas.'],
     ['google-ai-overviews-aeo', 'How pages get into Google\'s AI answers', 'In the agent study above, Google profiles were quoted more than anything else.'],
     ['Blog-Page/aeo-services-by-industry-sector-specific-strategies', 'How AEO changes by sector', 'Nine industries, property among them.'],
-    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'Do the basics yourself', 'A step-by-step guide if you are a one-person business.']],
+    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'Getting a website ready for AI search', 'The groundwork, one step at a time.']],
   faq: {h: 'Questions from property companies', p: 'Including the ones we\'d ask in your place.', q: [
-    ['Will real estate AEO bring us leads next month?', 'Probably very few. Only 1% of recent US buyers found their agent through AI. What it does is protect the check people make between hearing your name and calling you. If a wrong or empty answer costs you one sale a year, the sums work.'],
+    ['Will real estate AEO bring us leads next month?', 'Portal ads are faster for that. AEO protects the check people make between hearing your name and calling you, and 20% of homeowners and would-be buyers have already used AI for homebuying research. If a wrong or empty answer costs you one sale a year, the sums work.'],
     ['Zillow and Bayut win everything. What is left for us?', 'They win searches for homes. They don\'t know your fee, your delivery record or how you treat a landlord in another time zone. Those answers come from elsewhere, and often nobody has written them down.'],
     ['Can you get our listings into ChatGPT?', 'No. Listings reach it through the portals\' own apps, so your feed to them is what counts there. We work on your company, your buildings and your people.'],
     ['Who checks the Dubai permit numbers?', 'You do. We\'re a marketing company and don\'t advise on UAE property law. We ask for the permit number before a page goes up, show it on the page, and take the page down when you tell us it has expired.'],

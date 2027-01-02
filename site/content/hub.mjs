@@ -20,7 +20,7 @@ export const HUB = {
       ['"Compliance has to sign off everything"', '[Healthcare](/healthcare-aeo) or [financial services](/financial-services-aeo)', 'The wording rules shape the plan from the first week.']]}]],
   faq: {h: 'Before you pick a page', p: 'Three things people ask at this point.', q: [
     ['Do I need a separate service for each page listed here?', 'No. There are three plans, and each one covers your pages, your questions and the assistants you choose. These pages explain how the same plan is used in different situations. [Compare the plans](/Pricing-page).'],
-    ['My country or industry isn\'t listed. Can you still help?', 'Probably. We only write a page when we have something specific to say about a market. Send us your website and one question your buyers ask, and we\'ll tell you honestly whether we are a good match.'],
+    ['My country or industry isn\'t listed. Can you still help?', 'Yes. The work starts from your buyers\' questions, whatever you sell and wherever you sell it. Send us your website and one question your buyers ask, and we\'ll show you who AI names today and where we would start.'],
     ['Where should I start if I have no idea how AI describes us?', 'With the [free AI visibility report](/free-ai-visibility-report). It finds the questions your buyers ask and shows who gets named today. It takes about a minute, and it usually makes the next step obvious.']]},
   c: {h: 'Or skip the reading', p: "Enter your website. We'll find 10 questions your buyers ask AI and check who gets named."}
 };

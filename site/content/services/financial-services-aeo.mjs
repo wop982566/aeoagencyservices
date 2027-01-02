@@ -92,7 +92,7 @@ export default {
         ['Which business accounts open within two days for a UAE free zone company?', 'Time and paperwork, in one answer. Ask it in Arabic as well and compare.']]
     }],
     ['fit', {
-      tag: 'Honest answer', h: 'When this is worth doing',
+      tag: 'Is it for you?', h: 'The finance firms that gain most from this',
       yes: ['You can publish rates, fees and minimums, with dates', 'Someone in compliance will agree a fact sheet with us', 'One new client or account pays back over years', 'Customers already ask whether you are regulated and where their money sits'],
       no: ['You want a performance claim your own team hasn\'t cleared', 'You only serve institutions. Our page on [selling to buying committees](/b2b-aeo) fits better', 'You need sign-ups this week']
     }]
@@ -111,6 +111,6 @@ export default {
     ['Do we need to be on NerdWallet or Bankrate?', 'If you sell cards, savings or loans to the public, those sites have a big say in the answer, so start by checking what they already print about you. For a wealth manager or a payments company, sector lists and your own pages may matter more. We test your questions before advising either way.'],
     ['How long until we see something, with review time included?', 'First citations usually come 30 to 60 days after pages go live. Going live means approved, so a slow review moves everything back. That is the reason we agree the fact sheet in the first weeks, before there are any pages to argue about.'],
     ['Can you promise that an assistant will recommend us?', 'No. Nobody can guarantee what an assistant will say, and a regulated firm should be wary of anyone who puts that promise in writing. We can show you the questions, the answers and the sources behind them every month, and what we changed in between.'],
-    ['Is any of this legal or compliance advice?', 'No. We explain a rule, link to it and draft with it in mind. Whether the wording is fit to publish is for your own compliance or legal team. Rules change too, which is why the ones on this page have dates on them.']]},
+    ['Is any of this legal or compliance advice?', 'No. We explain a rule, link to it and draft with it in mind. Whether the wording is fit to publish is for your own compliance or legal team. Rules change too, so check the linked source before you publish.']]},
   c: {h: 'Bring your compliance lead to the call', p: 'And one product page. We\'ll ask an assistant about that product, set the answer beside your page, and mark the lines it could repeat without getting you into trouble.'}
 };

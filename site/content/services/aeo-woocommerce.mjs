@@ -10,7 +10,7 @@ export default {
     ['answer', {
       tag: 'In short', q: 'What is left to do once version 11.4 is installed?',
       a: 'WooCommerce 11.4 makes your store usable: an assistant can search the catalog, build a cart, apply a coupon and pass the shopper to your checkout. AEO (Answer Engine Optimization) works on the moment before that, when someone asks which product to buy and from whom. Your product text, your reviews and the sites that mention you decide that part.',
-      more: ['Start with the free half. The checklist further down takes about ten minutes in your own admin, and some stores will find the whole problem there.'],
+      more: ['Start with the settings. The checklist further down takes about ten minutes in your own admin, and it clears the way for the work that wins the recommendation.'],
       facts: [
         ['The update', '[WooCommerce 11.4](https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/) or newer'],
         ['Stores that updated', 'AI shopping is off until you turn it on'],
@@ -39,7 +39,7 @@ export default {
       note: 'The stores are made up. The second tab shows what a WooCommerce store now allows. Which assistants make use of it is up to each of them.'
     }],
     ['score', {
-      tag: 'Ten minutes in your admin', h: 'The WooCommerce settings to check before you pay anybody',
+      tag: 'Ten minutes in your admin', h: 'The WooCommerce settings to check first',
       p: 'Open your store in another tab and tick what\'s true. Nothing here costs money to fix. Typing in barcodes is the slow part.',
       end: 'The settings are done. If assistants still don\'t name you, the problem is the one in the next sections.',
       items: [
@@ -82,7 +82,7 @@ export default {
       tag: 'Money and paperwork', h: 'Who gets paid, what gets labeled and what you can skip',
       items: [
         {t: 'Nobody pays inside the chat', p: 'The assistant prepares the order. Your customer finishes it on your checkout, with your gateway, your taxes and your confirmation email.', src: ['WooCommerce, 11.4 release notes', 'https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/']},
-        {t: 'Stripe has its own route. WooPayments didn\'t, last we saw', p: 'Stripe\'s Agentic Commerce Suite works with WooCommerce through the Stripe extension. Check that your payment provider supports it. That gap may close, so check before you swap gateways over it.', src: ['WooCommerce, selling through AI', 'https://woocommerce.com/posts/selling-though-ai/']},
+        {t: 'Stripe has its own route. Ask whether your provider does too', p: 'Stripe\'s Agentic Commerce Suite works with WooCommerce through the Stripe extension. Check that your payment provider supports it. That gap may close, so check before you swap gateways over it.', src: ['WooCommerce, selling through AI', 'https://woocommerce.com/posts/selling-though-ai/']},
         {t: 'You can see which orders came this way', p: 'Orders an assistant started are labeled "AI shopper" under origin. Don\'t judge the whole idea by that number. It misses everyone who was told about you by ChatGPT and then bought the ordinary way.', src: ['WooCommerce changelog', 'https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/changelog.txt']},
         {t: 'Don\'t buy an llms.txt plugin', p: 'WooCommerce writes the file when nothing else does, and leaves yours alone if you have one. Google says it ignores these files, so it won\'t move your Google results either way.', src: ['Google Search Central', 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide']}]
     }],
@@ -113,19 +113,19 @@ export default {
         ['Weeks 6 to 8', 'Get named elsewhere', 'From the Pro plan up, we write to the authors of the lists your competitors are in. First citations usually arrive 30 to 60 days after the first pages go live.']]
     }],
     ['fit', {
-      tag: 'Honest answer', h: 'Is a monthly plan right for your store?',
+      tag: 'Is it for you?', h: 'The stores that gain most from a monthly plan',
       yes: ['You make the product, or know it better than the big retailers do', 'An average order, or a repeat customer, is worth real money to you', 'You have reviews, test results or photos nobody has used yet', 'Someone can say yes to new wording within a few days'],
-      no: ['You turned on AI shopping last week and nothing else. Do the checklist, wait a month, then look again', 'You sell the same dropshipped items as fifty other stores', 'You need sales this weekend']
+      no: ['Nobody can approve new product text in the next two months', 'You sell the same dropshipped items as fifty other stores', 'You need sales this weekend']
     }]
   ],
   related: [
     ['ecommerce-aeo', 'What AEO looks like for online stores', 'Categories, comparisons and reviews, whatever platform you sell on.'],
     ['aeo-wordpress', 'Is your WordPress host blocking AI bots?', 'The problem your store\'s admin can\'t show you.'],
     ['google-ai-overviews-aeo', 'Getting into Google\'s AI answers', 'What Google reads, and what it says it ignores.'],
-    ['Blog-Page/free-aeo-trackers', 'Free tools for watching your AI mentions', 'Enough to see for yourself whether you need help.'],
+    ['Blog-Page/free-aeo-trackers', 'Free tools for watching your AI mentions', 'What each one shows, and where it stops.'],
     ['Blog-Page/answer-engine-optimization-technical-audit', 'The 47 checks in our technical audit', 'For the developer who wants the whole list.']],
-  faq: {h: 'WooCommerce questions, answered straight', p: 'Including the one about doing it without us.', q: [
-    ['WooCommerce 11.4 is free. Why pay a WooCommerce AEO agency?', 'For the part it doesn\'t touch. The update lets an assistant read and buy from your store. Nothing in it decides that your coffee is the one to suggest. If the checklist fixes your problem, good. If it doesn\'t, we take it from there.'],
+  faq: {h: 'WooCommerce questions, answered straight', p: 'Settings, money, coupons and what we do that the update can\'t.', q: [
+    ['WooCommerce 11.4 is free. Why pay a WooCommerce AEO agency?', 'For the part it doesn\'t touch. The update lets an assistant read and buy from your store. Nothing in it decides that your coffee is the one to suggest. That is our job: the product text, the guides and the mentions on other sites that give it a reason.'],
     ['I switched AI shopping on. Why isn\'t ChatGPT showing my products?', 'ChatGPT\'s shopping results use product catalogs. [OpenAI says](https://chatgpt.com/merchants/) Shopify and Etsy are already connected and other stores apply to send a product feed. The WooCommerce switch isn\'t that application. Being recommended in the written answer is a third thing again, and that\'s the one we work on. More on the [ChatGPT page](/chatgpt-seo-aeo).'],
     ['Should I move to Shopify to show up in AI answers?', 'Not for this reason. [Shopify stores](/aeo-shopify) get an easier connection to ChatGPT shopping. They still get left out when their pages say nothing useful. A move costs months, and your old addresses are already known to the places that quote you.'],
     ['Will a WooCommerce update undo your work?', 'It shouldn\'t. We fill WooCommerce\'s own fields and use its hooks. We don\'t edit core files. Product text and guides sit in your database like everything else you\'ve written, and they stay yours if you leave.'],

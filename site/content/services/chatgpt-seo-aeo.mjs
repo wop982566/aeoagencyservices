@@ -66,7 +66,7 @@ export default {
       items: [
         ['robots.txt says yes, the firewall says no', 'OpenAI\'s search robot has to be allowed in robots.txt, and its IP addresses have to get through your host or firewall. It\'s easy to do the first and never hear about the second.', 'We look for the robot in your server logs and get the rule changed with whoever runs your hosting. OpenAI says a robots.txt edit takes about 24 hours to register.'],
         ['You tested it once, on your own laptop', 'Plan, location and memory all change what comes back. A founder who talks to ChatGPT about the company all week will see the company.', 'We repeat each question and report a rate, such as three times out of ten, with the other names beside it.'],
-        ['The schema is perfect and the page says nothing', 'We have found no statement from OpenAI that structured data changes its answers. It does let a machine read your price, address and company name without guessing.', 'We write schema that matches what\'s on the page, then spend our hours on the page.'],
+        ['The schema is perfect and the page says nothing', 'OpenAI doesn\'t say that structured data changes its answers. It does let a machine read your price, address and company name without guessing.', 'We write schema that matches what\'s on the page, then spend our hours on the page.'],
         ['You describe yourself one way and everyone else another', 'In Ahrefs\' count, across all topics, ChatGPT cites [Wikipedia, Reddit and Consumer Reports](https://ahrefs.com/blog/most-cited-domains-in-chatgpt/) most. In your niche it may be a review site or a comparison article with a description you outgrew years ago.', 'We settle on one description and correct the profiles you control. On Pro and Elite we also ask the authors of those articles to update theirs.'],
         ['The plan was written for an older ChatGPT', 'It has added ads, [given up its own checkout](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) and opened Business Hub. Advice goes out of date within months.', 'When something changes that touches you, it goes in your weekly report with what we\'re doing about it.']]
     }],
@@ -83,7 +83,7 @@ export default {
       note: 'Your current agency can\'t explain how it would do this? Then it is selling you something else. Bring its proposal to the call and we\'ll read it with you.'
     }],
     ['nums', {
-      tag: 'Evidence', h: 'Three numbers to ask any agency about, including us', p: 'If the person selling you this hasn\'t seen them, keep looking.',
+      tag: 'Evidence', h: 'Three numbers to ask any agency about', p: 'We plan around all three. If the person selling you this hasn\'t seen them, ask why.',
       items: [
         ['15%', 'of the pages ChatGPT pulled up were cited in the final answer, in a study by AirOps. Getting found is the easier half.', ['AirOps, via Search Engine Land', 'https://searchengineland.com/chatgpt-retrieved-vs-citations-study-471606']],
         ['42%', 'of 81 new pages on one domain had been cited by ChatGPT after 30 days, in a test by Semrush. Eight got there on day one, and most citations held.', ['Semrush', 'https://www.semrush.com/blog/how-fast-do-ai-search-platforms-cite-new-content/']],
@@ -95,7 +95,7 @@ export default {
         ['Find vendors that publish pricing for employee onboarding software in Canada', 'Companies that hide their prices are out before the first name appears.'],
         ['What do customers complain about most with freight audit software, and which vendors get fewer complaints?', 'Your website can\'t answer this one. Reviews and forums will.'],
         ['Make a scorecard for choosing a fulfillment partner in the EU and score the five best options', 'Somebody finishes fifth. Somebody else isn\'t on the sheet at all.'],
-        ['We\'re a 45-person B2B SaaS company. Who are the best agencies to get us recommended in ChatGPT, and what would it cost per month?', 'That one is our own market, so go ahead and check us. We also explain [why agency quotes vary so much](/Blog-Page/why-chatgpt-seo-agency-services-cost-what-they-do-15-factors).']],
+        ['We\'re a 45-person B2B SaaS company. Who are the best agencies to get us recommended in ChatGPT, and what would it cost per month?', 'That one is our own market, and it is why our prices are public. We also explain [why agency quotes vary so much](/Blog-Page/why-chatgpt-seo-agency-services-cost-what-they-do-15-factors).']],
       note: 'Ask each one twice, once logged out. If the names change, you\'ve seen why we don\'t report from a single answer.'
     }],
     ['steps', {

@@ -30,7 +30,7 @@ export default {
       p: 'Your website is one of them. These are the others, and what we do with each.', hl: 2,
       head: ['Source', 'What an assistant can learn there', 'What we do'],
       rows: [
-        ['Company registers', 'That you exist, under which name, and who licensed you. Mainland firms are on the [National Economic Register](https://u.ae/en/information-and-services/business/important-digital-services/national-economic-register). DIFC, ADGM and DMCC each keep their own.', 'Put your licensing authority, licence number and a link to the right register on your site.'],
+        ['Company registers', 'That you exist, under which name, and who licensed you. Mainland firms are on the [National Economic Register](https://u.ae/en/information-and-services/business/important-digital-services/national-economic-register). DIFC, ADGM and DMCC each keep their own.', 'Put your licensing authority, license number and a link to the right register on your site.'],
         ['Arabic pages', 'Services, prices and areas, in the words an Arabic speaker types.', 'Plan five or six pages worth having in Arabic. A native speaker writes or checks the final wording.'],
         ['Property and local portals', 'Listings, areas, agent details. Bayut is [searchable inside ChatGPT](https://mena.entrepreneur.com/business-news/bayut-becomes-first-uae-based-real-estate-platform-to-launch-property-search-app-on-chatgpt).', 'Match your details on every portal to the ones on your site, so nothing contradicts.'],
         ['Comparison articles and lists', 'Who belongs on a shortlist. In the Gulf study above, third-party lists and articles made up 41% of sources.', 'Find the lists that get quoted in your sector and ask to be added, with proof. We don\'t buy places.'],
@@ -39,8 +39,8 @@ export default {
     ['fixes', {
       tag: 'What we usually find', h: 'Five reasons a good UAE company stays out of AI answers', p: 'None of these is about quality of work. All of them can be fixed.',
       items: [
-        ['The Arabic site is a translation of the menu', 'If only the headings are in Arabic, Google has almost no Arabic text from you. Arabic answers then come from portals, directories and news.', 'We choose the pages a buyer needs first, usually services, prices, areas and licence, and have them written in Arabic instead of run through a translator.'],
-        ['One company, three Arabic spellings', 'A foreign trade name goes onto the licence by sound. Your brochure, Instagram and Google profile may each spell it another way, and software can read that as three businesses.', 'We pick the licence spelling, show it beside the English name, and use it in your schema and on every profile.'],
+        ['The Arabic site is a translation of the menu', 'If only the headings are in Arabic, Google has almost no Arabic text from you. Arabic answers then come from portals, directories and news.', 'We choose the pages a buyer needs first, usually services, prices, areas and license, and have them written in Arabic instead of run through a translator.'],
+        ['One company, three Arabic spellings', 'A foreign trade name goes onto the license by sound. Your brochure, Instagram and Google profile may each spell it another way, and software can read that as three businesses.', 'We pick the license spelling, show it beside the English name, and use it in your schema and on every profile.'],
         ['Nobody can tell which free zone you belong to', 'A buyer or an assistant looks in the mainland register, finds nothing and moves on.', 'One line on your About and Contact pages: who licensed you, the number, and where to check it.'],
         ['Prices are "on request" everywhere', 'Assistants like to answer with a figure. If yours is missing, they quote a competitor or a directory\'s guess.', 'We agree on a range you are happy to publish, with what moves it up or down.'],
         ['Everything useful is on Instagram', 'Captions and stories are hard to quote and quick to disappear.', 'We move the facts people ask about onto your own pages and keep social for what it does well.']]
@@ -69,20 +69,20 @@ export default {
         ['Compare three corporate tax consultants in Dubai that handle free zone companies, with fixed fees', 'Price and zone in the same question. Few firms answer both on one page.'],
         ['Is there a property management company in Dubai Marina with good reviews from overseas landlords?', 'The buyer isn\'t in the country, so the assistant is the whole first meeting.'],
         ['ما هي أفضل شركة محاسبة في دبي للشركات الصغيرة في المناطق الحرة، وكم تكلف شهريًا؟', 'Same need as the first question, and often a different shortlist.', {lang: 'ar', en: 'What is the best accounting firm in Dubai for small free zone companies, and what does it cost a month?'}],
-        ['أبحث عن عيادة أسنان مرخصة في الشارقة تقبل التأمين ولديها أطباء يتحدثون العربية، ماذا تقترح؟', 'Licence, insurance and language. All three should be on the clinic\'s own site, in Arabic.', {lang: 'ar', en: 'I am looking for a licensed dental clinic in Sharjah that takes insurance and has Arabic-speaking doctors. What do you suggest?'}]]
+        ['أبحث عن عيادة أسنان مرخصة في الشارقة تقبل التأمين ولديها أطباء يتحدثون العربية، ماذا تقترح؟', 'License, insurance and language. All three should be on the clinic\'s own site, in Arabic.', {lang: 'ar', en: 'I am looking for a licensed dental clinic in Sharjah that takes insurance and has Arabic-speaking doctors. What do you suggest?'}]]
     }],
     ['steps', {
       dark: 1, tag: 'How we start', h: 'Your first 90 days', p: 'The order matters more here than in a one-language market.',
       items: [
         ['Week 1', 'Ask in both languages', 'We put your buyers\' questions to the assistants in English and Arabic and save every answer. You see who is named, and where each answer came from.'],
-        ['Weeks 2 to 4', 'Fix who you are', 'One English name, one Arabic name, the licence and the zone, the same on your site, schema and profiles.'],
+        ['Weeks 2 to 4', 'Fix who you are', 'One English name, one Arabic name, the license and the zone, the same on your site, schema and profiles.'],
         ['Month 2', 'Publish what is missing', 'The pages that answer the questions you lost, starting with the language where the gap is bigger.'],
         ['Month 3', 'Get onto the lists', 'We contact the articles and directories that assistants quote in your sector, then ask every question again.']]
     }],
     ['fit', {
       h: 'Is this right for your company?',
-      yes: ['You sell to businesses, investors or patients who research before they call', 'One new client is worth far more than a month of our fee', 'You can show a licence, projects, prices or reviews', 'Somebody on your side can approve pages within a week'],
-      no: ['You need leads this week. Ads will be faster', 'You want a guaranteed place in an answer. Nobody can sell you that', 'You can\'t publish any facts about price, area or licence']
+      yes: ['You sell to businesses, investors or patients who research before they call', 'One new client is worth far more than a month of our fee', 'You can show a license, projects, prices or reviews', 'Somebody on your side can approve pages within a week'],
+      no: ['You need leads this week. Ads will be faster', 'You want a guaranteed place in an answer. Nobody can sell you that', 'You can\'t publish any facts about price, area or license']
     }]
   ],
   related: [
@@ -93,7 +93,7 @@ export default {
   faq: {h: 'Questions from UAE companies', p: 'What people ask us before they sign.', q: [
     ['Most of our clients speak English. Do we need Arabic?', 'Not always. We ask the same questions in both languages first and show you the difference. If your buyers are overseas investors, English may be enough. If you sell to government, family businesses or Saudi Arabia, it rarely is.'],
     ['How much do AEO services cost in Dubai?', 'Our plans are the same everywhere: $1,999, $2,999 or $4,499 a month, billed monthly in US dollars with no setup fee. [See what each plan includes](/Pricing-page). Arabic pages count towards your monthly pages.'],
-    ['Do you have an office in Dubai?', 'No. We are a remote team with a US office, and we work with UAE clients by video call, a shared client portal and a weekly report. We agree call times that suit your working day before you start.'],
+    ['How do you work with companies in the UAE?', 'By video call, a shared client portal and a weekly report. We already have clients in Dubai and the wider Emirates, and we agree call times that suit your working day before you start. The team is remote, with a US office.'],
     ['Can you get us into the "best of Dubai" lists?', 'We contact the lists that assistants quote in your sector and make your case with proof. We don\'t pay for fake places, and no one can promise an editor\'s decision.'],
     ['Is a free zone company at a disadvantage in AI answers?', 'Only if nothing on your site says which zone licensed you. Once the authority, number and register link are there, we have seen no reason for an assistant to prefer a mainland firm.'],
     ['Which assistants matter most in the UAE?', 'Start with ChatGPT and Google\'s AI results, because they reach the most people, then add the one your buyers use at work. Your first report shows where you are named today across the ones on your plan.']]},

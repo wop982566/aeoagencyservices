@@ -97,7 +97,7 @@ export default {
   ],
   related: [
     ['Blog-Page/aeo-agency-for-b2b-businesses', 'How to compare agencies for B2B work', 'Contract types, warning signs and typical prices across the market.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions for an agency before you sign', 'Put them to us as well.'],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions for an agency before you sign', 'With the answers you should expect.'],
     ['manufacturing-aeo', 'Getting parts and specs into AI answers', 'For makers whose buyers are engineers.'],
     ['law-firm-aeo', 'AI visibility for law firms', 'Expert firms with bar rules on top.'],
     ['copilot-aeo', 'How Copilot chooses its sources', 'The assistant many companies already have at work.'],
@@ -105,11 +105,11 @@ export default {
     ['aeo-audit', 'Find out where you stand', 'The five parts of an AEO audit.']],
   faq: {h: 'Before you book, the usual doubts', p: 'The ones partners, sales directors and finance raise.', q: [
     ['Nearly all our work comes from referrals. Why would this matter?', 'You\'re right that trust comes first: in the 6sense study, 73% of buyers had used the winner before. But the person who gets your name from a friend still looks you up, and so does their finance director. We make sure what they read is correct and complete.'],
-    ['Do you offer AEO consulting only, without the writing?', 'Every plan includes the consulting part: which questions to win, what each page should say, and a weekly report on what changed. We also do the writing, because that is where plans usually stall. If you have writers of your own, tell us on the call and we\'ll say honestly whether we suit you.'],
+    ['Do you offer AEO consulting only, without the writing?', 'Every plan includes the consulting part: which questions to win, what each page should say, and a weekly report on what changed. We also do the writing, because that is where plans usually stall. If you have writers of your own, tell us on the call and we\'ll agree who drafts what.'],
     ['We can\'t name clients or publish prices. Is there anything left to say?', 'Quite a lot. Sector, job size, region, method, team, timescale, what you turn down. For price, a typical range and a minimum are enough to stop an assistant quoting somebody else. We agree each line with you before it goes live.'],
     ['How is this different from AEO for a software company?', 'Software can be tried, has plans and prices, and sits on review grids. You have none of that, so the proof has to come from people, dated work and clear terms. There are also more people to convince, and some of them will never speak to you.'],
     ['Do our partners have to post on LinkedIn?', 'No, but it helps when the people who know the subject do it. Company pages matter less, going by the Meltwater figures above. One partner who answers a real client question twice a month is worth more than a daily post from the firm.'],
     ['Should our site use the ProfessionalService schema type?', 'Probably not. [Schema.org marks it as deprecated](https://schema.org/ProfessionalService) as a general type and points to narrower ones such as AccountingService and LegalService. We\'d pick the closest match. It helps a machine read who you are. It doesn\'t lift you up a ranking, and nobody can guarantee a citation.'],
-    ['We have several divisions. Where would you begin?', 'With the one whose buyers compare suppliers hardest. Our largest plan covers 45 buyer questions on five assistants, which suits one division well and five divisions badly. Once that one works, the fact sheet and the page types carry over to the next.']]},
+    ['We have several divisions. Where would you begin?', 'With the one whose buyers compare suppliers hardest. Our largest plan covers 45 buyer questions on five assistants, enough to do one division properly. Once that one works, the fact sheet and the page types carry over to the next.']]},
   c: {h: 'Bring us the person who stalls your deals', p: 'Finance, legal or IT, you know which. On the call we\'ll ask an assistant what that person would ask about you, and go through what comes back.'}
 };

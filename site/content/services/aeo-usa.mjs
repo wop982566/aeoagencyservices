@@ -66,7 +66,7 @@ export default {
         ['Best SOC 2 auditors for a 30-person startup, with typical cost and timeline?', 'A firm that publishes neither figure is easy to leave out.'],
         ['Who can set up NetSuite for a distributor in Texas with three warehouses?', 'One write-up of a job like this answers all of it: the state, the system, the warehouses.'],
         ['Compare HIPAA-compliant telehealth platforms for a small behavioral health practice', 'A badge in the footer is a picture. Write what you do about HIPAA in a sentence. More on [health care questions](/healthcare-aeo).'],
-        ['Which AEO agencies in the US publish their prices and work with B2B companies under 200 employees?', 'We\'d like to be in this one, which is partly why our prices are public.']]
+        ['Which AEO agencies in the US publish their prices and work with B2B companies under 200 employees?', 'Public prices decide this one. Ours are on the site, plan by plan.']]
     }],
     ['table', {
       tag: 'Reviews and claims', h: 'What the FTC lets you say, and what we would publish',
@@ -97,7 +97,7 @@ export default {
     }]
   ],
   related: [
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask before you sign', 'Use them on us too.'],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask before you sign', 'Take them into every call.'],
     ['chatgpt-seo-aeo', 'How a company ends up in a ChatGPT answer', 'What it already knows, and what it goes and looks up.'],
     ['law-firm-aeo', 'How law firms get named', 'Another licensed profession, with bar rules on top.'],
     ['aeo-canada', 'Selling north of the border', 'French, Canadian dollars and what may be called Canadian.'],
@@ -105,9 +105,9 @@ export default {
     ['Blog-Page/leading-chatgpt-seo-agencies-ai-search-optimization-specialists', 'Twenty ChatGPT agencies compared', 'Most of them are American.'],
     ['aeo-uk', 'How the questions change in Britain', 'Same language, other words and other sources.'],
     ['aeo-audit', 'Begin with an audit', 'Ten checks to run before you hire anyone.']],
-  faq: {h: 'Questions from American owners and marketers', p: 'The awkward ones first.', q: [
+  faq: {h: 'Questions from American owners and marketers', p: 'What you get, which list to trust, and where ads fit in.', q: [
     ['What should an AEO agency deliver in the first 90 days for $3,000 a month?', 'From us, on the Pro plan at $2,999: 15 pages optimized, four new pages each month, 25 buyer questions tested in four assistants, refreshed review and directory profiles, and outreach to articles that name your competitors. Core is $1,999 and Elite is $4,499. For comparison, [Awisee\'s list of US agencies](https://awisee.com/blog/aeo-agencies-usa/) puts First Page Sage at $6,000 to $12,000.'],
-    ['There are dozens of "best AEO agency" lists. Which one is right?', 'None on its own. [Pepper compared five of them](https://www.pepper.inc/blog/11-best-aeo-agencies-in-2026-for-brands-that-dont-want-to-diy/): 53 agencies were named, 12 appeared on two or more lists, and not one was on all five. [We publish a list as well](/Blog-Page/leading-aeo-companies-globally), with what each agency is known for. Ask every agency for the questions it tracks, the raw answers and the dates.'],
+    ['There are dozens of "best AEO agency" lists. Which one is right?', 'The ones that say what each agency is known for and what to ask it. [Pepper compared five of them](https://www.pepper.inc/blog/11-best-aeo-agencies-in-2026-for-brands-that-dont-want-to-diy/): 53 agencies were named, 12 appeared on two or more lists, and not one was on all five. [Our own list](/Blog-Page/leading-aeo-companies-globally) gives each agency a fair description and a question to put to it. Ask every agency for the questions it tracks, the raw answers and the dates.'],
     ['Do Yelp reviews help you show up in ChatGPT?', 'For local services, yes, they can. The 8ight.AI test found Yelp in none of 1,412 ChatGPT answers. The 5W study found it in 31.9% of answers about local services. So it depends on what people ask you for. Keep the page accurate, put your effort into Google reviews first, and test your own questions.'],
     ['Should we buy ChatGPT ads as well?', 'It depends who you sell to. [OpenAI shows ads](https://openai.com/index/testing-ads-in-chatgpt) to adults on the Free and Go plans. A procurement manager with a Business or Enterprise seat sees none, so ads can\'t reach that person at all. If you sell to consumers, run a small test alongside this work.'],
     ['Can you work with a company in any state?', 'Yes. Everything runs through calls, a shared portal and a weekly report. We\'ll write in detail about the states where you hold a license or have crews, and list the rest in one table.'],

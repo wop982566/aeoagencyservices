@@ -70,7 +70,7 @@ export default {
         {h: 'What it misses', p: 'A buyer reads your name in ChatGPT on Tuesday and types your address on Thursday. HubSpot files that as direct traffic. Another one looks you up on Google first and counts as organic search. Neither will ever be labeled AI.'},
         {h: 'How we close the gap', p: 'Three small things, set up with whoever runs your portal:'},
         {ul: ['An open question on the form: "Where did you hear about us?"', 'A contact property that sales can correct after the first call', 'A monthly table showing each question, whether you were named, and the deals that mention an assistant']},
-        'None of them is complete alone. Side by side they are good enough to decide whether to keep paying us. Our article on [what AEO returns](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results) goes further into the sums.']
+        'Side by side, they show you which deals the work is bringing in. Our article on [what AEO returns](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results) goes further into the sums.']
     }],
     ['field', {
       tag: 'Small print', h: 'Four details people get wrong about HubSpot and AI search', p: 'Small settings that decide whether your content gets picked up.',
@@ -96,7 +96,7 @@ export default {
     ['fit', {
       h: 'Should you hand this over?',
       yes: ['You have the AEO tool and its recommendations are piling up', 'One new client covers several months of our fee', 'You know prices, timelines and limits that aren\'t written down in public yet', 'Marketing and sales both work in HubSpot, so a lead can be followed to the end'],
-      no: ['You need workflows built or a CRM cleaned up. Hire a HubSpot partner', 'Somebody on your team already has the hours and likes writing', 'Every fact about price or delivery has to stay private']
+      no: ['You need workflows built or a CRM cleaned up. Hire a HubSpot partner', 'You only want a dashboard. HubSpot\'s own tool gives you one', 'Every fact about price or delivery has to stay private']
     }]
   ],
   related: [
@@ -104,10 +104,10 @@ export default {
     ['b2b-aeo', 'AEO for B2B companies', 'Long sales cycles, several people deciding, and experts who get quoted.'],
     ['aeo-webflow', 'AEO for Webflow sites', 'For teams with HubSpot as the CRM and Webflow as the website.'],
     ['perplexity-seo-aeo', 'How Perplexity picks its sources', 'One of the three assistants your tool already checks.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', 'Questions to ask an AEO agency', 'Use them on us as well.']],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', 'Questions to ask an AEO agency', 'What a clear answer sounds like.']],
   faq: {h: 'What HubSpot customers ask first', p: 'Short answers. Longer ones on the call.', q: [
-    ['Is HubSpot\'s AEO tool enough without an agency?', 'Yes, if somebody has the hours. The tool finds the gaps and suggests fixes. Writing with real prices in it, repairing templates and persuading other sites to mention you add up to a part-time job. If you have a person for it, keep the money.'],
-    ['Are you a HubSpot partner?', 'No, and this work doesn\'t need one. Partners set up the portal, the automation and the CRM. We write pages, fix templates and get you mentioned on other sites. If you have a partner, we work beside them.'],
+    ['Is HubSpot\'s AEO tool enough without an agency?', 'It is enough to see the gaps. Closing them is separate work: writing with real prices in it, repairing templates and persuading other sites to mention you add up to a part-time job. That job is what you hire us for, and the tool tells us where to start.'],
+    ['Can you work alongside our HubSpot partner?', 'Yes. Partners set up the portal, the automation and the CRM. We write pages, fix templates and get you mentioned on other sites. The two jobs rarely overlap, and we agree at the start who edits which page.'],
     ['How do we add schema to a HubSpot blog without doubling it?', 'Look at the source of a live post first. Markup that every post shares belongs in the blog template. Anything for a single page goes in that page\'s settings, under "Additional code snippets", in the head HTML box. [HubSpot shows both](https://blog.hubspot.com/marketing/schema-markup-aeo). It helps machines read your facts and won\'t rescue a thin page.'],
     ['Would we do better in AI answers on WordPress?', 'We wouldn\'t move for that reason. What holds HubSpot sites back is usually old explainer posts, gated answers and missing prices, and all three would move with you. If you are changing anyway, read [what to watch on WordPress](/aeo-wordpress) first.'],
     ['What do you cost next to a $50 tool?', 'Core is $1,999 a month, Pro $2,999 and Elite $4,499, billed monthly with no setup fee. The $50 buys the list and these buy the work on it. [Here is what each plan covers](/Pricing-page).'],

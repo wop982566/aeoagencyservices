@@ -69,7 +69,7 @@ export default {
         ['You tested it from your own account', 'If you switched on [Personal Intelligence](https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence/), Gemini can use your Gmail and search history. Your inbox is full of your company. Of course it recommended you.', 'We test signed out or with personalization off, from the country your buyer is in.']]
     }],
     ['steps', {
-      tag: 'Keeping score', h: 'How we measure an assistant that reports nothing', p: 'Everything ends up in your client portal, so you can read the answers yourself and argue with our count.',
+      tag: 'Keeping score', h: 'How we measure an assistant that reports nothing', p: 'Everything ends up in your client portal, so you can read the answers yourself and check our count.',
       items: [
         ['At the start', 'Fix the questions', 'Between 10 and 45, depending on your plan, worded the way a buyer talks. They stay the same from month to month. Change them and the comparison is worthless.'],
         ['Each round', 'Ask more than once', 'Ahrefs followed 37,500 AI citations for 20 days. At least half were gone the next day, and [about three in four of those came back](https://ahrefs.com/blog/how-stable-are-ai-citations/). One screenshot proves very little.'],
@@ -90,7 +90,7 @@ export default {
     ['google-ai-overviews-aeo', 'Google\'s search answers', 'The part of Google where you do get a report.'],
     ['perplexity-seo-aeo', 'AEO for Perplexity', 'Reddit matters there as well, and every answer shows its sources.'],
     ['Blog-Page/ai-citations-and-mentions', 'Citations and mentions: what each is worth', 'The longer version of "named" against "linked".'],
-    ['Blog-Page/free-aeo-trackers', 'Free tools for tracking AI answers', 'If you want to keep score yourself first.'],
+    ['Blog-Page/free-aeo-trackers', 'Free tools for tracking AI answers', 'What each free tracker can show you.'],
     ['aeo-germany', 'AEO in Germany', 'When the payroll table in the example is about you.'],
     ['Blog-Page/best-perplexity-seo-agencies-complete-ai-optimization-guide', 'Who to hire for Perplexity work', 'Ten agencies and what each does well.'],
     ['aeo-audit', 'Check every assistant in one go', 'What an AEO audit looks at.']],
@@ -101,6 +101,6 @@ export default {
     ['Who is the "Google-Agent" in our server logs?', 'A browser working for a person who gave it a task. Google-GeminiNotebook is similar: it fetches pages people add to Gemini Notebook, which used to be NotebookLM. [Google says](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) such visitors generally ignore robots.txt. Blocking them in a firewall may mean turning away a buyer.'],
     ['Will being in Gemini get us into Siri?', 'We don\'t promise it. Apple says its new Siri uses custom models built with Gemini technology, but [hasn\'t said the answers will match](https://www.searchenginejournal.com/what-apples-gemini-powered-siri-means-for-search-visibility/578931/). Anyone selling "Siri optimization" on that basis is guessing.'],
     ['How much do Gemini AEO services cost?', 'Gemini is one of the assistants you can pick on any plan. Core is $1,999 a month and covers two assistants, Pro is $2,999 and covers four, Elite is $4,499 and covers all five. Billed monthly, no setup fee. [Compare what each includes](/Pricing-page).'],
-    ['Can you make Gemini recommend us?', 'No one can promise that. We can remove the block, fix what it reads, and show you month by month whether your name comes up more often. If it doesn\'t, you\'ll see that too.']]},
+    ['Can you make Gemini recommend us?', 'No one can promise that. We can remove the block, fix what it reads, and show you month by month how often your name comes up, with every answer saved for you to read.']]},
   c: {h: 'Has your site turned Gemini away?', p: 'Enter your website. The free report reads your robots.txt, tells you if Gemini is blocked by name, and finds 10 questions your buyers ask AI, with who gets named for them today.'}
 };

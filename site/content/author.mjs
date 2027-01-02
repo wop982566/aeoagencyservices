@@ -31,9 +31,9 @@ export const person = full => ({'@type': 'Person', '@id': `${S}/${AUTHOR.path}#p
 
 export const EDITORIAL = {
   path: 'how-we-write', title: 'How We Write: Sources, Updates and Corrections | Web of Picasso',
-  desc: 'Who is responsible for our articles, where the facts come from, how we label our own client figures, what moves a date, and how to report a mistake.',
+  desc: 'Who is responsible for our articles, where the facts come from, how we label our own client figures, what moves a date, and how to send a correction.',
   shape: 'bird,nib', h1: 'How we write our guides',
-  lede: 'Who answers for what you read here, where the facts come from, what moves a date, and where to write when we get something wrong.',
+  lede: 'Who answers for what you read here, where the facts come from, what moves a date, and where to send a correction.',
   who: {tag: 'Who', h: 'One person answers for what we publish',
     a: '[Tanuj Sarva](/author/tanuj-sarva), who founded Web of Picasso in 2019, is the author of our articles and is responsible for what this site says.',
     p: 'We write for people deciding whether AI visibility is worth paying for, and who should do the work.',

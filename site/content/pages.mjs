@@ -5,7 +5,7 @@
 // short versions for pages where people decide; `rows` picks lines from the full list below
 export const VS_SHORT = {
   price: {tag: 'What the price covers', h: 'Included with us, often missing elsewhere', p: 'Five things worth asking about before you compare monthly fees.', rows: [0, 2, 3, 6, 7]},
-  book: {tag: 'While you are choosing', h: 'What to ask whoever you call', p: 'Put these to us on the call, and to anyone else you are talking to.', rows: [0, 1, 3, 5, 8]}};
+  book: {tag: 'While you are choosing', h: 'What to check before you choose', p: 'Five things that decide whether the work gets you named, and how we answer each one.', rows: [0, 1, 3, 5, 8]}};
 export const VS = {
   tag: 'Before you choose anyone', h: 'What most AEO offers leave out', p: 'Software tells you there is a problem. General marketing agencies with AEO added on fix part of it. Run down the list and see what is missing.',
   cols: ['AI tracking software', 'General agency with AEO added', 'Web of Picasso'],
@@ -23,15 +23,15 @@ export const VS = {
   note: 'Based on how these services are commonly sold. Individual companies differ, so ask them the same nine things.'};
 
 /* ---------- ChatGPT ---------- */
-export const WHYX = {tag: 'Ask anyone, including us', h: 'Seven questions to ask any AEO agency', p: 'Take these to every call you book. If an answer is vague, that tells you something.', q: [
+export const WHYX = {tag: 'Before you choose', h: 'Seven questions to ask any AEO agency', p: 'Take these to every call you book. If an answer is vague, that tells you something.', q: [
   ['Is AEO your main job, or an extra?', 'It is the only thing we do. Every person, process and report here is built around AI search.'],
   ['Can I see your prices before I talk to sales?', 'Yes. They are on our [pricing page](/Pricing-page): three plans, compared line by line, with no setup fee.'],
   ['Who writes the content?', 'Our writers do, for the questions your buyers ask. Nothing goes live until you approve it, and everything we publish stays yours.'],
   ['How will I know it is working?', 'We test your buyers\' questions before we start, then again every month, and save every answer. You get a weekly report and a client portal with all of it.'],
   ['Who do I talk to when something changes?', 'Your dedicated AEO manager. You also get priority support.'],
   ['Do you guarantee citations?', 'No, and be careful with anyone who does. The AI decides what it cites. We improve your odds and show you the numbers.'],
-  ['What do I get if I don\'t hire you?', 'A roadmap from the call, and a [free AI visibility report](/free-ai-visibility-report) whenever you want one.']],
-  line: {tag: 'The first 120 days', h3: 'What happens, and when', v: [['Week 1', 'We find the questions your buyers ask and who gets named today'], ['Weeks 2 to 4', 'Schema goes in, core pages get rewritten, first new pieces go live'], ['Day 30 to 60', 'Most businesses see their first AI citations'], ['Day 90', 'Clients see 400%+ more AI search visibility'], ['Day 120', 'More qualified leads, 3x for our enterprise clients']]}};
+  ['What do I keep after the first call?', 'A roadmap, and a [free AI visibility report](/free-ai-visibility-report) whenever you want one.']],
+  line: {tag: 'The first 120 days', h3: 'What happens, and when', v: [['Week 1', 'We find the questions your buyers ask and who gets named today'], ['Weeks 2 to 4', 'Schema goes in, core pages get rewritten, first new pieces go live'], ['Day 30 to 60', 'Most businesses see their first AI citations'], ['Day 90', 'We ask every question again and compare the answers with week 1'], ['Day 120', 'More qualified leads, 3x for our enterprise clients']]}};
 export const ABOUTX = {
   line: [['2019', 'Helping brands get chosen', 'Tanuj Sarva founds Web of Picasso to help brands get noticed, trusted and chosen online. That is still the job, and it is still what every plan is measured by.'], ['The method', 'We decode how AI makes a shortlist', 'We take answers apart, source by source, and turn what we find into a way of working: facts a machine can check, pages it can quote, and other websites that say the same.'], ['Today', 'One specialty, 40+ brands', 'We work on ChatGPT, Claude, Perplexity, Gemini and Grok, for clients from the United States to New Zealand. What one answer teaches us goes into the next [AEO plan](/).']],
   name: {h: 'Why Picasso?', p: 'He spent years learning to draw a thing exactly as it looks. Then he worked out how to show what it is, from every side at once. An AI assistant needs the same from your brand: the whole picture, in a few clear strokes. Drawing that is our job.'},
@@ -45,7 +45,7 @@ export const REPORT = {
   shape: 'bird,lens', h1: 'See what your buyers ask AI, and who it names',
   lede: "Enter your website. We work out the 10 questions your buyers are most likely to ask an AI assistant, put the top ones to ChatGPT while you wait, and show you who it recommends.",
   get: {tag: 'What you get', h: 'Three things you can use today', l: [['10 buyer questions', "The prompts worth winning in your market, in your buyers' words, each with the reason it's worth money."], ['Who gets named', 'Live answers to the questions that matter most: which companies came up, in what order, and whether you were one of them.'], ['A fix list', 'Seven checks on your homepage that decide whether AI can read, trust and quote you.']]},
-  how: {tag: 'How it works', h: 'No tricks, and no call', l: [['We read your homepage', 'The public page, the same way an AI crawler does.'], ['We ask AI, live', "We put your buyers' questions to ChatGPT with web search on. We never mention your brand, so the answer is honest."], ['You see what came back', 'Part of it straight away, and all of it once you tell us where to send it.']]},
+  how: {tag: 'How it works', h: 'Three steps, and no call', l: [['We read your homepage', 'The public page, the same way an AI crawler does.'], ['We ask AI, live', "We put your buyers' questions to ChatGPT with web search on. We never mention your brand, so the answer is honest."], ['You see what came back', 'Part of it straight away, and all of it once you tell us where to send it.']]},
   faq: {h: 'Good questions about the report', p: '', q: [
     ['What does the free AI visibility report check?', 'Three things. Which ten questions your buyers are most likely to ask an assistant, who ChatGPT names when it is asked the top ones, and seven points on your homepage that decide whether AI can read and quote you.'],
     ['How is it different from a free AI visibility tracker?', 'A [tracker](/Blog-Page/free-aeo-trackers) watches questions you already know and gives you a score. This report finds the questions for you first, then shows you the real answers. Run it once to see where you stand, and use a tracker to follow what happens next.'],
@@ -54,11 +54,11 @@ export const REPORT = {
     ['Why do you ask for my email?', 'To send you the full report and, once, to ask whether it was useful. You can see part of it without giving us anything.'],
     ['How accurate is it?', 'The answers are live. We use the AI models behind ChatGPT, with web search on, so the app itself may word things differently. Answers also change from day to day and person to person, so read it as a snapshot. Our clients get the same questions tested every month.'],
     ['Can I check a competitor?', 'Yes. Enter their website instead of yours. It works the same way.'],
-    ['It got my business wrong. Why?', "It read your homepage and misunderstood it. That's useful to know, because other assistants read the same page."]]},
+    ['Why does it describe my business differently than I would?', "It reads your homepage the way an assistant does. If the description is off, other assistants are probably making the same guess, and that is one of the first things worth fixing."]]},
   c: {h: "Rather have someone walk you through it?", p: "On a free call we run more of your buyers' questions, explain why each answer came out the way it did, and map out what to do about it."}};
 /* the lower-commitment offer, as shown elsewhere on the site */
 export const OFFER = {btn: 'Find my buyer prompts', h: 'Which questions should you be the answer to?', p: "Enter your website and we'll find 10 questions your buyers ask AI, then check who ChatGPT names. It takes about a minute and there's no call.",
   exit: {x: ['Before you go, see who AI names instead', "Enter your website. In about a minute you'll have 10 questions your buyers ask AI, and who ChatGPT recommends when they do."],
-    price: ['Not sure a plan is worth it yet?', 'See where you stand first. We check who ChatGPT names in your market, free, and you can decide with the answer in front of you.'],
+    price: ['Want to see where you stand first?', 'We check who ChatGPT names in your market, free, so you can pick a plan with the answer in front of you.'],
     book: ['No time for a call?', 'Get the short version on screen: 10 questions your buyers ask AI, and who it names. It takes about a minute.'],
     blog: ['How does your own site do?', "You've read how this works. Now try it on your website: 10 buyer questions, and who ChatGPT names for them."]}};

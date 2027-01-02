@@ -35,8 +35,8 @@ export default {
         ['**A US consumer** with an injury, a divorce or a charge', 'In [Forward Push\'s study](https://www.wboc.com/online_features/press_releases/google-ranks-ai-recommends-new-study-of-38-000-ai-searches-reveals-which-law-firms/article_4fb2b6a7-61c4-5a96-9bde-528e398f191b.html), 96% of Perplexity\'s answers cited a legal directory. Super Lawyers and Justia led.', 'The free profiles: state bar, Justia, Avvo. Same address, practice areas and admission year on all three.'],
         ['**A general counsel** comparing large firms', 'In [Firesign\'s test](https://www.jdsupra.com/legalnews/ai-and-law-firm-recommendations-what-1485329/), ChatGPT used Wikipedia for 35.6% of questions. No other source came close.', 'Read your firm\'s Wikipedia page as a stranger would. Old offices and departed partners can end up in the answer.'],
         ['**A client in the UK**', 'ReviewSolicitors was cited in [129 of 144 ChatGPT answers](https://whito.co.uk/research/ai-solicitor-recommendations/) about solicitors, in a test by Whito.', 'Claim the profile and ask recent clients for honest reviews. More on [getting named in the UK](/aeo-uk).'],
-        ['**Somebody who was given your name**', 'We know of no study on this one. Ask an assistant about your own firm and read which pages it lists.', 'The bio page. It should match the bar record line by line.']],
-      note: 'Each figure comes from one company\'s test, and most of those companies sell marketing to lawyers. We use them to decide where to look, then run your own questions.'
+        ['**Somebody who was given your name**', 'Ask an assistant about your own firm and read which pages it lists. That list is what a referral sees.', 'The bio page. It should match the bar record line by line.']],
+      note: 'Each figure comes from one company\'s test. We use them to decide where to look, then run your own questions.'
     }],
     ['band', {
       tag: 'Why we test more than once', h: 'Only 2.9% of recommended firms were named by all three assistants',
@@ -98,6 +98,6 @@ export default {
     ['Who is liable if a page breaks an advertising rule?', 'Expect it to be the firm. California says so directly since SB 37. It\'s why we won\'t publish without a lawyer\'s approval, and why we\'d rather cut a claim than argue for it. Ask your ethics counsel how your own state treats outside agencies.'],
     ['Can you publish our case results?', 'If your client agrees and your state allows it, yes. We give the facts, the year, the court and the disclaimer your counsel supplies. We don\'t publish win rates or a lone dollar figure with no story attached.'],
     ['Do you write legal content yourselves?', 'We draft from what your lawyers tell us, and they correct it. We avoid articles that only explain the law, since legal publishers already own those answers. Your hours are better spent on fees, process and local courts.'],
-    ['What does it cost, and can you promise cases?', 'Plans run $1,999, $2,999 or $4,499 a month with no setup fee. We can\'t promise cases or a fixed place in an answer, and nobody else can either. You can start with a [free AI visibility report](/free-ai-visibility-report) and see where you stand before paying anything.']]},
+    ['What does it cost, and can you promise cases?', 'Plans run $1,999, $2,999 or $4,499 a month with no setup fee. Nobody can promise cases or a fixed place in an answer. You can start with a [free AI visibility report](/free-ai-visibility-report) and see where you stand before paying anything.']]},
   c: {h: 'Hear what AI says about your firm', p: 'Bring one practice area and one city. We\'ll put a client\'s question to several assistants while you watch, and show you which directory or page each name came from.'}
 };

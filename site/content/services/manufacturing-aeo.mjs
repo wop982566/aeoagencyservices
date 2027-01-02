@@ -59,12 +59,12 @@ export default {
         ['**Your certification body**', 'It can confirm in seconds what your logo only suggests.', 'Certificate number, scope, body and expiry in text, with a link to the public record where one exists.']]
     }],
     ['prose', {
-      tag: 'The honest sum', h: 'AI sends manufacturers almost no visits. Here is why we\'d still do it', p: 'You will hear this objection from your own finance director, so let\'s take it first.',
+      tag: 'What to measure', h: 'AI sends few clicks. It shapes who gets the quote request', p: 'Your finance director will ask about visits. Here is the better number to watch.',
       body: [
         'Semrush looked at traffic to manufacturing sites and found that AI sent [0.48% of visits](https://ppc.land/only-0-48-of-manufacturing-site-traffic-comes-from-ai-semrush-finds/). So judge this work on quote requests, not on clicks.',
         'The same study shows the other half. Across 458 industrial keywords, Google\'s AI Overviews went from 38% of search volume to 57% in those seven months. More of the reading now happens before anyone reaches your site, and the supplier who isn\'t in that text doesn\'t know there was a question.',
         {h: 'Being known already helps. Being specific helps the rest', p: 'In the Zen Media test, the top 100 automation vendors came up for about 4% of questions on average. Siemens led with 21%. You won\'t outrank Siemens on fame. You can be the clearest source on a 12 mm stainless coupling, and that is the question with an order behind it.'},
-        {h: 'So measure inquiries', p: 'Add "How did you find us?" to your RFQ form, with AI as an option. Give sales the same question. Then set one good contract against a year of our fee and decide whether it\'s worth the shelf space. We have a longer piece on [how to measure the return](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results).'}]
+        {h: 'So measure inquiries', p: 'Add "How did you find us?" to your RFQ form, with AI as an option. Give sales the same question. Then set one good contract against a year of our fee, and your finance director has the sum that matters. We have a longer piece on [how to measure the return](/Blog-Page/roi-of-aeo-services-ways-answer-engine-optimization-drives-results).'}]
     }],
     ['field', {
       tag: 'Before anything is published', h: 'Four claims we stop and check', p: 'An assistant will repeat what you write, to people you\'ll never meet. These are the lines that cause trouble.',
@@ -115,9 +115,9 @@ export default {
     ['Our customers don\'t use ChatGPT. Why bother?', 'Some of them do. In the survey by TREW Marketing and GlobalSpec, 69% of technical buyers used generative AI during a purchase. They were wary of it, and only 6% stopped at the summary. So the answer gets you onto the list, and your page has to survive the check that follows.'],
     ['Won\'t putting specs online help our competitors?', 'They probably have your brochure already. We publish what a buyer needs to decide whether to call: size, material, rating, standards, order size. Process settings, drawings and supplier names stay with you.'],
     ['We are ITAR registered. Can you still work with us?', 'Yes, on public material only. Your export control officer approves each page before it goes live, and we don\'t accept controlled technical data by email, portal or any other way. If a page needs controlled data to be useful, it doesn\'t get written.'],
-    ['Should we pay for Thomasnet?', 'Complete the free listing first, then test. Ask Claude or ChatGPT with the Thomasnet connector for what you make and see whether you come up. If a full free profile does the job, keep your money.'],
+    ['Should we pay for Thomasnet?', 'Complete the free listing first, then test. Ask Claude or ChatGPT with the Thomasnet connector for what you make and see whether you come up. Pay for more only if a complete free profile leaves you out.'],
     ['Can assistants read our PDFs?', 'Often, when the PDF contains real text. A scan, a drawing or a table saved as an image is far harder to use. Keep the PDF for engineers who want it, and repeat the key figures on the page that links to it. Our [technical audit checklist](/Blog-Page/answer-engine-optimization-technical-audit) covers the rest of what a crawler trips over.'],
     ['We have 4,000 part numbers. Where would you start?', 'With one family, usually the one with the best margin. Our plans cover 7, 15 or 30 existing pages plus 2 to 6 new ones a month, for $1,999 to $4,499. [Compare the three plans](/Pricing-page). Once the template is right, your own team can roll it out to the remaining parts.'],
-    ['Can you guarantee we\'ll be recommended?', 'No, and neither can anyone else. We can show you which questions you lost, why, and whether the changes moved anything when we ask again the following month.']]},
+    ['Can you guarantee we\'ll be recommended?', 'Nobody can. What you get from us is the list of questions you lost, the reason for each, and a fresh set of saved answers every month, so you can see what moved.']]},
   c: {h: 'Who does ChatGPT name for your parts?', p: 'Enter your website. We\'ll test ten questions buyers ask in your line of work and show you which suppliers come up. No drawings needed.'}
 };

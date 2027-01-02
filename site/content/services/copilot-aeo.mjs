@@ -49,7 +49,7 @@ export default {
         ['Draft an email to our IT director recommending two endpoint backup vendors for 400 laptops', 'The shortlist is two long, and it reaches the boss already written.'],
         ['Compare ERP partners for a wholesale distributor with two warehouses. Which ones publish project prices?', 'One honest page about what a typical project costs could win this.'],
         ['What is a normal monthly retainer for an AEO agency, and what should be included?', 'Our own test. [Our prices are public](/Pricing-page), so nobody has to guess them for us.']],
-      note: 'These open the public Copilot. At work, a buyer can also point it at files and emails, and we can\'t test that from outside.'
+      note: 'These open the public Copilot. At work, a buyer can also point it at files and emails, which nobody can test from outside.'
     }],
     ['flip', {
       tag: 'Headings', h: 'Would a four-word search find this?', p: 'A clever heading costs you more here than anywhere, because the search is so short. Tap a card for the version we\'d publish.', bad: 'As written', good: 'Findable',
@@ -97,6 +97,6 @@ export default {
     ['Will the new settings change our Bing ranking?', 'Microsoft says no. What changes is the AI side. As [Relevant Audience](https://www.relevantaudience.com/geo/bing-temporary-ai-grounding-preference-15-december-noarchive-nocache/) reports, Microsoft warns that either Disallow option will "significantly reduce" how visible you are in AI answers.'],
     ['Does a Microsoft partner listing get us cited more?', 'Not on its own. If you sell to companies that run on Microsoft, hold one anyway, because buyers look there. Make sure its description matches your website.'],
     ['Does work for Copilot help with ChatGPT?', 'Perhaps a little. Microsoft sells its Bing-based search to other AI companies under the name Web IQ, and [Search Engine Land](https://searchengineland.com/microsoft-releases-web-iq-powered-by-bing-but-designed-for-how-ai-agents-search-479194) reports that ChatGPT uses it. Plan for [ChatGPT separately](/chatgpt-seo-aeo) and treat any overlap as a bonus.'],
-    ['How long before Copilot starts citing us?', 'Clients usually see first citations 30 to 60 days after the first pages go live, across the assistants we test. We can\'t guarantee that Copilot, or anyone else, will name you. What we can do is show you the citation count and share from Microsoft\'s own report each month, next to the answers we saved.']]},
+    ['How long before Copilot starts citing us?', 'Clients usually see first citations 30 to 60 days after the first pages go live, across the assistants we test. Nobody can guarantee that Copilot will name you. What you get from us each month is the citation count and share from Microsoft\'s own report, next to the answers we saved.']]},
   c: {h: 'Find out whether Bing may use your pages', p: 'On the call we check three of your pages for old tags, look them up in Bing, and ask Copilot something your buyers would ask. You\'ll know where you stand before we hang up.'}
 };

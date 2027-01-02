@@ -146,7 +146,7 @@ function closing(t, A, P) {
   const words = miss ? [
     `The next person to ask "${miss.q}" will probably hear ${names ? 'about ' + names : 'about someone else'}.`,
     `It doesn't have to stay that way. Tanuj Sarva started Web of Picasso to get companies like ${t.brand} into answers like this one, and would be glad to go through yours with you.`,
-    `On the call, Tanuj will ask AI that question again while you watch, explain why ${names || 'those companies'} ${miss.companies.length === 1 ? 'comes' : 'come'} up, and tell you the first three things to change. It takes 30 minutes, it's free, and you keep the plan whether we work together or not.`
+    `On the call, Tanuj will ask AI that question again while you watch, explain why ${names || 'those companies'} ${miss.companies.length === 1 ? 'comes' : 'come'} up, and tell you the first three things to change. It takes 30 minutes, it's free, and the plan is yours to keep.`
   ] : A.length ? [
     `${t.brand} came up every time we asked. That's rare, and it can slip quickly when a competitor starts working on it.`,
     `Tanuj Sarva, who started Web of Picasso, can show you what is holding you up there and which of the 10 questions above are still open. It takes 30 minutes and it's free.`

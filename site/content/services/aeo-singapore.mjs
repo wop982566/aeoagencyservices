@@ -29,7 +29,7 @@ export default {
       p: 'Same product, same website, four different people asking. The middle column is what we expect to find. We check it with your own questions before we plan anything.',
       head: ['If your buyer is in', 'What tends to be behind the answer', 'What you need in place'],
       rows: [
-        ['Singapore', 'Marketplaces, comparison sites, local editors, sometimes a government portal. You come after those.', 'Correct entries on them, prices in S$ and, for payments or insurance, [your MAS licence in plain sight](/financial-services-aeo).'],
+        ['Singapore', 'Marketplaces, comparison sites, local editors, sometimes a government portal. You come after those.', 'Correct entries on them, prices in S$ and, for payments or insurance, [your MAS license in plain sight](/financial-services-aeo).'],
         ['The United States', 'American trade press and review sites in the buyer\'s own industry. A "top ten in Singapore" article does very little for you here.', 'US$ prices, delivery times to a US port, who signs the contract, and a mention on one site that buyer already reads. See [what American buyers get shown](/aeo-usa).'],
         ['Germany', 'It depends on the assistant. In one agency\'s data ChatGPT fetched English pages about 2.6 times as often as expected, while Google slightly preferred the local language.', 'A complete English page for the first, and a German one for the second, checked by a native speaker. [Selling into Germany](/aeo-germany) has the details.'],
         ['Malaysia or Indonesia', 'A local rival, if all you have for them is a page called "APAC".', 'One page per country: which of your companies they deal with, in what currency, who picks up the phone, what you deliver there.']],
@@ -49,9 +49,9 @@ export default {
       p: ['When other people\'s websites decide the answer, it\'s tempting to write the other people\'s part as well. Lambency Detailing did. It posted five-star reviews on Sgcarmart, had ChatGPT write them, and signed them with the names of real customers.', 'One of those customers found a review she had never written. It became [Singapore\'s first case over reviews made with AI](https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/action-taken-against-lambency-detailing-for-ai-generated-fake-reviews-on-sgcarmart-com/).', 'We only do it the slow way. Ask every customer, keep a record of who wrote what, and leave the three-star review up. We\'d trust a page with one complaint on it sooner than a page with none.']
     }],
     ['fit', {
-      tag: 'Plenty of choice here', h: 'Should you take a local agency, or us?',
-      yes: ['The buyers you want are in the US or Europe', 'One overseas contract would pay for a year of this', 'You can show a price, a customer or a delivery time in public', 'You\'re happy with written updates and one call early or late in your day'],
-      no: ['Your customers walk in. An agency that knows your neighborhood will do better', 'You want meetings during office hours', 'You want ten thousand words of blog posts and nobody to ask where they went']
+      tag: 'Is it for you?', h: 'The Singapore companies we help most',
+      yes: ['The buyers you want are in the US or Europe', 'One overseas contract would pay for a year of this', 'You can show a price, a customer or a delivery time in public', 'You like written updates you can read at any hour, and a call at a set time'],
+      no: ['All your customers walk in from the same few streets', 'Nobody on your side has time to approve a page', 'You want ten thousand words of blog posts and nobody to ask where they went']
     }],
     ['code', {
       tag: 'One group, two companies', h: 'Say which Oakfold is which',
@@ -85,7 +85,7 @@ export default {
         ['我想在新加坡给父母找一家可以说华语的居家护理公司，有哪些可靠的选择？', 'The buyer wrote 华语, which is what people call Mandarin here. A page translated for mainland China tends to say 普通话, and you can tell.', {lang: 'zh', en: 'I want to find a home care company in Singapore for my parents, with staff who speak Mandarin. What are some reliable options?'}]]
     }],
     ['steps', {
-      tag: 'Working with us', h: 'How it runs when our days don\'t overlap', p: 'Nine to five in Singapore and nine to five anywhere in the US never touch. So the work is set up to be read and approved, with as few meetings as possible.',
+      tag: 'Working with us', h: 'How it runs without filling your calendar', p: 'You shouldn\'t need a meeting to know what is going on. The work is set up to be read and approved whenever it suits you, and we agree call times that fit your day.',
       items: [
         ['First week', 'Choose one country', 'We ask your buyers\' questions for that market, save every answer, and show you who gets named. Two countries at once usually means two half-finished jobs.'],
         ['By week four', 'Agree on the list', 'The pages that keep getting quoted there, what each says about you, and which can be changed. You strike out any you don\'t want us to contact.'],

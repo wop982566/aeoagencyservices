@@ -80,21 +80,21 @@ export default {
         ['Compare three NDIS plan managers in Hobart, with fees and waiting time', '**Both.** Registration gets you considered. The fee and the waiting time get you compared, so publish both, with the date you last checked them.']]
     }],
     ['fit', {
-      tag: 'Honest answer', h: 'Should you hire us for this?',
+      tag: 'Is it for you?', h: 'Who we help most in Australia',
       yes: ['Customers research before they ring you, and one of them is worth thousands', 'You pass most of the check above and still don\'t get named', 'You can publish prices with GST, or a range', 'You\'ll sign off a page within a few days, because nothing goes live without you'],
-      no: ['You want a one-off fix. This is monthly work', 'You want a team who can visit your office', 'You need the phone to ring by Friday. Buy ads']
+      no: ['You want a one-off fix. This is monthly work', 'Nobody on your side has time to approve a page', 'You need the phone to ring by Friday. Buy ads']
     }]
   ],
   related: [
-    ['Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies', 'Fourteen agencies in Australia, side by side', 'Includes local firms you can sit down with.'],
+    ['Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies', 'Fourteen agencies in Australia, side by side', 'What each one is known for, and what to ask before you sign.'],
     ['aeo-new-zealand', 'How it works across the Tasman', 'Another register, another set of sources, and a clash with customs.'],
     ['healthcare-aeo', 'AEO for clinics and health companies', 'For anyone whose licence sits with AHPRA.'],
     ['google-ai-overviews-aeo', 'How pages get into Google\'s AI answers', 'What Google says it looks at, and what it says you can ignore.'],
     ['Blog-Page/aeo-pricing-models-19-ways-agencies-structure-costs', 'How AEO agencies set their prices', 'Useful when three quotes look nothing alike.'],
     ['aeo-uk', 'AEO for UK companies', 'Google\'s AI answers have their own rulebook there.']],
-  faq: {h: 'Questions from Australian owners', p: 'Straight answers, including the awkward ones.', q: [
+  faq: {h: 'Questions from Australian owners', p: 'Straight answers on cost, timing and how we work.', q: [
     ['Will being on government registers get us recommended?', 'Not by itself. Registers carry the answer when someone checks up on you, and almost vanish when someone asks who to use. In the same study the share of government links fell from 51.5% to 4.7% between the two. You need the entry, and then you need something else.'],
-    ['You aren\'t in Australia. Is that a problem?', 'It is if you want meetings in person, and [our list of agencies](/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies) has local ones. We\'re a remote team with a US office. Nine to five there overlaps with Sydney by about two hours in January and not at all in July, and never with Perth. So we fix a call time with you before you start, and everything else runs through a shared portal and a weekly report.'],
+    ['How do you work with Australian companies?', 'We\'re a remote team with a US office, and we work around your day. We agree a call time before you start, and everything else runs through a shared client portal and a weekly report, so you can see each page, question and saved answer whenever you like. Comparing firms? [Our list of agencies](/Blog-Page/best-aeo-agency-in-australia-top-answer-engine-optimization-companies) shows what each one is known for.'],
     ['What do your AEO services cost for an Australian company?', 'The same as for anyone else: $1,999, $2,999 or $4,499 a month in US dollars, billed monthly, with no setup fee. Convert it at today\'s rate before you compare it with a local quote. [What is in each plan](/Pricing-page).'],
     ['Which assistants should we start with?', '[ChatGPT](/chatgpt-seo-aeo), then Gemini. Roy Morgan found that 45% of Australians aged 14 and over used ChatGPT in an average four weeks, and 21% used Gemini. They also read very different sites, so the pair tells you more than either alone. The smallest plan covers two.'],
     ['Can we just buy an ad in ChatGPT?', 'You can, and it may bring clicks. But an ad sits apart from the answer, and only adults on the Free and Go plans [see ads at all](https://openai.com/index/testing-ads-in-chatgpt). Somebody whose employer pays for ChatGPT will only meet you if the answer names you.'],

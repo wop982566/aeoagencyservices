@@ -81,7 +81,7 @@ export default {
         ['Open [your homepage]. What does this company sell, to whom, and what does it cost?', 'If it guesses or says it can\'t tell, the facts aren\'t on the page.'],
         ['Read [your pricing page]. What is the cheapest plan and what is included?', 'A vague answer here usually means a vague page.'],
         ['What is the difference between [your company] and [your main rival]? Link your sources.', 'Look at the links. If none of them are yours, somebody else is explaining you.'],
-        ['Which companies provide technical AEO implementation for [your platform] sites?', 'That one is our own market. Go ahead and see what it says.']],
+        ['Which companies provide technical AEO implementation for [your platform] sites?', 'That one is our own market, and this page is our answer to it.']],
       note: 'If an assistant can\'t open the page at all, you\'ve found the first job.'
     }],
     ['score', {
@@ -114,7 +114,7 @@ export default {
     ['Do we have to restructure or retag our content first?', 'No. We start with the pages you have, in the structure you have. Some get rewritten, a few get merged, and the addresses stay the same wherever they already bring visitors. A full rebuild is rarely the thing holding a company back.'],
     ['Will technical changes make our pages harder to read?', 'They should do the opposite. Most of the work is moving the answer to the top, adding the price and cutting the warm-up. The code parts are invisible to visitors. You read every page before it goes live, so nothing is published in a voice that isn\'t yours.'],
     ['Can you work with our own developers?', 'Yes, and many good setups run that way. We hand over tickets with the exact change, the expected result and a test. Your developers keep control of the code, and we check the live page afterwards.'],
-    ['Who keeps everything if we stop?', 'You do. The pages, the schema and the saved answers are yours. Plans are billed monthly, so you can set up the site, see what it does and decide from there.'],
+    ['Who keeps everything if we stop?', 'You do. The pages, the schema and the saved answers are yours. Plans are billed monthly, with no minimum term.'],
     ['How do we get a proposal?', 'Book the free call and bring your website address and the two or three questions you most want to win. We look at the site with you, tell you what would be set up first, and send the plan and price that fit.']]},
   c: {h: 'Bring us the list nobody has time for', p: 'On a free 30-minute call we open your site together, show you what an assistant can and can\'t read, and tell you what we\'d set up first.'}
 };

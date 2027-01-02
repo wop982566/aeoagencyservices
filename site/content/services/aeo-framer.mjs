@@ -104,7 +104,7 @@ export default {
     ['saas-aeo', 'AEO for software companies', 'Wrong prices, review sites and help pages.'],
     ['aeo-webflow', 'AEO for Webflow', 'The same subject on the platform Framer gets compared with most.'],
     ['chatgpt-seo-aeo', 'Being named in ChatGPT', 'What it remembers and what it looks up.'],
-    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'A step-by-step guide for your own site', 'For founders who would like to do it themselves first.'],
+    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'A step-by-step guide for your own site', 'What a page needs before an assistant will quote it.'],
     ['Blog-Page/free-aeo-trackers', 'Free ways to track AI answers', 'Enough to see whether you are being named at all.']],
   faq: {h: 'Questions from Framer teams', p: 'For small sites with a launch coming.', q: [
     ['Which agencies do AEO for Framer websites?', 'We do. A lot of what is sold under that name is a plugin, a template or a freelancer adding schema and an llms.txt file. Whoever you speak to, ask two things: show me my page\'s source, and tell me which other sites will mention us when you are done.'],

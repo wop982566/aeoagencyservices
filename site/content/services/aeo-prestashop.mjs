@@ -10,7 +10,7 @@ export default {
     ['answer', {
       q: 'What does AEO for a PrestaShop shop involve?',
       a: 'AEO (Answer Engine Optimization) for PrestaShop comes down to three jobs: correct the product data your theme prints, finish the pages in each language you really sell in, and get sites in each country to mention you. Then ChatGPT, Google AI or Perplexity has something true to quote when a shopper asks who stocks a part.',
-      more: ['Most of it can be done on the version you run today. You\'ll find the exact lines to change below, free to use whether you hire us or not.'],
+      more: ['Most of it can be done on the version you run today. You\'ll find the exact lines to change below, ready to hand to your developer.'],
       facts: [
         ['PrestaShop 9.2', 'It [moved structured data into the core](https://devdocs.prestashop-project.org/9/modules/core-updates/9.2/)'],
         ['Need to upgrade first?', 'No. The main fix works on 1.7.8 and 8'],
@@ -104,13 +104,13 @@ export default {
     ['aeo-agency-europe', 'AEO for companies in Europe', 'Which countries to start with, and how the sources change.'],
     ['ecommerce-aeo', 'AEO for online stores', 'How assistants choose one product over another.'],
     ['aeo-magento', 'AEO for Magento shops', 'For very large catalogs and slower release cycles.'],
-    ['Blog-Page/answer-engine-optimization-technical-audit', 'The technical AEO checklist', 'If you want to go through the rest of the shop yourself.'],
+    ['Blog-Page/answer-engine-optimization-technical-audit', 'The technical AEO checklist', 'What else to check in the rest of the shop.'],
     ['google-ai-overviews-aeo', 'Google\'s AI answers', 'What gets a page chosen, and the Search Console setting to check.']],
   faq: {h: 'Questions from PrestaShop owners', p: 'Including the one about upgrading.', q: [
     ['Is PrestaShop the reason ChatGPT never mentions us?', 'Rarely the software itself. More often it is an old theme, supplier text and half-finished languages. Two checks take five minutes: search the source of a product page for "mpn", then open the same product in your second language and see what language it is really in.'],
     ['Should we upgrade to 9.2 before starting?', 'No. The template fix works on 1.7.8 and 8. The upgrade is worth planning, because modules can then add ratings and return terms without touching templates. Before you pay for it on those grounds, make sure your theme prints what the core prepares.'],
     ['Can a module do all this?', 'It can add product data, a feed or an llms.txt file, which [Google says it doesn\'t use](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). It can\'t decide which of your five languages to finish, or persuade a Dutch repair forum\'s editor that you are worth a mention.'],
-    ['Which languages do you write in?', 'We plan and draft in English. For every other language a native speaker writes or checks the final text, either someone on your team or a person we agree on together. We ask the assistants questions in every language you sell in.'],
+    ['Which languages do you write in?', 'Every language you sell in. We plan each page, and a native speaker writes or checks the final text, either someone on your team or a person we agree on together. We ask the assistants questions in every language you sell in.'],
     ['We sell sizes and colors. Does PrestaShop describe them?', 'Only on the page. In the data for machines, 9.2 still gives one offer per product and says nothing about the separate combinations. A plain table with size, code and stock fills that gap for a reader and a crawler alike.'],
     ['What does it cost for a PrestaShop shop?', 'The same as for any other platform: $1,999, $2,999 or $4,499 a month, billed monthly with no setup fee. The difference is how many pages, questions and assistants are covered. [Compare the three plans](/Pricing-page). No one can guarantee a citation, whatever they charge.']]},
   c: {h: 'Send us one product page', p: 'Pick a product you sell in two languages. On the call we\'ll read its source with you, check the part number, and ask an assistant who sells it in both countries.'}

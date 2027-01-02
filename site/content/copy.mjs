@@ -24,7 +24,7 @@ export const PROMPTS=['What is the best CRM for a 20-person sales team?','Compar
 
 const FAQ_HOME=[
  ['What is AEO in marketing and why does my business need it?',"AEO is how you get your business recommended by AI assistants. When a buyer asks ChatGPT who to hire and your name doesn't come up, you lose the deal without ever knowing it existed."],
- ['How quickly can we expect results from professional AEO services?','Most clients see results within 60 to 120 days of the audit and the first changes going live.'],
+ ['How quickly can we expect results from professional AEO services?','Most clients see their first AI citations within 30 to 60 days of the first changes going live. More qualified leads usually follow around day 120.'],
  ['Which AI platforms should we prioritize for maximum enterprise impact?',"We cover ChatGPT, Perplexity, Google AI Overviews, Gemini, Microsoft Copilot and Claude. Which one comes first depends on where your buyers ask their questions, and the audit tells us that."],
  ['What makes Web of Picasso different from other AEO agencies?',"We write content that answers the questions your buyers actually ask, then add the schema markup that shows AI systems what you're an expert in."],
  ['How do you measure and prove AEO ROI for our business?','We test your buyers\' questions every month, record which ones bring you up, and follow those visitors through to sales. You get a report every week.'],
@@ -37,7 +37,7 @@ export const SERVICE={
  lede:"When a buyer asks ChatGPT, Google AI Overviews or Perplexity who to hire, they get a few names. We're an Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency, and we get B2B brands onto that list.",
  pr:{t:'Ask an AI for the best company in your category.',p:"If it doesn't name you, your buyers didn't see you either. Try it now with your own category.",ph:'payroll software for startups',q:'Who are the best companies for {x}? Name your top five and say why.',o:['oa','px','gg']},
  trust:'40+ brands trust us',stats:STATS,
- s:{tag:'What our AEO experts do for you',h:'Get more customers from AI-driven search',p:'Assistants name companies whose pages they can read, check and trust. We fix all three: the content, the structured data behind it, and the mentions that back it up. Brands we work with earn up to 400% more AI citations.'},
+ s:{tag:'What our AEO experts do for you',h:'Get more customers from AI-driven search',p:'Assistants name companies whose pages they can read, check and trust. We fix all three: the content, the structured data behind it, and the mentions that back it up. Brands we work with average about 400% more AI citations.'},
  f:[['Win AI-powered search results','Show up when someone puts a buying question to ChatGPT, [Perplexity](perplexity-seo-aeo), Google AI Overviews or Microsoft Copilot. We start with an AEO audit: what your customers ask, who gets named today, and what it takes to change that.'],
   ['Smart schema markup & knowledge graph setup',"When your pages don't spell things out, assistants guess. We add the schema markup that says who you are, what you sell and how it all connects, so the answer comes out right."],
   ['Watch your competition','See which questions bring up your brand and which bring up a competitor instead. We ask them word for word every month and save every answer, so you can check for yourself.'],
@@ -52,21 +52,21 @@ export const SERVICE={
  a:{tag:'Know it is working',h:'See every AI mention, and what it brings in',p:'You get one view of where you appear across ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude and Microsoft Copilot, and which of those mentions turn into leads and sales.',li:['Your own [AEO](aeo-uk) dashboard, with citations tracked across answer engines','A 400% average increase in AI citations','Content written for the way assistants and voice search pick answers','A dedicated AEO specialist and priority support for enterprise clients']},
  q:{h:'From zero AI mentions to 70% of relevant ChatGPT answers',p:"That's one client's first six months of enterprise AEO with us. Here's what they and two others say."},
  x:{tag:'How it works',h:'What is Answer Engine Optimization (AEO)?',p:["Answer Engine Optimization (AEO) is the work of getting your business named and cited when someone asks an AI assistant a question. Ranking work helps a page climb a list of links. AEO makes your brand part of the answer, so ChatGPT, Perplexity or Google can quote you as a source.","The two support each other. A fast, well-organized site helps with both. AEO adds clear answers, structured data and outside proof, which is what [Google's AI features](https://developers.google.com/search/docs/appearance/ai-features), voice assistants and chatbots look for when they choose who to mention."]},
- blog:{tag:'From the blog',h:'Latest AEO tips and strategies',p:"What we're learning about getting cited by AI, written for the people who have to act on it."},
+ blog:{tag:'From the blog',h:'Latest AEO tips and strategies',p:"What works for getting cited by AI, written for the people who have to act on it."},
  faq:{h:'Everything you need to know about our AEO expert services',p:'Straight answers to the questions we get most.',q:FAQ_HOME},
- c:{h:'Find out who AI recommends in your market',p:"On a free call, we ask the assistants your buyers' questions while you watch. You see who gets named, and you leave with a roadmap that's yours whether or not you hire us."}}
+ c:{h:'Find out who AI recommends in your market',p:"On a free call, we ask the assistants your buyers' questions while you watch. You see who gets named, and you leave with a roadmap that's yours to keep."}}
 };
 
-export const WHY={title:'Why Choose Us - Web Of Picasso',desc:'Why B2B brands choose Web of Picasso for Answer Engine Optimization: AEO is all we do, and our clients see 400%+ more AI search visibility.',shape:'bird,shield',
+export const WHY={title:'Why Choose Us - Web Of Picasso',desc:'Why B2B brands choose Web of Picasso for Answer Engine Optimization: AEO is all we do, and our clients average about a 400% increase in AI citations.',shape:'bird,shield',
  h1:'Master AI-Driven Search with Pioneer AEO Expertise',
- lede:"Plenty of agencies sell AEO as an add-on. It's all we do. Our clients see 400%+ more visibility across ChatGPT, Perplexity and Google AI Overviews within 90 days.",
+ lede:"Plenty of agencies sell AEO as an add-on. It's all we do. Our clients average about a 400% increase in AI citations across ChatGPT, Perplexity and Google AI Overviews.",
  m:{tag:'What you get',h:'The AEO agency that delivers measurable results',p:'We change how AI engines find your brand and what they say about it. Then we show you the numbers.'},
  ai:{tag:'Get your business AI ready',h:'Dominate AI search results with expert AEO',p:"You don't have to learn how it all works. We tell you what we're changing, why it matters, and what happened to your visibility afterwards."},
- f:[['AI visibility mastery','Your brand in AI-generated answers on every major platform.','ans'],['First-mover advantage','A head start before your competitors get to AEO.','up'],['Proven results','Clients see 400%+ more AI search visibility within 90 days.','bar']],
+ f:[['AI visibility mastery','Your brand in AI-generated answers on every major platform.','ans'],['First-mover advantage','A head start before your competitors get to AEO.','up'],['Proven results','Clients average about a 400% increase in AI citations.','bar']],
  df:{tag:'The Web of Picasso difference',h:'What makes Web of Picasso different',p:'We pay close attention to how algorithms and search habits shift, so you hear about a change from us first.'},
  dw:[['Pure AEO focus',"Plenty of agencies sell AEO as an add-on. We built the whole company around [AI search optimization](/), and it's the only thing we do."],['Results that speak','Our clients appear in ChatGPT responses, Perplexity citations and Google AI Overviews, and we document the work in case studies.'],['Built for tomorrow',"New AI platforms keep arriving. We plan for that, so what you pay for this year still works when the next one turns up."]],
  dr:{tag:'How we work',h:'We drive your AI search success',p:'Answer Engine Optimization (AEO) services planned around your business goals, whether you need leads, launches or a bigger share of your category.'},
- b:{tag:'Why it pays to work with us',h:"Why we're your best AEO partner choice",p:'We were early to AI search optimization and have a track record on every major platform.',li:['An AEO strategy written for your business','400%+ increase in visibility','Priority support and a dedicated AEO manager']},
+ b:{tag:'Why it pays to work with us',h:"Why we're your best AEO partner choice",p:'We were early to AI search optimization and have a track record on every major platform.',li:['An AEO strategy written for your business','Every AI answer we test, saved for you to read','Priority support and a dedicated AEO manager']},
  q:{h:'What our AEO clients say about us',p:'Three clients on what changed once they started with our [AEO services](/).'},
  c:{h:'See what AI says about you today',p:"On a free call, we run your buyers' questions while you watch. You see who gets named, and you keep the roadmap either way."}};
 
@@ -105,7 +105,7 @@ export const PRICING={shape:'bird,bars',
   ['Can I upgrade or downgrade my plan later?','Yes, both. Move up whenever you need more pages, questions or platforms. If your needs shrink, we will help you move down.'],
   ["What's included in the weekly performance reports?",'What we did, which buyer questions we tested, what each AI platform answered, and what comes next. You can also see tasks, results and every saved answer live in your client portal.'],
   ['Do you offer custom enterprise packages for larger organizations?','Yes. If you need more than 45 buyer questions or 30 optimized pages, book a call and we will price it for you.']]},
- c:{h:'Not sure which plan fits?',p:"On a free call, we look at what AI says about you today and tell you which plan makes sense, even if it's the smallest one."}};
+ c:{h:'Not sure which plan fits?',p:"On a free call, we look at what AI says about you today and tell you which plan makes sense for your goals."}};
 
 export const CONTACT={title:'Contact Us | Web Of Picasso',desc:'Talk to the AEO team at Web of Picasso. Send a message, call +1 (980) 998-2563 or book a free strategy call.',shape:'bird,env',
  h1:'Contact Us',lede:"Tell us what you sell and what you'd like AI to say about it. Rather talk? Book a call and skip the form.",

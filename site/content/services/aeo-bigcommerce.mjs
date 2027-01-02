@@ -11,7 +11,7 @@ export default {
       tag: 'In short', q: 'What does AEO involve on a BigCommerce store?',
       a: 'AEO (Answer Engine Optimization) here means three jobs, in order. Complete the product data on your pages, because the stock theme leaves gaps on anything with options. Fill in the part numbers, barcodes and fit details that buyers ask by. Then get into the comparisons and forum threads an assistant reads before it tells somebody which part to buy, and from whom.',
       facts: [
-        ['Theme we read', '[Cornerstone](https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md), BigCommerce\'s own theme'],
+        ['Theme covered here', '[Cornerstone](https://raw.githubusercontent.com/bigcommerce/cornerstone/master/CHANGELOG.md), BigCommerce\'s own theme'],
         ['An item with one price', 'Price printed correctly'],
         ['An item with a price range', 'No price field. A minimum and a maximum instead'],
         ['Sizes and options', 'Not described separately']]
@@ -49,7 +49,7 @@ export default {
     }],
     ['table', {
       tag: 'The rest of the template', h: 'What the stock theme says about a product, and what it keeps to itself',
-      p: 'We read the code so you can compare it with your own page. The right-hand column is where most parts catalogs live.', hl: 2,
+      p: 'Compare it with your own product page. The right-hand column is where most parts catalogs live.', hl: 2,
       head: ['Detail', 'Item with one price', 'Item with sizes and several prices'],
       rows: [
         ['Price', 'Yes', '**Missing.** Minimum and maximum only'],
@@ -119,7 +119,7 @@ export default {
     ['aeo-magento', 'The same problem on Magento and Adobe Commerce', 'Bigger catalogs and longer release queues.'],
     ['ecommerce-aeo', 'Getting an online store recommended', 'The side of the work that isn\'t about your platform.'],
     ['Blog-Page/aeo-revenue-strategies-b2b-d2c-companies', 'A simple AEO plan for companies that sell to companies', 'Short enough to send to your boss.'],
-    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'Making a site easy for AI to read', 'Step by step, if you\'d like to start alone.']],
+    ['Blog-Page/how-to-optimize-your-website-for-ai-search-engines', 'Making a site easy for AI to read', 'The groundwork, explained one step at a time.']],
   faq: {h: 'Before you call: BigCommerce questions', p: 'The ones about themes, feeds and Google come up most.', q: [
     ['Our theme adds schema already. Isn\'t that enough?', 'For items with a single price, nearly. For anything with a price range, the stock theme leaves out the price, and that\'s the field Google\'s merchant listings require. Run the minPrice test near the top of this page. If nothing turns up, your theme may already handle it and we\'ll spend the time on content.'],
     ['We pay for Feedonomics. Doesn\'t it cover this?', 'It covers the feed: clean product data sent out to shopping channels. A feed doesn\'t explain which of four jacks suits a skid steer trailer, and it won\'t get you into the forum thread an assistant is quoting. Keep it. We do the other half.'],
@@ -127,6 +127,6 @@ export default {
     ['Does Google\'s buy button work for BigCommerce stores yet?', 'For some. BigCommerce\'s parent company [has announced it](https://www.commerce.com/press/commerce-enables-bigcommerce-merchants-to-integrate-ucp-across-google-search-including-ai-mode-and-the-gemini-app/), starting with selected US merchants. Ask your account manager whether your category is in. Correct prices on every size will help whichever way the answer goes.'],
     ['Do you need to see our contract prices?', 'No, and we\'d rather not. We work with what you\'re willing to show the public: a range, a minimum order, a lead time. If you can\'t publish a figure at all, we write about fit, stock and terms. [Our B2B page](/b2b-aeo) explains how that plays out in longer sales.'],
     ['We have 40,000 parts. What would a plan even cover?', 'The template fix reaches all 40,000 at once. Page work is then 7, 15 or 30 pages depending on the plan, plus new ones each month, aimed at the categories that bring in the best accounts. [Plans and limits](/Pricing-page) are public: $1,999, $2,999 or $4,499 a month, no setup fee.'],
-    ['Will you guarantee that AI recommends our store?', 'Nobody can. We can show you, question by question and month by month, whether you\'re being named more than before. If you aren\'t, you\'ll see that too.']]},
+    ['Will you guarantee that AI recommends our store?', 'Nobody can. What we do is show you, question by question and month by month, how often you\'re named, with every answer saved so you can read it yourself.']]},
   c: {h: 'Bring one part that should be selling better', p: 'On the call we\'ll open its page, look at what your theme tells machines about it, and ask an assistant who sells it. You\'ll leave knowing which of the two needs fixing first.'}
 };

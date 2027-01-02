@@ -10,7 +10,7 @@ export default {
     ['answer', {
       q: 'What does a SaaS AEO agency do?',
       a: 'A SaaS AEO agency gets your software named when a buyer asks ChatGPT, Google AI or Perplexity for a shortlist, and works to keep the facts in that answer right. Software facts go wrong in three places: price, plan limits and integrations. So the work covers your pricing page, help docs, comparison pages and the review sites that describe you.',
-      more: ['Would you rather do it yourself? Our [step-by-step guide to AEO for SaaS](/Blog-Page/aeo-for-saas) teaches the method. This page is about having it done: what we work on, in which order, and what we refuse to write.'],
+      more: ['This page shows what we work on for you, in which order, and what we refuse to write. For the thinking behind it, read our [step-by-step guide to AEO for SaaS](/Blog-Page/aeo-for-saas).'],
       facts: [
         ['What we fix first', 'Your price, wherever it is wrong'],
         ['Who owns G2, Capterra, GetApp and Software Advice', '[G2](https://company.g2.com/news/g2-acquires-capterra-software-advice-getapp)'],
@@ -60,10 +60,10 @@ export default {
         {ul: ['Articles behind a login, or shut out by robots.txt. We agree with you which ones can be opened', 'Limits nobody has written down: seats, file sizes, API calls, and what happens when you reach them', 'Features described without the plan they belong to. That is how a buyer on Starter gets promised single sign-on', 'Product pages that never link to the docs that prove them']}]
     }],
     ['flip', {
-      tag: 'Comparison pages', h: 'Calling yourself the best can hand the sale to someone else', bad: 'Helps your rival', good: 'Helps you',
+      tag: 'Comparison pages', h: 'A comparison page needs a reason beside every name', bad: 'Helps your rival', good: 'Helps you',
       p: 'Lily Ray checked 100 B2B software searches. Where Google\'s AI Overview cited a company\'s own "best software" list, [it left that company out of its recommendation 69% of the time](https://searchengineland.com/google-ai-overviews-cite-self-serving-listicles-recommend-competitors-480573). So we write a different kind of page. Tap a card to see what we write.',
       rows: [
-        ['The 10 best helpdesks, ranked by us. We came first', 'Six helpdesks for teams under ten, with prices and the date we checked them. We suit two of the five situations below', 'This is the kind of page in the study'],
+        ['The 10 best helpdesks, in one line each', 'Six helpdesks for teams under ten, with prices and the date we checked them. We suit two of the five situations below', 'No price, no date and no reason to pick any of them'],
         ['Tidemark beats Kestrel on all 14 points', 'Choose Kestrel if your engineers work offline. Choose Tidemark if finance has to approve each order', 'A buyer who has used Kestrel stops reading at point two'],
         ['Kestrel is expensive and outdated', 'Kestrel charges $35 a seat with single sign-on. Tidemark charges $18 and includes it from Team. Both price pages linked', 'An opinion about a rival, with nothing to check'],
         ['Switch to us in minutes', 'Moving five years of tickets takes about two weeks. Attachments over 25 MB have to be moved by hand', 'Nobody with five years of tickets believes it']],
@@ -102,13 +102,13 @@ export default {
         ['Around day 120', 'Look at pipeline', 'Qualified leads usually follow about now. We read three things together: what people say on your form, visits from assistants, and which questions name you.']]
     }],
     ['fit', {
-      h: 'Should a SaaS company your size do this?',
+      h: 'The SaaS companies we help most',
       yes: ['Buyers compare you with two or three others before they book a demo', 'One customer is worth several months of our fee', 'Your prices or plans changed in the past two years', 'Somebody from product or support can give us an hour'],
-      no: ['You won\'t publish even a starting price', 'You want a list that ranks you first', 'The product has no users yet. Begin with docs, a price and a few honest mentions']
+      no: ['You won\'t publish even a starting price', 'You want claims on the page that nobody can back up', 'The product has no users yet. Begin with docs, a price and a few honest mentions']
     }]
   ],
   related: [
-    ['Blog-Page/aeo-for-saas', 'The do-it-yourself guide', 'Our full method for SaaS teams that have the time.'],
+    ['Blog-Page/aeo-for-saas', 'Our guide to AEO for SaaS', 'The full method, from first question to pipeline.'],
     ['b2b-aeo', 'AEO for B2B services', 'When you sell expertise and there is no trial to offer.'],
     ['claude-aeo', 'Being named in Claude', 'The assistant many technical buyers keep open.'],
     ['aeo-hubspot', 'AEO with HubSpot', 'If your site or CRM runs on it, including how to follow a lead to a deal.'],
@@ -121,6 +121,6 @@ export default {
     ['How much do AEO services for SaaS cost?', 'Core is $1,999 a month, Pro $2,999 and Elite $4,499, with no setup fee. Review profiles and outreach start at Pro, which matters if your category lives on G2. [See the plans line by line](/Pricing-page).'],
     ['Who writes about our product, and how do they learn it?', 'We do. We read your docs, watch recorded demos and take an hour with someone from product or support. You check every fact, and nothing goes live until you have approved it. The pages stay yours if you leave.'],
     ['Do you take healthcare, fintech or listed software companies?', 'Yes, and we plan for a longer approval. Claims about health and money have their own rules, and your compliance team decides what can be said. Our pages on [healthcare](/healthcare-aeo) and [financial services](/financial-services-aeo) show what changes.'],
-    ['We have ten customers. Is it too early?', 'If nobody else has written about you, a monthly plan can wait. Open your docs, put a price on the site and earn five honest mentions elsewhere. That gives an assistant something to go on, and it gives us something to build on later.']]},
-  c: {h: 'Hear what AI says you cost', p: 'On the call we\'ll ask three assistants for your price and your closest rival\'s while you watch. If they all get it right, you can have the rest of the half hour back.'}
+    ['We have ten customers. Is it too early?', 'Start with the basics: open your docs, put a price on the site and earn five honest mentions elsewhere. That gives an assistant something to go on. Once buyers compare you with two or three others, a monthly plan has plenty to build on, and we can show you who gets named today.']]},
+  c: {h: 'Hear what AI says you cost', p: 'On the call we\'ll ask three assistants for your price and your closest rival\'s while you watch. You\'ll leave knowing which facts to fix first.'}
 };

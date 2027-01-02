@@ -18,7 +18,7 @@ export default {
     }],
     ['table', {
       tag: 'Sorted', h: 'Eight AEO jobs, and the two Webflow keeps for Enterprise',
-      p: 'We went through the help pages and release notes, so you don\'t need a sales demo to find out.', hl: 1,
+      p: 'Which plan covers what, without sitting through a sales demo to find out.', hl: 1,
       head: ['The job', 'Needs Enterprise?', 'Where it lives, and the catch'],
       rows: [
         ['See where AI names your brand, inside your site admin', '**Yes**', 'Webflow AEO. Its public pages don\'t agree on what the Team plan gets, so [ask before you upgrade](https://webflow.com/pricing).'],
@@ -75,7 +75,7 @@ export default {
         'Crawler settings deserve a look too. Blocking GPTBot keeps you out of OpenAI\'s training data. Blocking OAI-SearchBot is what removes you from [ChatGPT\'s search results](/chatgpt-seo-aeo). [They are separate bots](https://kinsta.com/blog/ai-crawlers-wordpress/), and people who wanted the first sometimes switch off both.']
     }],
     ['nums', {
-      tag: 'How everyone else is doing', h: 'Most company sites barely register in AI answers', p: 'Two scans, 2,000 sites each. The first is by Webflow itself and covers US companies, so read it knowing what it sells.',
+      tag: 'How everyone else is doing', h: 'Most company sites barely register in AI answers', p: 'Two scans, 2,000 sites each. The first is by Webflow and covers US companies.',
       items: [
         ['16%', 'of AI answers mentioned the median company in the first scan. Only 6% linked to it.', ['Webflow, AEO maturity index', 'https://webflow.com/blog/aeo-maturity-index']],
         ['2 of 5', 'was the average score in the same study, which grades how ready a site is for AI.', ['Webflow, AEO maturity index', 'https://webflow.com/blog/aeo-maturity-index']],
@@ -110,10 +110,10 @@ export default {
     ['Blog-Page/aeo-for-saas', 'The SaaS playbook for AI answers', 'A long read for the person who\'ll own this in your team.'],
     ['aeo-framer', 'Building on Framer instead?', 'A different builder with different blind spots.'],
     ['perplexity-seo-aeo', 'How Perplexity picks its sources', 'What it cites, and how to become one of those sources.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask any agency', 'Use them on us too.'],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask any agency', 'And what a good answer sounds like.'],
     ['aeo-audit', 'Audit before you upgrade your plan', 'It may turn out you don\'t need to.']],
   faq: {h: 'What Webflow teams ask before they book', p: 'Plans, prices and who touches the site.', q: [
-    ['Our Webflow agency says it does AEO. Why add you?', 'Maybe you don\'t need to. Ask them which buyer questions you were named for last month, and to show you the answers. If they can, stay. If they talk about page speed, they\'re good builders and you still have a gap. Plenty of our work can go through them.'],
+    ['Our Webflow agency says it does AEO. Why add you?', 'Because it is a different job. Ask them which buyer questions you were named for last month, and to show you the answers. If they talk about page speed, they\'re good builders and you still have a gap. That gap is all we work on, and plenty of it can go through them.'],
     ['How do your prices compare with Webflow agencies?', 'Lists by [Omnius](https://www.omnius.so/blog/webflow-seo-agencies) and [Brix](https://brixtemplates.com/blog/best-webflow-agencies) put retainers with AEO at several studios between $4,500 and about $6,000 a month. Ours are $1,999, $2,999 and $4,499, with [the limits of each plan](/Pricing-page) in public. We don\'t design or build sites, so you aren\'t paying for that.'],
     ['Can AI crawlers read Webflow tabs and accordions?', 'Check yours, because custom scripts change the answer. Open the page, view source, and search for a sentence from a closed tab. If it\'s there, leave it alone. If not, the text arrives by script, and we\'d move it into the page.'],
     ['Should we paste FAQ schema on every page?', 'Not for Google. Its FAQ results [have ended](https://developers.google.com/search/updates), and plenty of guides haven\'t caught up. Questions and answers written for your readers are still worth having. They just don\'t need special code to be quoted.'],

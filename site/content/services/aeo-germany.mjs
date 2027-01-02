@@ -35,7 +35,7 @@ export default {
         {h: 'Comparison pages are allowed, with conditions', p: 'The points you compare have to be objective, relevant, typical of the product and checkable, and you can\'t run anyone down. The rule comes from an [EU directive on comparative advertising](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32006L0114). In practice that means list prices with a date, and leaving in the rows you lose.'},
         {h: 'Paid seals are getting a harder look', p: 'The Federal Court of Justice has [set strict standards for paid "Top Mediziner" seals](https://www.lto.de/recht/nachrichten/n/bgh-izr13025-aerzte-siegel-focus-aerzteliste-wettbewerbsrecht-uwg) used by doctors. If you paid for a badge, find out what it was based on before you translate the page it sits on.'},
         {h: 'A dated figure travels further than an adjective', p: 'An assistant can\'t do much with "leading". It can repeat "in use at 140 plants". So one edit does two jobs, and your lawyer and your marketing team end up asking for the same sentence.'},
-        'One job we turn down: writing you a "best providers in Germany" list with your name at the top. Neither of us could prove it, and your competitors would be right to complain.']
+        'What we write for you instead is a comparison built on dated facts: prices, numbers and certificates a buyer can check. It names you with the proof beside it, and it holds up when a competitor reads it.']
     }],
     ['table', {
       tag: 'Behind the answers', h: 'In one study, only 54 of 193 companies were ever backed up by their own website',
@@ -69,7 +69,7 @@ export default {
         ['Welcher Hersteller in Süddeutschland fertigt Präzisionsdrehteile aus Edelstahl in Kleinserien und ist nach IATF 16949 zertifiziert?', 'Region, material, batch size and certificate in one sentence. A profile that only says "metal processing" can\'t match it.', {lang: 'de', en: 'Which manufacturer in southern Germany makes precision turned parts in stainless steel in small batches and is IATF 16949 certified?'}],
         ['Welche Zeiterfassungssoftware eignet sich für ein Handwerksunternehmen mit 35 Mitarbeitern und lässt sich an DATEV anbinden?', 'The DATEV connection is the filter. If you have one and mention it only in an English help article, you\'re easy to miss.', {lang: 'de', en: 'Which time tracking software suits a trades business with 35 employees and connects to DATEV?'}],
         ['Which ERP systems for a 200-person machine builder in Bavaria support DATEV and e-invoicing?', 'An English question with German requirements inside it. Your English page has to name them too.'],
-        ['We are a US SaaS company entering Germany. Which agency can get us into ChatGPT answers in German without legal trouble over comparison pages?', 'Ask it, by all means. We\'d like to know who comes up. Then read [how AEO works for software companies](/saas-aeo).']]
+        ['We are a US SaaS company entering Germany. Which agency can get us into ChatGPT answers in German without legal trouble over comparison pages?', 'The name that comes back has to know both halves: getting cited, and the rules on comparison pages. Start with [how AEO works for software companies](/saas-aeo).']]
     }],
     ['steps', {
       tag: 'In this order', h: 'Why your lawyer comes before our writers',
@@ -92,7 +92,7 @@ export default {
     ['manufacturing-aeo', 'AEO for manufacturers and suppliers', 'Directories, data sheets and the questions engineers ask.'],
     ['aeo-netherlands', 'How it works next door in the Netherlands', 'Buyers ask in Dutch there, and ChatGPT often looks it up in English.'],
     ['perplexity-seo-aeo', 'Getting cited in Perplexity', 'It used OMR Reviews in 32.8% of software answers, by OMR\'s count.'],
-    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask an agency first', 'Use them on us as well.'],
+    ['Blog-Page/how-to-choose-an-aeo-agency-critical-questions-for-b2b', '21 questions to ask an agency first', 'Take them into every call.'],
     ['generative-engine-optimization', 'Our GEO services', 'In plain English, with our monthly work listed.']],
   faq: {h: 'Questions about working in Germany', p: 'The specific ones first.', q: [
     ['We rank first on Google in Germany. Why doesn\'t ChatGPT mention us?', 'Because it leans on other sites, such as the ADAC, Wikipedia and consumer advice centers, and because many German answers show no web search at all. In an [Ahrefs set of 1.24 million](https://ahrefs.com/de/blog/query-fan-out-chatgpt/), only 4.3% did, though Ahrefs warns that some of the rest may still have used the web. Being described in several trusted places counts for more here than one good ranking.'],

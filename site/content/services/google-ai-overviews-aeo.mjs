@@ -66,7 +66,7 @@ export default {
     ['band', {
       tag: 'The awkward part', h: 'Google says you don\'t need most of what gets sold for this',
       p: [`Its [guide to AI features](${GUIDE}) says so in plain words. No special schema. No llms.txt file. You don't have to cut pages into little chunks or rewrite them for machines, and made-up mentions help less than people hope. Google even says that, from its side, AEO is still search work. We agree, and we won't sell you any of those as a way in.`,
-        'What is left is slower. Someone picks the questions worth winning, finds the page that gets linked instead of yours, writes the half you\'re missing, gets you into the articles Google keeps going back to, and reads the report every month. If you have a person in-house with time for that, give them this page and keep your money.']
+        'What is left is slower. Someone picks the questions worth winning, finds the page that gets linked instead of yours, writes the half you\'re missing, gets you into the articles Google keeps going back to, and reads the report every month. That is a steady job, and it is the one we do for you every month.']
     }],
     ['asks', {
       engine: 'Google AI', tag: 'See the fan-out', h: 'Count the searches hidden in each question', p: 'Questions in AI Mode run [about three times longer](https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/) than classic searches. Open one and look at which sites get linked, and for which part.',
@@ -78,7 +78,7 @@ export default {
       note: 'These open in AI Mode. Run the same words in a normal Google search to see whether an AI Overview appears and links to the same sites.'
     }],
     ['score', {
-      tag: 'Check it yourself', h: 'Six things to look at before you pay anyone', p: 'You need Search Console and about ten minutes. Tick what is already true.', end: 'Start with the first unticked line. The top three can hide you completely.',
+      tag: 'Check it yourself', h: 'Six things to look at first', p: 'You need Search Console and about ten minutes. Tick what is already true.', end: 'Start with the first unticked line. The top three can hide you completely.',
       items: [
         ['The AI switch says your site is included', 'Look on each property, including subdomains and folders.'],
         ['Your main page is in the index', 'Paste its address into the inspection box at the top of Search Console.'],
